@@ -1,4 +1,8 @@
-//DO NOT TOUCH
+package Pets;//DO NOT TOUCH
+
+import Pets.Skills.Skills;
+import Pets.Types.PetTypes;
+import Players.PlayerTypes;
 
 public interface Playable
 {

@@ -1,4 +1,6 @@
 package Pets.Types;
 
-public class Speed {
+import Pets.Pet;
+
+public class Speed extends Pet {
 }

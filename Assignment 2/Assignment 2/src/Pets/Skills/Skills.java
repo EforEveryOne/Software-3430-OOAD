@@ -1,3 +1,4 @@
+package Pets.Skills;
 
 public enum Skills
 {

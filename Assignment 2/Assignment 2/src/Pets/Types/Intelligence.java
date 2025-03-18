@@ -1,4 +1,6 @@
 package Pets.Types;
 
-public class Intelligence {
+import Pets.Pet;
+
+public class Intelligence extends Pet {
 }

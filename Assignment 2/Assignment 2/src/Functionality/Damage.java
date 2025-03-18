@@ -1,4 +1,4 @@
-
+package Functionality;
 
 /**
 * Class to store damage once it has been calculated

@@ -1,4 +1,6 @@
 package Pets.Types;
 
-public class Power {
+import Pets.Pet;
+
+public class Power extends Pet {
 }

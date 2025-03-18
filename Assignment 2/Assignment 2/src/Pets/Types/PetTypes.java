@@ -1,9 +1,10 @@
+package Pets.Types;
 
-
-public enum PlayerTypes
+public enum PetTypes
 {
-	HUMAN,
-	COMPUTER;
+	POWER,
+	SPEED,
+	INTELLIGENCE;
 	
 	@Override
 	public String toString()
