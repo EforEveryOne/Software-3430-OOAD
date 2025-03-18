@@ -1,9 +1,8 @@
 package Pets;
 
-import Pets.Skills.RockThrow;
-import Pets.Skills.Skills;
-import Pets.Types.PetTypes;
-import Players.PlayerTypes;
+import Pets.Skills.*;
+import Pets.Types.*;
+import Players.*;
 
 public class Pet implements Playable{
 
@@ -17,6 +16,7 @@ public class Pet implements Playable{
     String petName;
     PetTypes petType;
 
+    Player player;
 
 
 
@@ -33,17 +33,17 @@ public class Pet implements Playable{
 
     @Override
     public String getPlayerName() {
-        return "";
+        return player.getPlayerName();
     }
 
     @Override
     public String getPetName() {
-        return "";
+        return petName;
     }
 
     @Override
     public PlayerTypes getPlayerType() {
-        return null;
+        return player.getPlayerType();
     }
 
     @Override
@@ -53,7 +53,7 @@ public class Pet implements Playable{
 
     @Override
     public double getCurrentHp() {
-        return 0;
+        return currentHp;
     }
 
     @Override
@@ -102,7 +102,7 @@ public class Pet implements Playable{
 
     @Override
     public double getStartingHp() {
-        return 0;
+        return hp;
     }
 
     @Override
