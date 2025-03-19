@@ -1,5 +1,5 @@
 package Pets.Types;
-
+import Functionality.Utils;
 public enum PetTypes
 {
 	POWER,

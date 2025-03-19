@@ -3,23 +3,23 @@ package Pets;
 import Pets.Skills.*;
 import Pets.Types.*;
 import Players.*;
+import Players.Types.PlayerTypes;
 
 public class Pet implements Playable{
 
 
 
-    int UID;
-    double hp;
-    boolean isAwake = true;
-    double currentHp = hp;
+    private int UID;
+    private double hp;
+    private boolean isAwake = true;
+    private double currentHp = hp;
 
-    String petName;
-    PetTypes petType;
+    private String petName;
+    private PetTypes petType;
 
-    Player player;
+    private Player player;
 
-
-
+    private Skills[] skillOrder;
 
     @Override
     public int getPlayableUid() {
@@ -92,6 +92,16 @@ public class Pet implements Playable{
 
     @Override
     public int getSkillRechargeTime(Skills skill) {
+
+        if(skill == Skills.ROCK_THROW){
+
+        }
+        else if(skill == Skills.PAPER_CUT){
+
+        }
+        else if (skill == Skills.SCISSORS_POKE){
+
+        }
         return 0;
     }
 

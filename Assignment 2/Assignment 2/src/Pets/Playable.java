@@ -2,7 +2,7 @@ package Pets;//DO NOT TOUCH
 
 import Pets.Skills.Skills;
 import Pets.Types.PetTypes;
-import Players.PlayerTypes;
+import Players.Types.PlayerTypes;
 
 public interface Playable
 {

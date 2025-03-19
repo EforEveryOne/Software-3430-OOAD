@@ -1,5 +1,5 @@
 package Pets.Skills;
-
+import Functionality.Utils;
 public enum Skills
 {
 	ROCK_THROW,

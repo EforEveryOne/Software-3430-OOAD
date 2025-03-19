@@ -2,5 +2,5 @@ package Pets.Types;
 
 import Pets.Pet;
 
-public class Intelligence extends Pet {
+public class SpeedPet extends Pet {
 }

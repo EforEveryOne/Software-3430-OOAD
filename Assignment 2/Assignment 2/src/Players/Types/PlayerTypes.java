@@ -1,5 +1,5 @@
-package Players;
-
+package Players.Types;
+import Functionality.Utils;
 public enum PlayerTypes
 {
 	HUMAN,
