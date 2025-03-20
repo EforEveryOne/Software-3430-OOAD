@@ -21,6 +21,7 @@ public class Pet implements Playable{
 
     private Skills[] skillOrder;
 
+    //UID
     @Override
     public int getPlayableUid() {
         return UID;
@@ -31,14 +32,10 @@ public class Pet implements Playable{
         this.UID = playableUid;
     }
 
+    //Player name and type
     @Override
     public String getPlayerName() {
         return player.getPlayerName();
-    }
-
-    @Override
-    public String getPetName() {
-        return petName;
     }
 
     @Override
@@ -46,20 +43,22 @@ public class Pet implements Playable{
         return player.getPlayerType();
     }
 
+    //Pet Name and Type
+    @Override
+    public String getPetName() {
+        return petName;
+    }
+
     @Override
     public PetTypes getPetType() {
         return petType;
     }
 
-    @Override
-    public double getCurrentHp() {
-        return currentHp;
-    }
 
+    //HP methods
     @Override
-    public Skills chooseSkill() {
-        return null;
-
+    public double getStartingHp() {
+        return hp;
     }
 
     @Override
@@ -69,9 +68,8 @@ public class Pet implements Playable{
     }
 
     @Override
-    public void resetHp() {
-
-        this.currentHp = hp;
+    public double getCurrentHp() {
+        return currentHp;
     }
 
     @Override
@@ -81,8 +79,29 @@ public class Pet implements Playable{
     }
 
     @Override
+    public double calculateHpPercent() {
+        return currentHp / hp * 100;
+    }
+
+    @Override
+    public void resetHp() {
+
+        this.currentHp = hp;
+    }
+
+
+    //is pet "Awake" (Dead)
+    @Override
     public boolean isAwake() {
         return isAwake;
+    }
+
+
+    //AI stuff (I think)
+    @Override
+    public Skills chooseSkill() {
+        return null;
+
     }
 
     @Override
@@ -90,6 +109,8 @@ public class Pet implements Playable{
         return null;
     }
 
+
+    //Skill Recharge Time
     @Override
     public int getSkillRechargeTime(Skills skill) {
 
@@ -106,17 +127,7 @@ public class Pet implements Playable{
     }
 
     @Override
-    public double calculateHpPercent() {
-        return 0;
-    }
-
-    @Override
-    public double getStartingHp() {
-        return hp;
-    }
-
-    @Override
-    public void reset() {
+    public void setRechargeTime(Skills skill, int rechargeTime) {
 
     }
 
@@ -125,8 +136,14 @@ public class Pet implements Playable{
 
     }
 
+    //RESETS THE WHOLE PET
     @Override
-    public void setRechargeTime(Skills skill, int rechargeTime) {
-
+    public void reset() {
+        this.hp = 0;
+        this.currentHp = hp;
+        this.player = null;
+        this.petType = null;
+        this.skillOrder = null;
+        this.isAwake = true;
     }
 }

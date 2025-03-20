@@ -17,7 +17,8 @@ public class PowerPet extends Pet {
 
     private Player player;
 
-    public PowerPet(int UID, double hp, Player player) {
+    public PowerPet(String petName, int UID, double hp, Player player) {
+        this.petName = petName;
         this.UID = UID;
         this.hp = hp;
         this.player = player;
