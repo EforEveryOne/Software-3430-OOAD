@@ -97,18 +97,36 @@ public class Pet implements Playable{
     }
 
 
-    //AI stuff (I think)
-    @Override
-    public Skills chooseSkill() {
-        return null;
-
-    }
-
+    //AI
     @Override
     public Skills getSkillPrediction() {
         return null;
     }
 
+
+    //Returns a skill based on user input
+    @Override
+    public Skills chooseSkill() {
+        int choice = -1; //Method in player will give choice value
+
+        if(choice == 0){
+
+            return Skills.ROCK_THROW;
+        }
+        else if(choice == 1){
+
+            return Skills.PAPER_CUT;
+        }
+        else if(choice == 2){
+
+            return Skills.SCISSORS_POKE;
+
+        }
+        else{
+            return null;
+        }
+
+    }
 
     //Skill Recharge Time
     @Override
