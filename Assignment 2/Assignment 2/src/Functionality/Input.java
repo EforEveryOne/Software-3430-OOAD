@@ -3,6 +3,7 @@ package Functionality;
 
 import java.util.Scanner;
 
+// Boundary
 // get and validate user input in a singleton pattern.
 // rough draft since we dont have a testable game yet, since input/output is needed to before we can start a battle
 // also changed from normal class to ENUM since that is the preferred singleton pattern.
@@ -15,26 +16,32 @@ public enum Input {
 
 
     // get generic String input (for player or pet name)
-    private String getNonEmptyString(String prompt) {
+    private String getNonEmptyString(String prompt)
+    {
         String input;
-        do {
+        do
+        {
             System.out.print(prompt);
             input = scanner.nextLine().trim();
-            if (input.isEmpty()) {
+            if (input.isEmpty())
+            {
                 System.out.println("Input cannot be empty. Please try again.");
             }
-        } while (input.isEmpty());
+        }
+        while (input.isEmpty());
         return input;
     }
 
     // get pet name input for the game
-    public String getPlayerName() {
+    public String getPlayerName()
+    {
         return getNonEmptyString("Enter player name: ");
     }
 
 
     // get pet name input for the game
-    public String getPetName() {
+    public String getPetName()
+    {
         return getNonEmptyString("Enter pet name: ");
     }
 
@@ -42,12 +49,14 @@ public enum Input {
 
 
     // get number of fights input for the game
-    public int getNumberOfFights() {
+    public int getNumberOfFights()
+    {
         return getValidatedInt("Enter number of fights: ", 1, Integer.MAX_VALUE);
     }
 
     // get seed input for the game
-    public int getRandomSeed() {
+    public int getRandomSeed()
+    {
         while (true) {
             try {
                 System.out.print("Enter random seed (any whole number): ");

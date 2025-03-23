@@ -11,7 +11,8 @@ public class GameControl {
 
 
 
-    public GameControl() {
+    public GameControl()
+    {
         // Constructor
 
 
@@ -21,6 +22,7 @@ public class GameControl {
     // Input collection to start the game
     public void setupGame()
     {
+        Output.INSTANCE.print("Inside GameControl -- testing");
         Output.INSTANCE.print("Battle Pets initializing . . .");
 
         int numberOfFights = Input.INSTANCE.getNumberOfFights();
@@ -41,10 +43,15 @@ public class GameControl {
 
         // TODO: Initialize Battle and begin fights using player1 and player2
 
-
     }
 
-    private Player setupPlayer(int playerNumber) {
+
+
+
+
+
+    private Player setupPlayer(int playerNumber)
+    {
         Output.INSTANCE.print("Setting up Player " + playerNumber);
 
 
