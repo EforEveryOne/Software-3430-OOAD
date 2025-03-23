@@ -1,4 +1,131 @@
 package Functionality;
 
-public class Input {
+
+import java.util.Scanner;
+
+// get and validate user input in a singleton pattern.
+// rough draft since we dont have a testable game yet, since input/output is needed to before we can start a battle
+// also changed from normal class to ENUM since that is the preferred singleton pattern.
+public enum Input {
+
+    INSTANCE;
+
+
+    private final Scanner scanner = new Scanner(System.in);
+
+
+    // get generic String input (for player or pet name)
+    private String getNonEmptyString(String prompt) {
+        String input;
+        do {
+            System.out.print(prompt);
+            input = scanner.nextLine().trim();
+            if (input.isEmpty()) {
+                System.out.println("Input cannot be empty. Please try again.");
+            }
+        } while (input.isEmpty());
+        return input;
+    }
+
+    // get pet name input for the game
+    public String getPlayerName() {
+        return getNonEmptyString("Enter player name: ");
+    }
+
+
+    // get pet name input for the game
+    public String getPetName() {
+        return getNonEmptyString("Enter pet name: ");
+    }
+
+
+
+
+    // get number of fights input for the game
+    public int getNumberOfFights() {
+        return getValidatedInt("Enter number of fights: ", 1, Integer.MAX_VALUE);
+    }
+
+    // get seed input for the game
+    public int getRandomSeed() {
+        while (true) {
+            try {
+                System.out.print("Enter random seed (any whole number): ");
+                return Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter any valid whole number.");
+            }
+        }
+    }
+
+
+
+
+
+
+
+
+    // get pet HP input for the game
+    public double getStartingHP() {
+        double hp = -1;
+        while (hp <= 0) {
+            try {
+                System.out.print("Enter pet starting HP (> 0): ");
+                hp = Double.parseDouble(scanner.nextLine().trim());
+                if (hp <= 0) {
+                    System.out.println("HP must be greater than 0. Please try again.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a numeric value for HP.");
+            }
+        }
+        return hp;
+    }
+
+
+
+
+
+
+
+
+    // get pet type input for the game: 1 = Power, 2 = Speed, 3 = Intelligence
+    public int getPetType() {
+        return getValidatedInt("Choose pet type (1 = Power, 2 = Speed, 3 = Intelligence): ", 1, 3);
+    }
+
+    // get skill choice for the game: 1 = Rock Throw, 2 = Scissors Poke, 3 = Paper Cut
+    public int getSkillChoice(String petName) {
+        return getValidatedInt(
+                "Choose a skill for " + petName + " (1 = Rock Throw, 2 = Scissors Poke, 3 = Paper Cut): ",
+                1, 3
+        );
+    }
+
+
+    // Generic int (for pet type / skill selection)
+    private int getValidatedInt(String prompt, int min, int max) {
+        int input = min - 1;
+        while (input < min || input > max) {
+            try {
+                System.out.print(prompt);
+                input = Integer.parseInt(scanner.nextLine().trim());
+                if (input < min || input > max) {
+                    System.out.println("Invalid choice. Please enter a number between " + min + " and " + max + ".");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a numeric value.");
+            }
+        }
+        return input;
+    }
+
+
+
+
+    public void close() {
+        scanner.close();
+    }
+
+
 }
