@@ -1,4 +1,48 @@
 package Battles;
+import Pets.*;
+import Players.*;
 
 public class Battle {
+    public Fight[] fights;
+    public int numberOfFights;
+    public int playerOneScore;
+    public int playerTwoScore;
+    public Pet winner;
+
+    public Battle(int numberOfFights)
+    {
+        this.fights = new Fight[numberOfFights];
+        this.numberOfFights = numberOfFights;
+        this.playerOneScore = 0;
+        this.playerTwoScore = 0;
+    }
+
+    //Method to begin fights within battle
+    public void startFights()
+    {
+        for(int i = 0; i < numberOfFights; i++)
+        {
+            Fight currentFight = fights[i];
+            currentFight.performFight();
+            winner = currentFight.getWinner();
+
+            //Need getter for the player of a pet
+            Player playerWinner = winner.getPlayer();
+
+            //Need to be able to get Player number
+            if(playerWinner.getPlayerNumber() == 1)
+            {
+                playerOneScore += 1;
+            }
+            else if(playerWinner.getPlayerNumber() == 2)
+            {
+                playerTwoScore += 1;
+            }
+            else
+            {
+                //Throw Exception Code Here
+                throw new RuntimeException("Invalid Player Number");
+            }
+        }
+    }
 }
