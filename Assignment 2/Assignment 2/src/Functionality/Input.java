@@ -45,9 +45,6 @@ public enum Input {
         return getNonEmptyString("Enter pet name: ");
     }
 
-
-
-
     // get number of fights input for the game
     public int getNumberOfFights()
     {
@@ -67,13 +64,6 @@ public enum Input {
         }
     }
 
-
-
-
-
-
-
-
     // get pet HP input for the game
     public double getStartingHP() {
         double hp = -1;
@@ -90,13 +80,6 @@ public enum Input {
         }
         return hp;
     }
-
-
-
-
-
-
-
 
     // get pet type input for the game: 1 = Power, 2 = Speed, 3 = Intelligence
     public int getPetType() {

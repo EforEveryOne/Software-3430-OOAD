@@ -20,12 +20,5 @@ public class Main {
 
         // can hardcode some values for faster testing but now everything should be able to start making progress.
 
-
-
-
-
-
-
-
     }
 }

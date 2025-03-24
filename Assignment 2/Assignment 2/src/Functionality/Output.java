@@ -6,8 +6,6 @@ package Functionality;
 public enum Output {
     INSTANCE;
 
-
-
     // we need different things at different stages/steps of parts of the game so we can group organize around that.
 
     // ----- Round-Level Output Methods -----
