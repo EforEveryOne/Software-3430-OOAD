@@ -15,12 +15,12 @@ public class SpeedPet extends Pet {
     private Skills[] skillOrder;
     private String petName;
 
-    private Player player;
+    private String playerName;
 
-    public SpeedPet(String petName, int UID, double hp, Player player) {
+    public SpeedPet(String petName, int UID, double hp, String playerName) {
         this.petName = petName;
         this.UID = UID;
         this.hp = hp;
-        this.player = player;
+        this.playerName = playerName;
     }
 }
