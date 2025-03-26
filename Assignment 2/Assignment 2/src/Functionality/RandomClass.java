@@ -10,6 +10,8 @@ public enum RandomClass {
 
     //Random object used for random value generation
     Random Randomgen = new Random();
+
+    //Method for Generating random damage with base values to save time
     public int generateRandomDamage()
     {
         return Randomgen.nextInt(0,5);

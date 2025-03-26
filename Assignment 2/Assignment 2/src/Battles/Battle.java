@@ -20,6 +20,7 @@ public class Battle {
     //Method to begin fights within battle
     public void startFights()
     {
+        //Full Battle Logic
         for(int i = 0; i < numberOfFights; i++)
         {
             Fight currentFight = fights[i];
@@ -44,5 +45,7 @@ public class Battle {
                 throw new RuntimeException("Invalid Player Number");
             }
         }
+
+        //Output for end of Battle Logic
     }
 }

@@ -3,7 +3,6 @@ import Pets.Pet;
 import Pets.Skills.Skills;
 import Pets.Types.PetTypes;
 import Players.Player;
-import Pets.Types.PetTypes;
 
 // Control
 public class GameControl {
@@ -61,51 +60,48 @@ public class GameControl {
     }
 
     //Method to take in a move and calculate the damage for it, immediately passes this value to damage class
-    public double calculateMoveDamage(Pet User, Skills skill)
+    public static double calculateMoveDamage(Pet User, Skills skill)
     {
         double conditionalDamage = 0;
-        switch(skill)
-        {
+        switch(skill) {
             case ROCK_THROW:
-                if(User.getPetType() == PetTypes.POWER)
-                {
+                switch (User.getPetType()) {
+                    case POWER: {
 
-                }
-                if(User.getPetType() == PetTypes.INTELLIGENCE)
-                {
+                    }
+                    case SPEED: {
 
-                }
-                if(User.getPetType() == PetTypes.SPEED)
-                {
+                    }
+                    case INTELLIGENCE: {
 
+                    }
                 }
             case PAPER_CUT:
-                if(User.getPetType() == PetTypes.POWER)
-                {
+                switch (User.getPetType()) {
+                    case POWER: {
 
-                }
-                if(User.getPetType() == PetTypes.INTELLIGENCE)
-                {
+                    }
+                    case SPEED: {
 
-                }
-                if(User.getPetType() == PetTypes.SPEED)
-                {
+                    }
+                    case INTELLIGENCE: {
 
+                    }
                 }
             case SCISSORS_POKE:
-                if(User.getPetType() == PetTypes.POWER)
-                {
+                switch (User.getPetType()) {
+                    case POWER: {
 
-                }
-                if(User.getPetType() == PetTypes.INTELLIGENCE)
-                {
+                    }
+                    case SPEED: {
 
-                }
-                if(User.getPetType() == PetTypes.SPEED)
-                {
+                    }
+                    case INTELLIGENCE: {
 
+                    }
                 }
         }
+
         Damage.INSTANCE.setRandomDamage(RandomClass.INSTANCE.generateRandomDamage());
         Damage.INSTANCE.setConditionalDamage(conditionalDamage);
 
