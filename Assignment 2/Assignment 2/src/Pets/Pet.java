@@ -7,6 +7,16 @@ import Players.Types.PlayerTypes;
 
 public class Pet implements Playable{
 
+    // Pet shouldn't know who controls it (the player, but player can know their pet).
+    // which is to say, control -> entity is the way
+    // entity -> control is not the way
+
+    // the example i found is a book has a title and author
+    // a book gets borrowed by a user
+    // but the book doesnt know who borrowed it.
+    // the control handles assigning books to user.
+    private String playerName;
+    private PlayerTypes playerType;
 
 
     private int UID;
@@ -17,7 +27,40 @@ public class Pet implements Playable{
     private String petName;
     private PetTypes petType;
 
-    private Player player;
+
+
+    @Override
+    public String getPlayerName()
+    {
+        return playerName;
+    }
+
+    @Override
+    public PlayerTypes getPlayerType()
+    {
+        return playerType;
+    }
+
+
+    // pet should not have a player
+    //private Player player;
+
+    //Player name and type
+//    @Override
+//    public String getPlayerName() {
+//        return player.getPlayerName();
+//    }
+//
+//    @Override
+//    public PlayerTypes getPlayerType() {
+//        return player.getPlayerType();
+//    }
+//
+
+
+
+
+
 
     private Skills[] skillOrder;
 
@@ -32,16 +75,6 @@ public class Pet implements Playable{
         this.UID = playableUid;
     }
 
-    //Player name and type
-    @Override
-    public String getPlayerName() {
-        return player.getPlayerName();
-    }
-
-    @Override
-    public PlayerTypes getPlayerType() {
-        return player.getPlayerType();
-    }
 
     //Pet Name and Type
     @Override
@@ -159,7 +192,7 @@ public class Pet implements Playable{
     public void reset() {
         this.hp = 0;
         this.currentHp = hp;
-        this.player = null;
+        //this.player = null;
         this.petType = null;
         this.skillOrder = null;
         this.isAwake = true;

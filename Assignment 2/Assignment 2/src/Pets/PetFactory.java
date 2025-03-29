@@ -4,23 +4,29 @@ import Functionality.Input;
 import Pets.Types.IntelligencePet;
 import Pets.Types.PowerPet;
 import Pets.Types.SpeedPet;
+import Players.Types.PlayerTypes;
 
 public class PetFactory {
     private String playerName;
     private String petName;
     private double hp;
     private int UID = 0;
+    private PlayerTypes playerType;
+
     public PetFactory() {
 
     }
 
     public Pet createPet() {
         UID++;
+
         this.playerName = Input.INSTANCE.getPlayerName();
         this.petName = Input.INSTANCE.getPetName();
         this.hp = Input.INSTANCE.getStartingHP();
+        this.playerType = PlayerTypes.HUMAN; // i think we only need human for now
 
-        double choice = Input.INSTANCE.getPetType();
+        int choice = Input.INSTANCE.getPetType();
+        
 
         if(choice == 1) {
             return new PowerPet(petName, UID, hp, playerName);

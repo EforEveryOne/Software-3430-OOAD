@@ -24,14 +24,23 @@ public class Fight {
 
         while(!fightWon)
         {
-            //Values that will be used in Fight Logic Loop
+
+
+            // use the private final Pet pet1/2 fields directly instead of local variables.
             Pet turnPet;
-            Pet pet1;
-            Pet pet2;
-            Skills pet1ChosenSkill;
-            Skills pet2ChosenSkill;
+            Skills pet1ChosenSkill = null;
+            Skills pet2ChosenSkill = null;
             double pet1SkillDamage;
             double pet2SkillDamage;
+
+            //Values that will be used in Fight Logic Loop
+//            Pet turnPet;
+//            Pet pet1;
+//            Pet pet2;
+//            Skills pet1ChosenSkill;
+//            Skills pet2ChosenSkill;
+//            double pet1SkillDamage;
+//            double pet2SkillDamage;
 
 
 
@@ -47,8 +56,8 @@ public class Fight {
             // fight should not pull from gamecontrol, game control should push pets into fight.
 
             //1: Pull Pet info from GameControl to get Pet1 and Pet2
-            pet1 = GameControl.getPet1();
-            pet2 = GameControl.getPet2();
+            //pet1 = GameControl.getPet1();
+            //pet2 = GameControl.getPet2();
 
             //2: Set the TurnPet to Pet1 -> DONE
             turnPet = pet1;
