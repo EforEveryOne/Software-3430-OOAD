@@ -1,4 +1,5 @@
 package Functionality;
+import Battles.Battle;
 import Pets.Pet;
 import Pets.Skills.Skills;
 import Pets.Types.PetTypes;
@@ -34,7 +35,12 @@ public class GameControl {
         // Setup player 2
         Player player2 = setupPlayer(2);
 
-        // TODO: Initialize Battle and begin fights using player1 and player2
+
+
+        // Initialize Battle and begin fights using player1 and player2
+        Battle battle = new Battle(numberOfFights, player1, player2);
+        battle.startFights();
+
 
     }
 

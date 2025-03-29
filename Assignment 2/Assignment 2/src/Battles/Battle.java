@@ -9,10 +9,16 @@ public class Battle {
     public int playerTwoScore;
     public Pet winner;
 
-    public Battle(int numberOfFights)
+
+    private final Player player1;
+    private final Player player2;
+
+    public Battle(int numberOfFights, Player player1, Player player2)
     {
         this.fights = new Fight[numberOfFights];
         this.numberOfFights = numberOfFights;
+        this.player1 = player1;
+        this.player2 = player2;
         this.playerOneScore = 0;
         this.playerTwoScore = 0;
     }

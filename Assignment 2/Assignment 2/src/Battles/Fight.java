@@ -4,15 +4,24 @@ import Pets.*;
 import Pets.Skills.*;
 
 public class Fight {
+    private final Pet pet1;
+    private final Pet pet2;
     public Pet Winner;
     boolean fightWon;
+
     //Constructor
-    public Fight() {
+    public Fight(Pet pet1, Pet pet2) {
+        this.pet1 = pet1;
+        this.pet2 = pet2;
         fightWon = false;
     }
 
     //Method for Fight Logic
     public void performFight() {
+
+
+        // Use pet1 and pet2 directly, no calls to GameControl.getPet1()
+
         while(!fightWon)
         {
             //Values that will be used in Fight Logic Loop
@@ -23,6 +32,7 @@ public class Fight {
             Skills pet2ChosenSkill;
             double pet1SkillDamage;
             double pet2SkillDamage;
+
 
 
             //Insert Fight Logic Here
