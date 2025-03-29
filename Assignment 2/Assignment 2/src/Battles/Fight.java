@@ -27,6 +27,15 @@ public class Fight {
 
             //Insert Fight Logic Here
 
+            // pet classes do not have object references to game-controlling classes. ?? --NFR-PROC-08 elijah 3/29/2025
+            // this is breaking EBC, if fight calls gamecontrol, then fight is the one in control, and it should be the other way around (fight is NOT the control class).
+            // gamecontrol should construct fight and give it pets directly.
+            // so game control is control
+            // fight becomes independent
+            // pet remains isolated from game control
+
+            // fight should not pull from gamecontrol, game control should push pets into fight.
+
             //1: Pull Pet info from GameControl to get Pet1 and Pet2
             pet1 = GameControl.getPet1();
             pet2 = GameControl.getPet2();
