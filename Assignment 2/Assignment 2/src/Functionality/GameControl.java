@@ -2,8 +2,11 @@ package Functionality;
 import Battles.Battle;
 import Pets.Pet;
 import Pets.Skills.Skills;
+import Pets.Types.IntelligencePet;
 import Pets.Types.PetTypes;
+import Pets.Types.SpeedPet;
 import Players.Player;
+import Players.Types.PlayerTypes;
 
 // Control
 public class GameControl {
@@ -113,5 +116,33 @@ public class GameControl {
 
         //Returns total damage dealt by move
         return Damage.INSTANCE.calculateTotalDamage();
+    }
+
+
+    // for testing
+    public void setupGameWithHardcodedValues()
+    {
+        Output.INSTANCE.print("Battle Pets initializing with hardcoded values...");
+
+        int numberOfFights = 1;
+        int seed = 434139;
+        RandomClass.INSTANCE.setSeed(seed);
+
+        Output.INSTANCE.print("Using seed: " + seed);
+        Output.INSTANCE.print("Number of fights: " + numberOfFights);
+
+        // Player 1 with INTELLIGENCE pet
+        Player player1 = new Player("player1", PlayerTypes.HUMAN);
+        Pet pet1 = new IntelligencePet("pet_01", 1, 50, "player1");
+        player1.setPet(pet1);
+
+        // Player 2 with SPEED pet
+        Player player2 = new Player("player2", PlayerTypes.HUMAN);
+        Pet pet2 = new SpeedPet("pet_02", 2, 50, "player2");
+        player2.setPet(pet2);
+
+        Battle battle = new Battle(numberOfFights, player1, player2);
+        battle.startFights();
+
     }
 }

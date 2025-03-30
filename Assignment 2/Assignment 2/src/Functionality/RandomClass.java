@@ -9,11 +9,17 @@ public enum RandomClass {
     INSTANCE; // The single instance of the Randomizer Class
 
     //Random object used for random value generation
-    Random Randomgen = new Random();
+    private Random randomGen = new Random();
 
     //Method for Generating random damage with base values to save time
     public int generateRandomDamage()
     {
-        return Randomgen.nextInt(0,5);
+        return randomGen.nextInt(0,5);
     }
+
+    // so we can set it for user input or testing
+    public void setSeed(int seed) {
+        this.randomGen = new Random(seed);
+    }
+
 }
