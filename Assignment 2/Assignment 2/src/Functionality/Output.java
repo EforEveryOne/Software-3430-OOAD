@@ -57,12 +57,6 @@ public enum Output {
         print("Winner: " + winnerName);
     }
 
-
-
-
-
-
-
     // ----- Combat-Related Output -----
 
     public void printSkillResult(String attackerName, String skillName, double baseDamage, double conditionalDamage, double totalDamage)
