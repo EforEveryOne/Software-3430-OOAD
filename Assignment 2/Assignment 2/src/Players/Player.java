@@ -1,6 +1,8 @@
 package Players;
 import Pets.Pet;
+import Pets.Playable;
 import Players.Types.*;
+import Functionality.Input;
 public class Player {
     private String playerName;
     private PlayerTypes playerType;
@@ -13,6 +15,7 @@ public class Player {
     public Pet getPet() {
         return pet;
     }
+    public String getName(){return pet.getPetName();}
 
     public void setPet(Pet pet) {
         this.pet = pet;
@@ -30,4 +33,20 @@ public class Player {
     public PlayerTypes getPlayerType() {
         return playerType;
     }
+
+    //get playableUid
+    public int getPlayableUID()
+    {
+        return pet.getPlayableUid();
+    }
+
+    //choose skill
+    public int selectSkill()
+    {
+        String name = getName();
+        int skill = Input.INSTANCE.getSkillChoice(name);
+
+        return skill;
+    }
+
 }
