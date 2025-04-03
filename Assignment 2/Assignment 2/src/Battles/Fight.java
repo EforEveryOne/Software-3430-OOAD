@@ -20,8 +20,10 @@ public class Fight {
 
     //Method for Fight Logic
     public void performFight() {
+        int roundNumber = 1;
         while(!fightWon)
         {
+            Output.INSTANCE.printRoundStart(roundNumber);
             //Round classes used to allow for both pets to be chosen and act "simultaneously"
             Round turn1turn = new Round(pet1);
             Round turn2turn = new Round(pet2);
@@ -30,25 +32,47 @@ public class Fight {
             Skills pet2ChosenSkill = null;
 
             //0 as default damage value
-            double pet1SkillDamage = 0;
-            double pet2SkillDamage = 0;
+            double pet1ConditionalDamage = 0;
+            double pet2ConditionalDamage = 0;
+            double pet1RandomDamage = 0;
+            double pet2RandomDamage = 0;
+            double pet1TotalDamage = 0;
+            double pet2TotalDamage = 0;
 
             //Skills are chosen
+            Output.INSTANCE.printTurnStart(pet1.getPetName());
+            //Output.INSTANCE.printAvailableSkills(pet1); //Needs Implement
             pet1ChosenSkill = turn1turn.getSkillChoice();
+
+            Output.INSTANCE.printTurnStart(pet2.getPetName());
+            //Output.INSTANCE.printAvailableSkills(pet2); //Needs Implementt
             pet2ChosenSkill = turn2turn.getSkillChoice();
 
-            //Damage calculations
-            pet1SkillDamage = GameControl.calculateMoveDamage(pet1, pet1ChosenSkill);
-            pet2SkillDamage = GameControl.calculateMoveDamage(pet2, pet2ChosenSkill);
+            //Damage calculations utilizing Damage and GameControl to handle valuess
+            pet1ConditionalDamage = GameControl.calculateConditionalDamage(pet1, pet1ChosenSkill);
+            pet2ConditionalDamage = GameControl.calculateConditionalDamage(pet2, pet2ChosenSkill);
+
+            pet1RandomDamage = RandomClass.INSTANCE.generateRandomDamage();
+            pet2RandomDamage = RandomClass.INSTANCE.generateRandomDamage();
+
+            Damage.INSTANCE.setRandomDamage(pet1RandomDamage);
+            Damage.INSTANCE.setConditionalDamage(pet1ConditionalDamage);
+            pet1TotalDamage = Damage.INSTANCE.calculateTotalDamage();
+
+            Damage.INSTANCE.setRandomDamage(pet2RandomDamage);
+            Damage.INSTANCE.setConditionalDamage(pet2ConditionalDamage);
+            pet2TotalDamage = Damage.INSTANCE.calculateTotalDamage();
 
             //Move applications
-            double pet1UpdatedHp = pet1.getCurrentHp() - pet2SkillDamage;
-            double pet2UpdatedHp = pet2.getCurrentHp() - pet1SkillDamage;
+            double pet1UpdatedHp = pet1.getCurrentHp() - pet2TotalDamage;
+            double pet2UpdatedHp = pet2.getCurrentHp() - pet1TotalDamage;
 
             pet1.updateHp(pet1UpdatedHp);
             pet2.updateHp(pet2UpdatedHp);
 
-            //10: Display pet output after moves are applied NEED IMPLEMENT
+            //Outputting Damage Results
+            Output.INSTANCE.printSkillResult(pet1.getPetName(), pet1ChosenSkill.toString(), pet1ConditionalDamage,pet1RandomDamage,pet1TotalDamage);
+            Output.INSTANCE.printSkillResult(pet2.getPetName(), pet2ChosenSkill.toString(), pet2ConditionalDamage,pet2RandomDamage,pet2TotalDamage);
 
             //Fight end conditions
             //Check for both Pets losing simultaneously
@@ -80,6 +104,12 @@ public class Fight {
             if(pet2.getCurrentHp() <= 0) {
                 setWinner(pet1);
                 fightWon = true;
+            }
+
+            //Increments Round Number
+            if(!fightWon)
+            {
+                roundNumber += 1;
             }
         }
 

@@ -69,7 +69,7 @@ public class GameControl {
     }
 
     //Method to take in a move and calculate the damage for it, immediately passes this value to damage class
-    public static double calculateMoveDamage(Pet User, Skills skill)
+    public static double calculateConditionalDamage(Pet User, Skills skill)
     {
         double conditionalDamage = 0;
         switch(skill) {
@@ -111,11 +111,9 @@ public class GameControl {
                 }
         }
 
-        Damage.INSTANCE.setRandomDamage(RandomClass.INSTANCE.generateRandomDamage());
-        Damage.INSTANCE.setConditionalDamage(conditionalDamage);
 
         //Returns total damage dealt by move
-        return Damage.INSTANCE.calculateTotalDamage();
+        return conditionalDamage;
     }
 
 

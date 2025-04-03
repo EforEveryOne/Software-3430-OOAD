@@ -1,4 +1,5 @@
 package Battles;
+import Functionality.Output;
 import Pets.*;
 import Players.*;
 
@@ -24,11 +25,10 @@ public class Battle {
     }
 
     //Method to begin fights within battle
-    public void startFights()
-    {
+    public void startFights() {
         //Full Battle Logic
-        for(int i = 0; i < numberOfFights; i++)
-        {
+        for (int i = 0; i < numberOfFights; i++) {
+            Output.INSTANCE.printFightHeader(i);
             Fight currentFight = fights[i];
             currentFight.performFight();
             winner = currentFight.getWinner();
@@ -36,24 +36,34 @@ public class Battle {
             // USE THIS
             // The idea is the player knows their pet, but pet shouldn't know their player. EBC
             // so we avoid pet calling for the player.
-            if (winner == player1.getPet())
-            {
+            if (winner == player1.getPet()) {
                 playerOneScore += 1;
-            }
-            else if (winner == player2.getPet())
-            {
+            } else if (winner == player2.getPet()) {
                 playerTwoScore += 1;
-            }
-            else if(winner == currentFight.getNullPetFlag()) //Case for tie
+            } else if (winner == currentFight.getNullPetFlag()) //Case for tie
             {
                 playerOneScore += 1;
                 playerTwoScore += 1;
-            }
-            else {
+            } else {
 
                 throw new RuntimeException("Could not determine winner's player.");
             }
         }
         //Output for end of Battle Logic
+        String winner;
+
+        if (playerOneScore > playerTwoScore)
+        {
+            winner = player1.getPlayerName();
+        }
+        else if (playerOneScore < playerTwoScore)
+        {
+            winner = player2.getPlayerName();
+        }
+        else
+        {
+            winner = "Tied Game";
+        }
+        Output.INSTANCE.printBattleSummary(player1.getPlayerName(), playerOneScore, player2.getPlayerName(), playerTwoScore, winner);
     }
 }
