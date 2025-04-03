@@ -6,7 +6,7 @@ import Pets.Skills.*;
 public class Fight {
     private final Pet pet1;
     private final Pet pet2;
-    private final Pet nullPetFlag; //Pet object that serves as a flag for a perfect tie(I.E both pets are both knocked out and at EXACTLY equal HP values
+    private final Pet tiedBatleFlag; //Pet object that serves as a flag for a perfect tie(I.E both pets are both knocked out and at EXACTLY equal HP values
     public Pet Winner; //Pet storage to store winner of fight
     boolean fightWon; //Flag that ends the fight when set true
 
@@ -14,7 +14,7 @@ public class Fight {
     public Fight(Pet pet1, Pet pet2) {
         this.pet1 = pet1;
         this.pet2 = pet2;
-        this.nullPetFlag = new Pet();
+        this.tiedBatleFlag = new Pet();
         fightWon = false;
     }
 
@@ -45,15 +45,16 @@ public class Fight {
             pet1ChosenSkill = turn1turn.getSkillChoice();
 
             Output.INSTANCE.printTurnStart(pet2.getPetName());
-            //Output.INSTANCE.printAvailableSkills(pet2); //Needs Implementt
+            //Output.INSTANCE.printAvailableSkills(pet2); //Needs Implement
             pet2ChosenSkill = turn2turn.getSkillChoice();
 
-            //Damage calculations utilizing Damage and GameControl to handle valuess
-            pet1ConditionalDamage = GameControl.calculateConditionalDamage(pet1, pet1ChosenSkill);
-            pet2ConditionalDamage = GameControl.calculateConditionalDamage(pet2, pet2ChosenSkill);
-
+            //Damage calculations utilizing Damage and GameControl to handle values
             pet1RandomDamage = RandomClass.INSTANCE.generateRandomDamage();
             pet2RandomDamage = RandomClass.INSTANCE.generateRandomDamage();
+
+            pet1ConditionalDamage = GameControl.calculateConditionalDamage(pet1, pet2, pet1ChosenSkill, pet2ChosenSkill, pet1RandomDamage);
+            pet2ConditionalDamage = GameControl.calculateConditionalDamage(pet2, pet2, pet2ChosenSkill, pet1ChosenSkill, pet2RandomDamage);
+
 
             Damage.INSTANCE.setRandomDamage(pet1RandomDamage);
             Damage.INSTANCE.setConditionalDamage(pet1ConditionalDamage);
@@ -84,7 +85,7 @@ public class Fight {
                 }
                 else if (pet1.getCurrentHp() == pet2.getCurrentHp())//If both pets are equally knocked out
                 {
-                    Winner = nullPetFlag;
+                    Winner = tiedBatleFlag;
                 }
                 else //Final Case: If pet2 is "more" knocked out than pet1
                 {
@@ -122,9 +123,9 @@ public class Fight {
     }
 
     //Returns pet object for a perfect tie
-    public Pet getNullPetFlag()
+    public Pet getTiedBattleFlag()
     {
-        return nullPetFlag;
+        return tiedBatleFlag;
     }
 
     public Pet getWinner() {

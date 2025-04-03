@@ -40,7 +40,7 @@ public class Battle {
                 playerOneScore += 1;
             } else if (winner == player2.getPet()) {
                 playerTwoScore += 1;
-            } else if (winner == currentFight.getNullPetFlag()) //Case for tie
+            } else if (winner == currentFight.getTiedBattleFlag()) //Case for tie
             {
                 playerOneScore += 1;
                 playerTwoScore += 1;
@@ -62,7 +62,7 @@ public class Battle {
         }
         else
         {
-            winner = "Tied Game";
+            winner = "Tied Batttle";
         }
         Output.INSTANCE.printBattleSummary(player1.getPlayerName(), playerOneScore, player2.getPlayerName(), playerTwoScore, winner);
     }

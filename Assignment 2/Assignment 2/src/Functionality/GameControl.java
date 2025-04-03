@@ -69,17 +69,23 @@ public class GameControl {
     }
 
     //Method to take in a move and calculate the damage for it, immediately passes this value to damage class
-    public static double calculateConditionalDamage(Pet User, Skills skill)
+    public static double calculateConditionalDamage(Pet User, Pet Target, Skills chosenSkill, Skills targetSkillChoice, double randomDamage)
     {
         double conditionalDamage = 0;
-        switch(skill) {
+        switch(chosenSkill) {
             case ROCK_THROW:
                 switch (User.getPetType()) {
                     case POWER: {
-
+                        if(targetSkillChoice == Skills.SCISSORS_POKE)
+                        {
+                            conditionalDamage = randomDamage * 5;
+                        }
                     }
                     case SPEED: {
-
+                        if(Target.calculateHpPercent() >= 75 && chosenSkill != targetSkillChoice)
+                        {
+                            conditionalDamage = 12.5;
+                        }
                     }
                     case INTELLIGENCE: {
 
@@ -88,10 +94,16 @@ public class GameControl {
             case PAPER_CUT:
                 switch (User.getPetType()) {
                     case POWER: {
-
+                        if(targetSkillChoice == Skills.PAPER_CUT)
+                        {
+                            conditionalDamage = randomDamage * 5;
+                        }
                     }
                     case SPEED: {
-
+                        if(Target.calculateHpPercent() >= 25 && Target.calculateHpPercent() <= 75 && chosenSkill != targetSkillChoice)
+                        {
+                            conditionalDamage = 12.5;
+                        }
                     }
                     case INTELLIGENCE: {
 
@@ -100,17 +112,22 @@ public class GameControl {
             case SCISSORS_POKE:
                 switch (User.getPetType()) {
                     case POWER: {
-
+                        if(targetSkillChoice == Skills.ROCK_THROW)
+                        {
+                            conditionalDamage = randomDamage * 5;
+                        }
                     }
                     case SPEED: {
-
+                        if(Target.calculateHpPercent() <= 25 && chosenSkill != targetSkillChoice)
+                        {
+                            conditionalDamage = 12.5;
+                        }
                     }
                     case INTELLIGENCE: {
 
                     }
                 }
         }
-
 
         //Returns total damage dealt by move
         return conditionalDamage;
