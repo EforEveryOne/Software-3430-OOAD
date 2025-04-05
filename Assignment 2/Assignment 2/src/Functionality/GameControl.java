@@ -11,11 +11,20 @@ import Players.Player;
 import Players.Types.PlayerTypes;
 
 // Control
+
+
+
+// so... actually control should use playable
+// like playable.chooseSkill() without know the concrete class.
+
+
 public class GameControl {
     public GameControl()
     {
         // Constructor
     }
+
+
 
 
     // Input collection to start the game
@@ -138,6 +147,7 @@ public class GameControl {
 
 
     // Ask user for skill choices and assign them to pets before the round
+    // i think this isnt right with SRS and needs different output
     public void preparePetsForRound(Pet pet1, Pet pet2) {
         int skillChoice1 = Input.INSTANCE.getSkillChoice(pet1.getPetName());
         pet1.setNextSkillChoice(Skills.values()[skillChoice1 - 1]);
@@ -181,9 +191,9 @@ public class GameControl {
 
         // Loop through fights so GameControl can handle input
         for (int i = 0; i < numberOfFights; i++) {
-            Output.INSTANCE.printFightHeader(i); // output belongs in control
+            Output.INSTANCE.printFightHeader(i);
 
-            preparePetsForRound(player1.getPet(), player2.getPet());
+//            preparePetsForRound(player1.getPet(), player2.getPet());
 
             Fight fight = battle.getFights()[i];
 
@@ -192,11 +202,14 @@ public class GameControl {
             while (!fight.isFightWon()) {
                 Output.INSTANCE.printRoundStart(round);
 
+                preparePetsForRound(player1.getPet(), player2.getPet());
+
                 Output.INSTANCE.printTurnStart(player1.getPet().getPetName());
+
+
                 Output.INSTANCE.printTurnStart(player2.getPet().getPetName());
 
                 fight.playRound(round); // updates damage, winner flags, etc.
-
 
                 // does output order matter? what about other damage types? what about "internal pet list"?
                 // Output damage results after fight finishes logic
