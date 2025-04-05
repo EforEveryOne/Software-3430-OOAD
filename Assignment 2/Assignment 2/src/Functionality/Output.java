@@ -61,13 +61,14 @@ public enum Output {
 
 
     // ----- Combat Related Output -----
-    public void printSkillResult(String attackerName, String skillName, double baseDamage, double conditionalDamage, double totalDamage)
-    {
+    public void printSkillResult(String attackerName, String skillName, double randomDamage, double conditionalDamage, double totalDamage) {
         print(attackerName + " used " + skillName + "!");
-        print("  Base Damage: " + baseDamage);
+        print("  Random Damage: " + randomDamage);
         print("  Conditional Bonus: " + conditionalDamage);
         print("  Total Damage: " + totalDamage);
     }
+
+
 
     public void printPetStatus(String petName, double hp, int cooldowns)
     {

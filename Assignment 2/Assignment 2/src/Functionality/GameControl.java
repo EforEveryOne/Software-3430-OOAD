@@ -185,15 +185,74 @@ public class GameControl {
             preparePetsForRound(player1.getPet(), player2.getPet());
 
             Fight fight = battle.getFights()[i];
-            fight.performFight();
+
+
+            int round = 1;
+            while (!fight.isFightWon()) {
+                Output.INSTANCE.printRoundStart(round);
+
+                Output.INSTANCE.printTurnStart(player1.getPet().getPetName());
+                Output.INSTANCE.printTurnStart(player2.getPet().getPetName());
+
+                fight.playRound(round); // updates damage, winner flags, etc.
+
+
+                // does output order matter? what about other damage types? what about "internal pet list"?
+                // Output damage results after fight finishes logic
+                Output.INSTANCE.printSkillResult(
+                        player1.getPet().getPetName(),
+                        fight.getPet1SkillUsed().toString(),
+                        fight.getPet1RandomDamage(),
+                        fight.getPet1ConditionalDamage(),
+                        fight.getPet1DamageDealt()
+                );
+
+                Output.INSTANCE.printSkillResult(
+                        player2.getPet().getPetName(),
+                        fight.getPet2SkillUsed().toString(),
+                        fight.getPet2RandomDamage(),
+                        fight.getPet2ConditionalDamage(),
+                        fight.getPet2DamageDealt()
+                );
+
+                round++;
+            }
+
+
+
+//            // Output round start
+//            Output.INSTANCE.printRoundStart(i + 1);
+//
+//            // Output turn start
+//            Output.INSTANCE.printTurnStart(player1.getPet().getPetName());
+//            Output.INSTANCE.printTurnStart(player2.getPet().getPetName());
+//
+//            fight.performFight();
+//
+//            // does output order matter? what about other damage types? what about "internal pet list"?
+//            // Output damage results after fight finishes logic
+//            Output.INSTANCE.printSkillResult(
+//                    player1.getPet().getPetName(),
+//                    fight.getPet1SkillUsed().toString(),
+//                    fight.getPet1RandomDamage(),
+//                    fight.getPet1ConditionalDamage(),
+//                    fight.getPet1DamageDealt()
+//            );
+//
+//            Output.INSTANCE.printSkillResult(
+//                    player2.getPet().getPetName(),
+//                    fight.getPet2SkillUsed().toString(),
+//                    fight.getPet2RandomDamage(),
+//                    fight.getPet2ConditionalDamage(),
+//                    fight.getPet2DamageDealt()
+//            );
+
+
 
             Pet winner = fight.getWinner();
 
             battle.updateScore(winner);
         }
-
-        //battle.startFights();
-
 
         // handling output
         String player1Name = player1.getPlayerName();
@@ -215,6 +274,7 @@ public class GameControl {
             overallWinner = "Tied Battle";
         }
 
+        // this is the play again logic
         // add w/e else is needed
         Output.INSTANCE.printBattleSummary(player1Name, score1, player2Name, score2, overallWinner);
 
