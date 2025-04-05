@@ -40,14 +40,4 @@ public class Player {
     {
         return pet.getPlayableUid();
     }
-
-    // should be handled in gamecontrol, not player entity. for EBC
-    //choose skill
-    public int selectSkill()
-    {
-        String name = getName();
-        int skill = Input.INSTANCE.getSkillChoice(name);
-
-        return skill;
-    }
 }

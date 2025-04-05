@@ -18,8 +18,5 @@ public class Main {
 
         Output.INSTANCE.print("Game setup test completed. (much still not implemented yet)");
 
-
-        // can hardcode some values for faster testing but now everything should be able to start making progress.
-
     }
 }

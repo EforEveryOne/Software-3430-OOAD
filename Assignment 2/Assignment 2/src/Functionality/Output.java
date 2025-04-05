@@ -13,7 +13,8 @@ public enum Output {
     // Prints round header and information about pet order (ordered by HP descending).
     public void printRoundStart(int roundNumber)
     {
-        // TODO: Print round start header and any required context
+        print("\n--- Round " + roundNumber + " ---");
+        // how to handle internal list?
     }
 
     // format stuff
@@ -25,7 +26,7 @@ public enum Output {
 
     public void printTurnStart(String petName)
     {
-        // TODO: Print message indicating pet's turn
+        print(petName + "'s turn begins.");
     }
 
 
@@ -42,13 +43,13 @@ public enum Output {
 
     public void printTurnSkipped(String petName)
     {
-        // TODO: Indicate that the turn was skipped due to cooldown
+        print(petName + " skipped their turn (skill on cooldown).");
     }
 
 
     public void printInvalidSkillChoice()
     {
-        // TODO: Prompt user to enter a valid skill choice again
+        print("Invalid skill choice. Please choose 1, 2, or 3.");
     }
 
 
@@ -57,30 +58,30 @@ public enum Output {
         print("Winner: " + winnerName);
     }
 
-    // ----- Combat-Related Output -----
 
+
+    // ----- Combat Related Output -----
     public void printSkillResult(String attackerName, String skillName, double baseDamage, double conditionalDamage, double totalDamage)
     {
-        // TODO: Summarize skill usage and total damage
+        print(attackerName + " used " + skillName + "!");
+        print("  Base Damage: " + baseDamage);
+        print("  Conditional Bonus: " + conditionalDamage);
+        print("  Total Damage: " + totalDamage);
     }
 
     public void printPetStatus(String petName, double hp, int cooldowns)
     {
-        // TODO: Print pet HP and skill cooldowns
+        print(petName + " | HP: " + hp + " | Cooldowns: " + cooldowns);
     }
 
 
     public void printBattleSummary(String player1Name, int wins1, String player2Name, int wins2, String overallWinner)
     {
-        // TODO: Display overall battle results
+        print("\n=== Battle Summary ===");
+        print(player1Name + ": " + wins1 + " wins");
+        print(player2Name + ": " + wins2 + " wins");
+        print("Overall Winner: " + overallWinner);
     }
-
-    public void promptPlayAgain()
-    {
-        // TODO: Ask user if they want to start a new battle
-    }
-
-
 
 
 

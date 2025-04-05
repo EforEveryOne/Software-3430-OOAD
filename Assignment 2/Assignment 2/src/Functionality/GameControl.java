@@ -43,8 +43,8 @@ public class GameControl {
 
         // Initialize Battle and begin fights using player1 and player2
         Battle battle = new Battle(numberOfFights, player1, player2);
-        battle.startFights();
-
+        //battle.startFights();
+        // TODO: Will need to update this with the flow from the hardcode test values
 
     }
 
@@ -136,8 +136,8 @@ public class GameControl {
 
 
 
+    // Ask user for skill choices and assign them to pets before the round
     public void preparePetsForRound(Pet pet1, Pet pet2) {
-        // Ask user for skill choices and assign them to pets before the round
         int skillChoice1 = Input.INSTANCE.getSkillChoice(pet1.getPetName());
         pet1.setNextSkillChoice(Skills.values()[skillChoice1 - 1]);
 
@@ -152,6 +152,7 @@ public class GameControl {
 
 
 
+    // TODO: make sure game works then go back to manual input!
     // for testing
     public void setupGameWithHardcodedValues()
     {
@@ -185,6 +186,10 @@ public class GameControl {
 
             Fight fight = battle.getFights()[i];
             fight.performFight();
+
+            Pet winner = fight.getWinner();
+
+            battle.updateScore(winner);
         }
 
         //battle.startFights();
@@ -213,9 +218,11 @@ public class GameControl {
         // add w/e else is needed
         Output.INSTANCE.printBattleSummary(player1Name, score1, player2Name, score2, overallWinner);
 
-
-
-
+        if (Input.INSTANCE.playAgain()) {
+            setupGameWithHardcodedValues();
+        } else {
+            Output.INSTANCE.print("Thanks for playing!");
+        }
 
     }
 }

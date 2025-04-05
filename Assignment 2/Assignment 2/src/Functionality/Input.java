@@ -112,6 +112,21 @@ public enum Input {
         return input;
     }
 
+    public boolean playAgain() {
+        String input;
+        while (true) {
+            System.out.print("Do you want to play again? (y/n): ");
+            input = scanner.nextLine().trim().toLowerCase();
+            if (input.equals("y") || input.equals("yes")) {
+                return true;
+            } else if (input.equals("n") || input.equals("no")) {
+                return false;
+            } else {
+                System.out.println("Please enter y or n.");
+            }
+        }
+    }
+
 
 
 

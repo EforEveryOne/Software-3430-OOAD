@@ -4,8 +4,11 @@ import Players.*;
 
 
 // Entity
-// owns an array of Fight(s), tracks number of fights and scores, determines overall battle winner.
-// should NOT output, that should be moved to control.
+// Store Fight [] fights
+// Initialize them in a constructor.
+// Track scores. playerOneScore playerTwoScore
+// Decide who won each fight.
+// Store winner and update scores after each fight.
 
 public class Battle {
     public Fight[] fights;
@@ -56,54 +59,19 @@ public class Battle {
     }
 
 
+    public void updateScore(Pet winner)
+    {
+        if (winner == player1.getPet()) {
+            playerOneScore += 1;
+        } else if (winner == player2.getPet()) {
+            playerTwoScore += 1;
+        } else if (winner == fights[0].getTiedBattleFlag()) //Case for tie
+        {
+            playerOneScore += 1;
+            playerTwoScore += 1;
+        } else {
 
-
-
-    //Method to begin fights within battle
-    public void startFights() {
-        //Full Battle Logic
-
-
-        for (int i = 0; i < numberOfFights; i++) {
-            //Output.INSTANCE.printFightHeader(i);
-            Fight currentFight = fights[i];
-            currentFight.performFight();
-            Pet winner = currentFight.getWinner();
-
-            // USE THIS
-            // The idea is the player knows their pet, but pet shouldn't know their player. EBC
-            // so we avoid pet calling for the player.
-            if (winner == player1.getPet()) {
-                playerOneScore += 1;
-            } else if (winner == player2.getPet()) {
-                playerTwoScore += 1;
-            } else if (winner == currentFight.getTiedBattleFlag()) //Case for tie
-            {
-                playerOneScore += 1;
-                playerTwoScore += 1;
-            } else {
-
-                throw new RuntimeException("Could not determine winner's player.");
-            }
+            throw new RuntimeException("Could not determine winner's player.");
         }
-
-
-
-
-
-
-
-        // should be handled in game control. NOT output in battle
-        //Output for end of Battle Logic
-//        String winner;
-//
-//        if (playerOneScore > playerTwoScore) {
-//            winner = player1.getPlayerName();
-//        } else if (playerOneScore < playerTwoScore) {
-//            winner = player2.getPlayerName();
-//        } else {
-//            winner = "Tied Batttle";
-//        }
-//        Output.INSTANCE.printBattleSummary(player1.getPlayerName(), playerOneScore, player2.getPlayerName(), playerTwoScore, winner);
     }
 }
