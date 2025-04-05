@@ -29,6 +29,11 @@ public class Pet implements Playable{
     private String petName;
     private PetTypes petType;
 
+    //0 = ROCK_THROW
+    //1 = PAPER_CUT
+    //2 = SCISSORS_POKE
+    private int[] skillCooldowns;
+
 
 
 
@@ -40,6 +45,7 @@ public class Pet implements Playable{
         this.currentHp = hp;
         this.playerName = playerName;
         this.petType = petType;
+        this.skillCooldowns = new int[3];
     }
 
 
@@ -195,27 +201,50 @@ public class Pet implements Playable{
     //Skill Recharge Time
     @Override
     public int getSkillRechargeTime(Skills skill) {
-
-        if(skill == Skills.ROCK_THROW){
-
+        switch(skill){
+            case ROCK_THROW -> {
+                return skillCooldowns[0];
+            }
+            case PAPER_CUT -> {
+                return skillCooldowns[1];
+            }
+            case SCISSORS_POKE -> {
+                return skillCooldowns[2];
+            }
+            default -> {
+                return 0;
+            }
         }
-        else if(skill == Skills.PAPER_CUT){
-
-        }
-        else if (skill == Skills.SCISSORS_POKE){
-
-        }
-        return 0;
     }
 
     @Override
     public void setRechargeTime(Skills skill, int rechargeTime) {
+        switch(skill){
+            case ROCK_THROW ->
+                skillCooldowns[0] = rechargeTime;
+            case PAPER_CUT ->
+                skillCooldowns[1] = rechargeTime;
+            case SCISSORS_POKE ->
+                skillCooldowns[2] = rechargeTime;
+
+        }
 
     }
 
     @Override
     public void decrementRechargeTimes() {
-
+        if(skillCooldowns[0] > 0)
+        {
+            skillCooldowns[0] = skillCooldowns[0] - 1;
+        }
+        if(skillCooldowns[1] > 0)
+        {
+            skillCooldowns[1] = skillCooldowns[0] - 1;
+        }
+        if(skillCooldowns[2] > 0)
+        {
+            skillCooldowns[2] = skillCooldowns[0] - 1;
+        }
     }
 
     //RESETS THE WHOLE PET
