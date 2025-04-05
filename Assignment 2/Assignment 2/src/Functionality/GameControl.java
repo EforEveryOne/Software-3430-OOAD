@@ -2,6 +2,7 @@ package Functionality;
 import Battles.Battle;
 import Battles.Fight;
 import Pets.Pet;
+import Pets.Playable;
 import Pets.Skills.Skills;
 import Pets.Types.IntelligencePet;
 import Pets.Types.PetTypes;
@@ -214,6 +215,28 @@ public class GameControl {
                         fight.getPet2ConditionalDamage(),
                         fight.getPet2DamageDealt()
                 );
+
+                // FOR LATER
+                // something like this for the internal pet list for scalability, will need to make methods in Fight
+//                for (Playable pet : battle.getAllPlayables()) {
+//                    Output.INSTANCE.printSkillResult(
+//                            pet.getPetName(),
+//                            fight.getPetSkillUsed(pet),
+//                            fight.getPetRandomDamage(pet),
+//                            fight.getPetConditionalDamage(pet),
+//                            fight.getPetTotalDamageDealt(pet)
+//                    );
+//                }
+
+
+
+
+
+
+
+
+
+
 
                 round++;
             }
