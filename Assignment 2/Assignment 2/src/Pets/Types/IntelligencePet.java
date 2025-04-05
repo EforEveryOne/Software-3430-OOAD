@@ -17,10 +17,14 @@ public class IntelligencePet extends Pet {
 
     private String playerName;
 
+
+
+
     public IntelligencePet(String petName, int UID, double hp, String playerName) {
-        this.petName = petName;
-        this.UID = UID;
-        this.hp = hp;
-        this.playerName = playerName;
+        super(petName, UID, hp, playerName, PetTypes.INTELLIGENCE);
+//        this.petName = petName;
+//        this.UID = UID;
+//        this.hp = hp;
+//        this.playerName = playerName;
     }
 }

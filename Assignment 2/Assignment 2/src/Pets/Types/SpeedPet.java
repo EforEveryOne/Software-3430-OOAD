@@ -17,10 +17,12 @@ public class SpeedPet extends Pet {
 
     private String playerName;
 
+
     public SpeedPet(String petName, int UID, double hp, String playerName) {
-        this.petName = petName;
-        this.UID = UID;
-        this.hp = hp;
-        this.playerName = playerName;
+        super(petName, UID, hp, playerName, PetTypes.SPEED);
+//        this.petName = petName;
+//        this.UID = UID;
+//        this.hp = hp;
+//        this.playerName = playerName;
     }
 }

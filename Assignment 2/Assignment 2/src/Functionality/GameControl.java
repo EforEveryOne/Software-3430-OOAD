@@ -1,5 +1,6 @@
 package Functionality;
 import Battles.Battle;
+import Battles.Fight;
 import Pets.Pet;
 import Pets.Skills.Skills;
 import Pets.Types.IntelligencePet;
@@ -134,6 +135,23 @@ public class GameControl {
     }
 
 
+
+    public void preparePetsForRound(Pet pet1, Pet pet2) {
+        // Ask user for skill choices and assign them to pets before the round
+        int skillChoice1 = Input.INSTANCE.getSkillChoice(pet1.getPetName());
+        pet1.setNextSkillChoice(Skills.values()[skillChoice1 - 1]);
+
+        int skillChoice2 = Input.INSTANCE.getSkillChoice(pet2.getPetName());
+        pet2.setNextSkillChoice(Skills.values()[skillChoice2 - 1]);
+    }
+
+
+
+
+
+
+
+
     // for testing
     public void setupGameWithHardcodedValues()
     {
@@ -157,7 +175,47 @@ public class GameControl {
         player2.setPet(pet2);
 
         Battle battle = new Battle(numberOfFights, player1, player2);
-        battle.startFights();
+
+
+        // Loop through fights so GameControl can handle input
+        for (int i = 0; i < numberOfFights; i++) {
+            Output.INSTANCE.printFightHeader(i); // output belongs in control
+
+            preparePetsForRound(player1.getPet(), player2.getPet());
+
+            Fight fight = battle.getFights()[i];
+            fight.performFight();
+        }
+
+        //battle.startFights();
+
+
+        // handling output
+        String player1Name = player1.getPlayerName();
+        String player2Name = player2.getPlayerName();
+        int score1 = battle.getPlayerOneScore();
+        int score2 = battle.getPlayerTwoScore();
+
+        String overallWinner;
+        if (score1 > score2)
+        {
+            overallWinner = player1Name;
+        }
+        else if (score2 > score1)
+        {
+            overallWinner = player2Name;
+        }
+        else
+        {
+            overallWinner = "Tied Battle";
+        }
+
+        // add w/e else is needed
+        Output.INSTANCE.printBattleSummary(player1Name, score1, player2Name, score2, overallWinner);
+
+
+
+
 
     }
 }

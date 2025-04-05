@@ -2,6 +2,17 @@ package Battles;
 import Functionality.*;
 import Pets.*;
 import Pets.Skills.*;
+import Pets.Types.PetTypes;
+
+
+// Entity (our fight logic)
+// Fight should own and manage state battle logic for a single fight
+// store and compare pets involved
+// handle turn choices but not control them
+// combat resolution such as calculate dmg or update hp, winning logic
+// it should not be doing output for EBC since fight is an entity.
+
+
 
 public class Fight {
     private final Pet pet1;
@@ -10,19 +21,39 @@ public class Fight {
     public Pet Winner; //Pet storage to store winner of fight
     boolean fightWon; //Flag that ends the fight when set true
 
+
+
+    private Skills pet1SkillUsed;
+    private Skills pet2SkillUsed;
+    private double pet1DamageDealt;
+    private double pet2DamageDealt;
+
+
+
+
+
     //Constructor
     public Fight(Pet pet1, Pet pet2) {
         this.pet1 = pet1;
         this.pet2 = pet2;
-        this.tiedBatleFlag = new Pet();
+        this.tiedBatleFlag = new Pet("tieFlag", -1, 1.0, "none", PetTypes.INTELLIGENCE);
+
+//        this.tiedBatleFlag = new Pet();
         fightWon = false;
     }
 
+    // should NOT have output. Handle the output in GameControl
+    // maybe return a summary object that GameControl can use to output instead.
     //Method for Fight Logic
     public void performFight() {
         int roundNumber = 1;
         while(!fightWon)
         {
+
+
+
+
+
             Output.INSTANCE.printRoundStart(roundNumber);
             //Round classes used to allow for both pets to be chosen and act "simultaneously"
             Round turn1turn = new Round(pet1);
@@ -39,14 +70,28 @@ public class Fight {
             double pet1TotalDamage = 0;
             double pet2TotalDamage = 0;
 
+
+
+            // gamecontrol will need these
+            this.pet1SkillUsed = pet1ChosenSkill;
+            this.pet2SkillUsed = pet2ChosenSkill;
+            this.pet1DamageDealt = pet1TotalDamage;
+            this.pet2DamageDealt = pet2TotalDamage;
+
+
+
+
+
             //Skills are chosen
             Output.INSTANCE.printTurnStart(pet1.getPetName());
             //Output.INSTANCE.printAvailableSkills(pet1); //Needs Implement
-            pet1ChosenSkill = turn1turn.getSkillChoice();
+            pet1ChosenSkill = pet1.chooseSkill();
+            //pet1ChosenSkill = turn1turn.getSkillChoice();
 
             Output.INSTANCE.printTurnStart(pet2.getPetName());
             //Output.INSTANCE.printAvailableSkills(pet2); //Needs Implement
-            pet2ChosenSkill = turn2turn.getSkillChoice();
+            pet2ChosenSkill = pet2.chooseSkill();
+            //pet2ChosenSkill = turn2turn.getSkillChoice();
 
             //Damage calculations utilizing Damage and GameControl to handle values
             pet1RandomDamage = RandomClass.INSTANCE.generateRandomDamage();
@@ -68,8 +113,12 @@ public class Fight {
             double pet1UpdatedHp = pet1.getCurrentHp() - pet2TotalDamage;
             double pet2UpdatedHp = pet2.getCurrentHp() - pet1TotalDamage;
 
-            pet1.updateHp(pet1UpdatedHp);
-            pet2.updateHp(pet2UpdatedHp);
+
+            // we need to set the CURRENT hp, not change the max hp
+            pet1.setCurrentHp(pet1UpdatedHp);
+            pet2.setCurrentHp(pet2UpdatedHp);
+//            pet1.updateHp(pet1UpdatedHp);
+//            pet2.updateHp(pet2UpdatedHp);
 
             //Outputting Damage Results
             Output.INSTANCE.printSkillResult(pet1.getPetName(), pet1ChosenSkill.toString(), pet1ConditionalDamage,pet1RandomDamage,pet1TotalDamage);
@@ -131,5 +180,22 @@ public class Fight {
     public Pet getWinner() {
         return Winner;
     }
+
+
+
+
+    public Skills getPet1SkillUsed() {
+        return pet1SkillUsed;
+    }
+    public Skills getPet2SkillUsed() {
+        return pet2SkillUsed;
+    }
+    public double getPet1DamageDealt() {
+        return pet1DamageDealt;
+    }
+    public double getPet2DamageDealt() {
+        return pet2DamageDealt;
+    }
+
 
 }

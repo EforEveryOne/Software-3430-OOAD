@@ -5,6 +5,8 @@ import Pets.Types.*;
 import Players.*;
 import Players.Types.PlayerTypes;
 
+
+// Entity
 public class Pet implements Playable{
 
     // Pet shouldn't know who controls it (the player, but player can know their pet).
@@ -26,6 +28,19 @@ public class Pet implements Playable{
 
     private String petName;
     private PetTypes petType;
+
+
+
+
+// pet needs a constructor still
+    public Pet(String petName, int UID, double hp, String playerName, PetTypes petType) {
+        this.petName = petName;
+        this.UID = UID;
+        this.hp = hp;
+        this.currentHp = hp;
+        this.playerName = playerName;
+        this.petType = petType;
+    }
 
 
 
@@ -137,29 +152,45 @@ public class Pet implements Playable{
     }
 
 
-    //Returns a skill based on user input
+
+// trying to fix null issue so we can test the game.
+    private Skills nextSkillChoice; // temporarily holds skill for chooseSkill()
+
+    public void setNextSkillChoice(Skills skill) {
+        this.nextSkillChoice = skill;
+    }
+
     @Override
     public Skills chooseSkill() {
-        int choice = -1; //Method in player will give choice value
-
-        if(choice == 0){
-
-            return Skills.ROCK_THROW;
-        }
-        else if(choice == 1){
-
-            return Skills.PAPER_CUT;
-        }
-        else if(choice == 2){
-
-            return Skills.SCISSORS_POKE;
-
-        }
-        else{
-            return null;
-        }
-
+        return nextSkillChoice;
     }
+
+
+
+    // pet should NOT be asking user for input.
+    //Returns a skill based on user input
+//    @Override
+//    public Skills chooseSkill() {
+//        int choice = -1; //Method in player will give choice value
+//
+//        if(choice == 0){
+//
+//            return Skills.ROCK_THROW;
+//        }
+//        else if(choice == 1){
+//
+//            return Skills.PAPER_CUT;
+//        }
+//        else if(choice == 2){
+//
+//            return Skills.SCISSORS_POKE;
+//
+//        }
+//        else{
+//            return null;
+//        }
+//
+//    }
 
     //Skill Recharge Time
     @Override

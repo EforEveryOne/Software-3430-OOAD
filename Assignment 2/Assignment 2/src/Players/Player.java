@@ -8,6 +8,7 @@ public class Player {
     private PlayerTypes playerType;
 
 
+    // entity.
     // so player actually needs a pet.
     // player is an entity, but it will own another entity. This should work since it is not circular communication.
     private Pet pet;
@@ -40,6 +41,7 @@ public class Player {
         return pet.getPlayableUid();
     }
 
+    // should be handled in gamecontrol, not player entity. for EBC
     //choose skill
     public int selectSkill()
     {
@@ -48,5 +50,4 @@ public class Player {
 
         return skill;
     }
-
 }

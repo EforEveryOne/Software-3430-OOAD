@@ -18,10 +18,11 @@ public class PowerPet extends Pet {
     private String playerName;
 
     public PowerPet(String petName, int UID, double hp, String playerName) {
-        this.petName = petName;
-        this.UID = UID;
-        this.hp = hp;
-        this.playerName = playerName;
+        super(petName, UID, hp, playerName, PetTypes.POWER);
+//        this.petName = petName;
+//        this.UID = UID;
+//        this.hp = hp;
+//        this.playerName = playerName;
     }
 
 
