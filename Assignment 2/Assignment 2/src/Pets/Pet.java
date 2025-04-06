@@ -233,18 +233,24 @@ public class Pet implements Playable{
 
     @Override
     public void decrementRechargeTimes() {
-        if(skillCooldowns[0] > 0)
-        {
-            skillCooldowns[0] = skillCooldowns[0] - 1;
+        for (int i = 0; i < skillCooldowns.length; i++) {
+            if (skillCooldowns[i] > 0) {
+                skillCooldowns[i]--;
+            }
         }
-        if(skillCooldowns[1] > 0)
-        {
-            skillCooldowns[1] = skillCooldowns[0] - 1;
-        }
-        if(skillCooldowns[2] > 0)
-        {
-            skillCooldowns[2] = skillCooldowns[0] - 1;
-        }
+        // issue was comparing to skillCooldowns[0] instead of checking for the specific skill
+//        if(skillCooldowns[0] > 0)
+//        {
+//            skillCooldowns[0] = skillCooldowns[0] - 1;
+//        }
+//        if(skillCooldowns[1] > 0)
+//        {
+//            skillCooldowns[1] = skillCooldowns[0] - 1;
+//        }
+//        if(skillCooldowns[2] > 0)
+//        {
+//            skillCooldowns[2] = skillCooldowns[0] - 1;
+//        }
     }
 
     //RESETS THE WHOLE PET
