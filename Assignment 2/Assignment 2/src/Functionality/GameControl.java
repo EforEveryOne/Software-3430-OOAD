@@ -2,12 +2,14 @@ package Functionality;
 import Battles.Battle;
 import Battles.Fight;
 import Pets.Pet;
+import Pets.PetFactory;
 import Pets.Playable;
 import Pets.Skills.Skills;
 import Pets.Types.IntelligencePet;
 import Pets.Types.PetTypes;
 import Pets.Types.SpeedPet;
 import Players.Player;
+import Players.PlayerFactory;
 import Players.Types.PlayerTypes;
 import java.util.List;
 
@@ -19,63 +21,34 @@ public class GameControl {
         // Constructor
     }
 
-
     // Input collection to start the game
     public void setupGame()
     {
-        Output.INSTANCE.print("Inside GameControl -- testing");
         Output.INSTANCE.print("Battle Pets initializing . . .");
 
         int numberOfFights = Input.INSTANCE.getNumberOfFights();
-
-        // number of players?
-
         int seed = Input.INSTANCE.getRandomSeed();
-        // TODO: Store seed using a Random utility class
+        RandomClass.INSTANCE.setSeed(seed);
         Output.INSTANCE.print("Seed set to: " + seed);
         Output.INSTANCE.print("Number of fights: " + numberOfFights);
 
+        // Use factories
+        PetFactory petFactory = new PetFactory();
+        PlayerFactory playerFactory = new PlayerFactory();
 
-        // Setup player 1
-        Player player1 = setupPlayer(1);
+        Output.INSTANCE.print("Setting up Player 1");
+        Pet pet1 = petFactory.createPet();
+        Player player1 = playerFactory.createPlayer(pet1.getPlayerName(), PlayerTypes.HUMAN, pet1);
 
-        // Setup player 2
-        Player player2 = setupPlayer(2);
+        Output.INSTANCE.print("Setting up Player 2");
+        Pet pet2 = petFactory.createPet();
+        Player player2 = playerFactory.createPlayer(pet2.getPlayerName(), PlayerTypes.HUMAN, pet2);
 
-
-
-        // Initialize Battle and begin fights using player1 and player2
+        // Run battle
         Battle battle = new Battle(numberOfFights, player1, player2);
-        //battle.startFights();
-        // TODO: Will need to update this with the flow from the hardcode test values
+        runBattle(battle);
 
     }
-
-    private Player setupPlayer(int playerNumber)
-    {
-        Output.INSTANCE.print("Setting up Player " + playerNumber);
-
-
-        String playerName = Input.INSTANCE.getPlayerName();
-        String petName = Input.INSTANCE.getPetName();
-        int petTypeIndex = Input.INSTANCE.getPetType();
-        double startingHP = Input.INSTANCE.getStartingHP();
-
-        PetTypes petType = PetTypes.values()[petTypeIndex - 1];
-
-
-        // TODO: Create Player using PlayerFactory
-
-        // TODO: Create Pet using PetFactory
-
-        // need the player and pet factory
-        return null;
-    }
-
-
-
-
-
 
     //Method to take in a move and calculate the damage for it, immediately passes this value to damage class
     public static double calculateConditionalDamage(Pet User, Pet Target, Skills chosenSkill, Skills targetSkillChoice, double randomDamage)
@@ -202,11 +175,65 @@ public class GameControl {
     }
 
 
+    private void runBattle(Battle battle) {
+        for (int i = 0; i < battle.getFights().length; i++) {
+            Output.INSTANCE.printFightHeader(i);
 
-    // TODO: make sure game works then go back to manual input!
-    // for testing
-    public void setupGameWithHardcodedValues()
-    {
+            for (Playable pet : battle.getAllPlayables()) {
+                pet.reset();
+            }
+
+            Fight fight = battle.getFights()[i];
+
+            int round = 1;
+            while (!fight.isFightWon()) {
+                printRoundStartDetails(round, battle.getPlayablesSortedByHP());
+
+                for (Playable pet : battle.getAllPlayables()) {
+                    Output.INSTANCE.printTurnStart(pet.getPetName());
+                    showSkillOptions(pet);
+                    preparePetForTurn(pet);
+                }
+
+                fight.playRound(round);
+
+                for (Playable pet : battle.getAllPlayables()) {
+                    Output.INSTANCE.printSkillResult(
+                            pet.getPetName(),
+                            fight.getPetSkillUsed(pet).toString(),
+                            fight.getPetRandomDamage(pet),
+                            fight.getPetConditionalDamage(pet),
+                            fight.getPetTotalDamageDealt(pet)
+                    );
+                }
+
+                round++;
+            }
+
+            battle.updateScore(fight.getWinner());
+        }
+
+        String player1Name = battle.getPlayer1().getPlayerName();
+        String player2Name = battle.getPlayer2().getPlayerName();
+        int score1 = battle.getPlayerOneScore();
+        int score2 = battle.getPlayerTwoScore();
+
+        String overallWinner = determineWinner(player1Name, score1, player2Name, score2);
+        Output.INSTANCE.printBattleSummary(player1Name, score1, player2Name, score2, overallWinner);
+
+        if (Input.INSTANCE.playAgain()) {
+            setupGame(); // Restart using manual mode
+        } else {
+            Output.INSTANCE.print("Thanks for playing!");
+        }
+    }
+
+
+
+
+    // TODO: make sure game works according to the test case in assignment 3
+    // for testing, this is only 1 of the two test cases
+    public void setupGameWithHardcodedValues() {
         Output.INSTANCE.print("Battle Pets initializing with hardcoded values...");
 
         int numberOfFights = 1;
@@ -228,63 +255,6 @@ public class GameControl {
 
         Battle battle = new Battle(numberOfFights, player1, player2);
 
-
-
-        // Loop through fights so GameControl can handle input
-        for (int i = 0; i < numberOfFights; i++) {
-            Output.INSTANCE.printFightHeader(i);
-
-            Fight fight = battle.getFights()[i];
-
-
-            int round = 1;
-            while (!fight.isFightWon()) {
-
-                // round stuff
-                printRoundStartDetails(round, battle.getPlayablesSortedByHP());
-
-                // turn stuff
-                for (Playable pet : battle.getAllPlayables()) {
-                    Output.INSTANCE.printTurnStart(pet.getPetName());
-                    showSkillOptions((Pet) pet);
-                    preparePetForTurn((Pet) pet);
-                }
-
-                // updates damage, winner flags, etc.
-                fight.playRound(round);
-
-                for (Playable pet : battle.getAllPlayables()) {
-                    Output.INSTANCE.printSkillResult(
-                            pet.getPetName(),
-                            fight.getPetSkillUsed(pet).toString(),
-                            fight.getPetRandomDamage(pet),
-                            fight.getPetConditionalDamage(pet),
-                            fight.getPetTotalDamageDealt(pet)
-                    );
-                }
-                round++;
-            }
-
-            Pet winner = fight.getWinner();
-
-            battle.updateScore(winner);
-        }
-
-
-        // handling output
-        String player1Name = player1.getPlayerName();
-        String player2Name = player2.getPlayerName();
-        int score1 = battle.getPlayerOneScore();
-        int score2 = battle.getPlayerTwoScore();
-
-        String overallWinner = determineWinner(player1Name, score1, player2Name, score2);
-        Output.INSTANCE.printBattleSummary(player1Name, score1, player2Name, score2, overallWinner);
-
-        if (Input.INSTANCE.playAgain()) {
-            setupGameWithHardcodedValues();
-        } else {
-            Output.INSTANCE.print("Thanks for playing!");
-        }
-
+        runBattle(battle);
     }
 }

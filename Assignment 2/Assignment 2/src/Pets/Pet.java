@@ -253,14 +253,18 @@ public class Pet implements Playable{
 //        }
     }
 
-    //RESETS THE WHOLE PET
+    //Resets the pet between fights, hp/cooldowns
     @Override
     public void reset() {
-        this.hp = 0;
-        this.currentHp = hp;
-        //this.player = null;
-        this.petType = null;
-        this.skillOrder = null;
+        // heal pet
+        resetHp();
+
+        // Reset skill cooldowns
+        for (Skills skill : Skills.values()) {
+            this.setRechargeTime(skill, 0);
+        }
+
+        // Any other flags if necessary
         this.isAwake = true;
     }
 }
