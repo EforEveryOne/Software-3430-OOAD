@@ -26,17 +26,54 @@ public enum Output {
 
     public void printTurnStart(String petName)
     {
-        print(petName + "'s turn begins.");
+        print("\n" + petName + "'s turn begins.");
     }
+
+
+
+
+
 
 
     // not sure what data types exactly.
-    public void printAvailableSkills(String petName, String skills, int cooldowns)
-    {
-        // TODO: Show skill list, highlighting available/unavailable ones
+//    public void printAvailableSkills(String petName, String skills, int cooldowns)
+//    {
+//        // TODO: Show skill list, highlighting available/unavailable ones
+//
+//        print("Choose a skill:\n1 - Rock Throw\n2 - Scissors Poke\n3 - Paper Cut");
+//    }
 
-        print("Choose a skill:\n1 - Rock Throw\n2 - Scissors Poke\n3 - Paper Cut");
+    public void printAvailableSkills(String petName, String[] skillNames, int[] cooldowns) {
+        print(petName + "'s available skills:");
+
+        for (int i = 0; i < skillNames.length; i++) {
+            String status;
+
+            if (cooldowns[i] == 0) {
+                status = "Ready";
+            } else {
+                status = "Recharge: " + cooldowns[i] + " round(s)";
+            }
+
+            print((i + 1) + " - " + skillNames[i] + " [" + status + "]" );
+        }
+        System.out.println();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -51,6 +88,11 @@ public enum Output {
     {
         print("Invalid skill choice. Please choose 1, 2, or 3.");
     }
+
+    public void printSkillOnCooldown(String skillName, int cooldown) {
+        print("That skill (" + skillName + ") is on cooldown for " + cooldown + " more round(s). Please choose a different skill.");
+    }
+
 
 
     public void printWinner(String winnerName)
@@ -74,6 +116,14 @@ public enum Output {
     {
         print(petName + " | HP: " + hp + " | Cooldowns: " + cooldowns);
     }
+
+
+
+    // just hp
+    public void printPetHP(String petName, double hp) {
+        print(petName + " | HP: " + hp);
+    }
+
 
 
     public void printBattleSummary(String player1Name, int wins1, String player2Name, int wins2, String overallWinner)

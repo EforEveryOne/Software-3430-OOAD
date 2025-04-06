@@ -70,7 +70,7 @@ public class Fight {
         //Pet1
         pet1.setRechargeTime(pet1ChosenSkill, 2);
         //Pet2
-        pet2.setRechargeTime(pet1ChosenSkill, 2);
+        pet2.setRechargeTime(pet2ChosenSkill, 2);
 
         // Save results so GameControl can output
         this.pet1SkillUsed = pet1ChosenSkill;

@@ -144,17 +144,55 @@ public class GameControl {
         return conditionalDamage;
     }
 
+    public void showSkillOptions(Pet pet) {
+        String petName = pet.getPetName();
+        Skills[] skills = Skills.values();
+        String[] skillNames = new String[skills.length];
+        int[] cooldowns = new int[skills.length];
 
+        for (int i = 0; i < skills.length; i++) {
+            skillNames[i] = formatSkillName(skills[i]);
+            cooldowns[i] = pet.getSkillRechargeTime(skills[i]);
+        }
 
-    // Ask user for skill choices and assign them to pets before the round
-    // i think this isnt right with SRS and needs different output
-    public void preparePetsForRound(Pet pet1, Pet pet2) {
-        int skillChoice1 = Input.INSTANCE.getSkillChoice(pet1.getPetName());
-        pet1.setNextSkillChoice(Skills.values()[skillChoice1 - 1]);
-
-        int skillChoice2 = Input.INSTANCE.getSkillChoice(pet2.getPetName());
-        pet2.setNextSkillChoice(Skills.values()[skillChoice2 - 1]);
+        Output.INSTANCE.printAvailableSkills(petName, skillNames, cooldowns);
     }
+
+
+
+    private String formatSkillName(Skills skill) {
+        return switch (skill) {
+            case ROCK_THROW -> "Rock Throw";
+            case PAPER_CUT -> "Paper Cut";
+            case SCISSORS_POKE -> "Scissors Poke";
+        };
+    }
+
+
+
+
+
+
+    // Scalable
+    public void preparePetForTurn(Pet pet) {
+        Skills[] allSkills = Skills.values();
+        int choice = -1;
+
+        while (true) {
+            choice = Input.INSTANCE.getSkillChoice(pet.getPetName());
+            Skills selected = allSkills[choice - 1];
+            int cooldown = pet.getSkillRechargeTime(selected);
+
+            if (cooldown == 0) {
+                pet.setNextSkillChoice(selected);
+                break;
+            } else {
+                String skillName = formatSkillName(selected);
+                Output.INSTANCE.printSkillOnCooldown(skillName, cooldown);
+            }
+        }
+    }
+
 
 
 
@@ -193,8 +231,6 @@ public class GameControl {
         for (int i = 0; i < numberOfFights; i++) {
             Output.INSTANCE.printFightHeader(i);
 
-//            preparePetsForRound(player1.getPet(), player2.getPet());
-
             Fight fight = battle.getFights()[i];
 
 
@@ -202,12 +238,25 @@ public class GameControl {
             while (!fight.isFightWon()) {
                 Output.INSTANCE.printRoundStart(round);
 
-                preparePetsForRound(player1.getPet(), player2.getPet());
+                Output.INSTANCE.printPetHP(pet1.getPetName(), pet1.getCurrentHp());
+                showSkillOptions(pet1);
+                Output.INSTANCE.printPetHP(pet2.getPetName(), pet2.getCurrentHp());
+                showSkillOptions(pet2);
 
-                Output.INSTANCE.printTurnStart(player1.getPet().getPetName());
 
 
-                Output.INSTANCE.printTurnStart(player2.getPet().getPetName());
+                Output.INSTANCE.printTurnStart(pet1.getPetName());
+                showSkillOptions(pet1);
+                preparePetForTurn(pet1); // Collect input, sets next skill
+
+                Output.INSTANCE.printTurnStart(pet2.getPetName());
+                showSkillOptions(pet2);
+                preparePetForTurn(pet2);
+
+
+
+
+
 
                 fight.playRound(round); // updates damage, winner flags, etc.
 
@@ -242,48 +291,8 @@ public class GameControl {
 //                }
 
 
-
-
-
-
-
-
-
-
-
                 round++;
             }
-
-
-
-//            // Output round start
-//            Output.INSTANCE.printRoundStart(i + 1);
-//
-//            // Output turn start
-//            Output.INSTANCE.printTurnStart(player1.getPet().getPetName());
-//            Output.INSTANCE.printTurnStart(player2.getPet().getPetName());
-//
-//            fight.performFight();
-//
-//            // does output order matter? what about other damage types? what about "internal pet list"?
-//            // Output damage results after fight finishes logic
-//            Output.INSTANCE.printSkillResult(
-//                    player1.getPet().getPetName(),
-//                    fight.getPet1SkillUsed().toString(),
-//                    fight.getPet1RandomDamage(),
-//                    fight.getPet1ConditionalDamage(),
-//                    fight.getPet1DamageDealt()
-//            );
-//
-//            Output.INSTANCE.printSkillResult(
-//                    player2.getPet().getPetName(),
-//                    fight.getPet2SkillUsed().toString(),
-//                    fight.getPet2RandomDamage(),
-//                    fight.getPet2ConditionalDamage(),
-//                    fight.getPet2DamageDealt()
-//            );
-
-
 
             Pet winner = fight.getWinner();
 
