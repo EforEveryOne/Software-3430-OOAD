@@ -12,9 +12,9 @@ public enum RandomClass {
     private Random randomGen = new Random();
 
     //Method for Generating random damage with base values to save time
-    public int generateRandomDamage()
+    public double generateRandomDamage()
     {
-        return randomGen.nextInt(0,5);
+        return randomGen.nextDouble(0,5);
     }
 
     // so we can set it for user input or testing
