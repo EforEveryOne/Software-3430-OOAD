@@ -118,30 +118,60 @@ public class Fight {
         return fightWon;
     }
 
-    public Skills getPet1SkillUsed() {
-        return pet1SkillUsed;
+
+    public Skills getPetSkillUsed(Playable pet) {
+        if (pet == pet1) return pet1SkillUsed;
+        if (pet == pet2) return pet2SkillUsed;
+        throw new IllegalArgumentException("Unknown pet in fight.");
     }
-    public Skills getPet2SkillUsed() {
-        return pet2SkillUsed;
+
+    public double getPetRandomDamage(Playable pet) {
+        if (pet == pet1) return pet1RandomDamage;
+        if (pet == pet2) return pet2RandomDamage;
+        throw new IllegalArgumentException("Unknown pet in fight.");
     }
-    public double getPet1DamageDealt() {
-        return pet1DamageDealt;
+
+    public double getPetConditionalDamage(Playable pet) {
+        if (pet == pet1) return pet1ConditionalDamage;
+        if (pet == pet2) return pet2ConditionalDamage;
+        throw new IllegalArgumentException("Unknown pet in fight.");
     }
-    public double getPet2DamageDealt() {
-        return pet2DamageDealt;
+
+    public double getPetTotalDamageDealt(Playable pet) {
+        if (pet == pet1) return pet1DamageDealt;
+        if (pet == pet2) return pet2DamageDealt;
+        throw new IllegalArgumentException("Unknown pet in fight.");
     }
-    public double getPet1RandomDamage() {
-        return pet1RandomDamage;
-    }
-    public double getPet1ConditionalDamage() {
-        return pet1ConditionalDamage;
-    }
-    public double getPet2RandomDamage() {
-        return pet2RandomDamage;
-    }
-    public double getPet2ConditionalDamage() {
-        return pet2ConditionalDamage;
-    }
+
+//    public Skills getPet1SkillUsed() {
+//        return pet1SkillUsed;
+//    }
+//    public Skills getPet2SkillUsed() {
+//        return pet2SkillUsed;
+//    }
+//    public double getPet1DamageDealt() {
+//        return pet1DamageDealt;
+//    }
+//    public double getPet2DamageDealt() {
+//        return pet2DamageDealt;
+//    }
+//    public double getPet1RandomDamage() {
+//        return pet1RandomDamage;
+//    }
+//    public double getPet1ConditionalDamage() {
+//        return pet1ConditionalDamage;
+//    }
+//    public double getPet2RandomDamage() {
+//        return pet2RandomDamage;
+//    }
+//    public double getPet2ConditionalDamage() {
+//        return pet2ConditionalDamage;
+//    }
+
+
+
+
+
     public void setWinner(Pet Winner)
     {
         this.Winner = Winner;

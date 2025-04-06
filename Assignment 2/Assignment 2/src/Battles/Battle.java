@@ -16,6 +16,8 @@ import Players.*;
 // Decide who won each fight.
 // Store winner and update scores after each fight.
 
+// keep list of playables
+
 public class Battle {
     public Fight[] fights;
     public int numberOfFights;
@@ -24,15 +26,18 @@ public class Battle {
     public Pet winner;
 
 
+
     private final Player player1;
     private final Player player2;
 
     // Internal pet list (Playables)
-    // i think we need this for scalability
-    // and not use pet1, pet2 later on
+    // ideally so GameControl can interact with any playable pet without needing to know type
+    // no need for pet1 pet2 pet3 situations
     private final List<Playable> allPlayables;
     // This way I think we can do it like our prof said by having a list, but from here we could make a new one
     // and order by whatever we want, such as sort by current HP
+
+
 
 
     public Battle(int numberOfFights, Player player1, Player player2)
@@ -48,6 +53,8 @@ public class Battle {
         this.allPlayables = new ArrayList<>();
         this.allPlayables.add(player1.getPet());
         this.allPlayables.add(player2.getPet());
+
+
 
 
         for (int i = 0; i < numberOfFights; i++)
@@ -78,8 +85,17 @@ public class Battle {
         return player2;
     }
 
+
+
     public List<Playable> getAllPlayables() {
         return allPlayables;
+    }
+
+
+    public List<Playable> getPlayablesSortedByHP() {
+        List<Playable> sorted = new ArrayList<>(allPlayables);
+        sorted.sort((p1, p2) -> Double.compare(p2.getCurrentHp(), p1.getCurrentHp()));
+        return sorted;
     }
 
 

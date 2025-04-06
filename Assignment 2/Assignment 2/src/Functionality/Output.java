@@ -30,19 +30,6 @@ public enum Output {
     }
 
 
-
-
-
-
-
-    // not sure what data types exactly.
-//    public void printAvailableSkills(String petName, String skills, int cooldowns)
-//    {
-//        // TODO: Show skill list, highlighting available/unavailable ones
-//
-//        print("Choose a skill:\n1 - Rock Throw\n2 - Scissors Poke\n3 - Paper Cut");
-//    }
-
     public void printAvailableSkills(String petName, String[] skillNames, int[] cooldowns) {
         print(petName + "'s available skills:");
 
@@ -59,21 +46,6 @@ public enum Output {
         }
         System.out.println();
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -9,22 +9,15 @@ import Pets.Types.PetTypes;
 import Pets.Types.SpeedPet;
 import Players.Player;
 import Players.Types.PlayerTypes;
+import java.util.List;
+
 
 // Control
-
-
-
-// so... actually control should use playable
-// like playable.chooseSkill() without know the concrete class.
-
-
 public class GameControl {
     public GameControl()
     {
         // Constructor
     }
-
-
 
 
     // Input collection to start the game
@@ -78,6 +71,11 @@ public class GameControl {
         // need the player and pet factory
         return null;
     }
+
+
+
+
+
 
     //Method to take in a move and calculate the damage for it, immediately passes this value to damage class
     public static double calculateConditionalDamage(Pet User, Pet Target, Skills chosenSkill, Skills targetSkillChoice, double randomDamage)
@@ -144,7 +142,7 @@ public class GameControl {
         return conditionalDamage;
     }
 
-    public void showSkillOptions(Pet pet) {
+    public void showSkillOptions(Playable pet) {
         String petName = pet.getPetName();
         Skills[] skills = Skills.values();
         String[] skillNames = new String[skills.length];
@@ -158,6 +156,14 @@ public class GameControl {
         Output.INSTANCE.printAvailableSkills(petName, skillNames, cooldowns);
     }
 
+    public void printRoundStartDetails(int round, List<Playable> sortedPets) {
+        Output.INSTANCE.printRoundStart(round);
+
+        for (Playable pet : sortedPets) {
+            Output.INSTANCE.printPetHP(pet.getPetName(), pet.getCurrentHp());
+            showSkillOptions(pet);
+        }
+    }
 
 
     private String formatSkillName(Skills skill) {
@@ -169,22 +175,17 @@ public class GameControl {
     }
 
 
-
-
-
-
     // Scalable
-    public void preparePetForTurn(Pet pet) {
+    public void preparePetForTurn(Playable pet) {
         Skills[] allSkills = Skills.values();
-        int choice = -1;
 
         while (true) {
-            choice = Input.INSTANCE.getSkillChoice(pet.getPetName());
+            int choice = Input.INSTANCE.getSkillChoice(pet.getPetName());
             Skills selected = allSkills[choice - 1];
             int cooldown = pet.getSkillRechargeTime(selected);
 
             if (cooldown == 0) {
-                pet.setNextSkillChoice(selected);
+                ((Pet) pet).setNextSkillChoice(selected); // Control still manages input
                 break;
             } else {
                 String skillName = formatSkillName(selected);
@@ -194,10 +195,11 @@ public class GameControl {
     }
 
 
-
-
-
-
+    private String determineWinner(String p1, int score1, String p2, int score2) {
+        if (score1 > score2) return p1;
+        else if (score2 > score1) return p2;
+        else return "Tied Battle";
+    }
 
 
 
@@ -227,6 +229,7 @@ public class GameControl {
         Battle battle = new Battle(numberOfFights, player1, player2);
 
 
+
         // Loop through fights so GameControl can handle input
         for (int i = 0; i < numberOfFights; i++) {
             Output.INSTANCE.printFightHeader(i);
@@ -236,61 +239,29 @@ public class GameControl {
 
             int round = 1;
             while (!fight.isFightWon()) {
-                Output.INSTANCE.printRoundStart(round);
 
-                Output.INSTANCE.printPetHP(pet1.getPetName(), pet1.getCurrentHp());
-                showSkillOptions(pet1);
-                Output.INSTANCE.printPetHP(pet2.getPetName(), pet2.getCurrentHp());
-                showSkillOptions(pet2);
+                // round stuff
+                printRoundStartDetails(round, battle.getPlayablesSortedByHP());
 
+                // turn stuff
+                for (Playable pet : battle.getAllPlayables()) {
+                    Output.INSTANCE.printTurnStart(pet.getPetName());
+                    showSkillOptions((Pet) pet);
+                    preparePetForTurn((Pet) pet);
+                }
 
+                // updates damage, winner flags, etc.
+                fight.playRound(round);
 
-                Output.INSTANCE.printTurnStart(pet1.getPetName());
-                showSkillOptions(pet1);
-                preparePetForTurn(pet1); // Collect input, sets next skill
-
-                Output.INSTANCE.printTurnStart(pet2.getPetName());
-                showSkillOptions(pet2);
-                preparePetForTurn(pet2);
-
-
-
-
-
-
-                fight.playRound(round); // updates damage, winner flags, etc.
-
-                // does output order matter? what about other damage types? what about "internal pet list"?
-                // Output damage results after fight finishes logic
-                Output.INSTANCE.printSkillResult(
-                        player1.getPet().getPetName(),
-                        fight.getPet1SkillUsed().toString(),
-                        fight.getPet1RandomDamage(),
-                        fight.getPet1ConditionalDamage(),
-                        fight.getPet1DamageDealt()
-                );
-
-                Output.INSTANCE.printSkillResult(
-                        player2.getPet().getPetName(),
-                        fight.getPet2SkillUsed().toString(),
-                        fight.getPet2RandomDamage(),
-                        fight.getPet2ConditionalDamage(),
-                        fight.getPet2DamageDealt()
-                );
-
-                // FOR LATER
-                // something like this for the internal pet list for scalability, will need to make methods in Fight
-//                for (Playable pet : battle.getAllPlayables()) {
-//                    Output.INSTANCE.printSkillResult(
-//                            pet.getPetName(),
-//                            fight.getPetSkillUsed(pet),
-//                            fight.getPetRandomDamage(pet),
-//                            fight.getPetConditionalDamage(pet),
-//                            fight.getPetTotalDamageDealt(pet)
-//                    );
-//                }
-
-
+                for (Playable pet : battle.getAllPlayables()) {
+                    Output.INSTANCE.printSkillResult(
+                            pet.getPetName(),
+                            fight.getPetSkillUsed(pet).toString(),
+                            fight.getPetRandomDamage(pet),
+                            fight.getPetConditionalDamage(pet),
+                            fight.getPetTotalDamageDealt(pet)
+                    );
+                }
                 round++;
             }
 
@@ -299,28 +270,14 @@ public class GameControl {
             battle.updateScore(winner);
         }
 
+
         // handling output
         String player1Name = player1.getPlayerName();
         String player2Name = player2.getPlayerName();
         int score1 = battle.getPlayerOneScore();
         int score2 = battle.getPlayerTwoScore();
 
-        String overallWinner;
-        if (score1 > score2)
-        {
-            overallWinner = player1Name;
-        }
-        else if (score2 > score1)
-        {
-            overallWinner = player2Name;
-        }
-        else
-        {
-            overallWinner = "Tied Battle";
-        }
-
-        // this is the play again logic
-        // add w/e else is needed
+        String overallWinner = determineWinner(player1Name, score1, player2Name, score2);
         Output.INSTANCE.printBattleSummary(player1Name, score1, player2Name, score2, overallWinner);
 
         if (Input.INSTANCE.playAgain()) {
