@@ -62,17 +62,23 @@ public class GameControl {
                         {
                             conditionalDamage = randomDamage * 5;
                         }
+                        break;
                     }
                     case SPEED: {
                         if(Target.calculateHpPercent() >= 75 && chosenSkill != targetSkillChoice)
                         {
                             conditionalDamage = 12.5;
                         }
+                        break;
                     }
                     case INTELLIGENCE: {
-
+                        if (Target.getSkillRechargeTime(Skills.SCISSORS_POKE) > 0) conditionalDamage += 3;
+                        if (Target.getSkillRechargeTime(Skills.ROCK_THROW) > 0) conditionalDamage += 2;
+                        break;
                     }
                 }
+                break;
+
             case PAPER_CUT:
                 switch (User.getPetType()) {
                     case POWER: {
@@ -80,17 +86,24 @@ public class GameControl {
                         {
                             conditionalDamage = randomDamage * 5;
                         }
+                        break;
                     }
                     case SPEED: {
                         if(Target.calculateHpPercent() >= 25 && Target.calculateHpPercent() <= 75 && chosenSkill != targetSkillChoice)
                         {
                             conditionalDamage = 12.5;
                         }
+                        break;
                     }
                     case INTELLIGENCE: {
+                        if (Target.getSkillRechargeTime(Skills.ROCK_THROW) > 0) conditionalDamage += 3;
+                        if (Target.getSkillRechargeTime(Skills.PAPER_CUT) > 0) conditionalDamage += 2;
+                        break;
 
                     }
                 }
+                break;
+
             case SCISSORS_POKE:
                 switch (User.getPetType()) {
                     case POWER: {
@@ -98,17 +111,22 @@ public class GameControl {
                         {
                             conditionalDamage = randomDamage * 5;
                         }
+                        break;
                     }
                     case SPEED: {
                         if(Target.calculateHpPercent() <= 25 && chosenSkill != targetSkillChoice)
                         {
                             conditionalDamage = 12.5;
                         }
+                        break;
                     }
                     case INTELLIGENCE: {
-
+                        if (Target.getSkillRechargeTime(Skills.PAPER_CUT) > 0) conditionalDamage += 3;
+                        if (Target.getSkillRechargeTime(Skills.SCISSORS_POKE) > 0) conditionalDamage += 2;
+                        break;
                     }
                 }
+                break;
         }
 
         //Returns total damage dealt by move

@@ -35,9 +35,9 @@ public class Fight {
         fightWon = false;
     }
     public boolean playRound(int roundNumber) {
-        //Cooldowns
-        pet1.decrementRechargeTimes();
-        pet2.decrementRechargeTimes();
+//        //Cooldowns
+//        pet1.decrementRechargeTimes();
+//        pet2.decrementRechargeTimes();
 
         // Skill select
         Skills pet1ChosenSkill = pet1.chooseSkill();
@@ -67,10 +67,16 @@ public class Fight {
 
         //apply move cooldowns
 
+        // set recharge to 2, then deccrement by 1, this works for round to round logic while keeping INTELLIGENCE
+        // capable of conditional dmg to be applied correctly.
         //Pet1
         pet1.setRechargeTime(pet1ChosenSkill, 2);
         //Pet2
         pet2.setRechargeTime(pet2ChosenSkill, 2);
+
+        //Cooldowns
+        pet1.decrementRechargeTimes();
+        pet2.decrementRechargeTimes();
 
         // Save results so GameControl can output
         this.pet1SkillUsed = pet1ChosenSkill;
