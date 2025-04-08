@@ -5,7 +5,9 @@ import Pets.Types.*;
 import Players.*;
 import Players.Types.PlayerTypes;
 
-
+/**
+ * Pet Entity
+ */
 // Entity
 public class Pet implements Playable{
 
@@ -34,10 +36,20 @@ public class Pet implements Playable{
     //2 = SCISSORS_POKE
     private int[] skillCooldowns;
 
+    private Skills[] skillOrder;
 
 
 
 // pet needs a constructor still
+
+    /**
+     * Pet constructor
+     * @param petName name of pet
+     * @param UID UID of pet
+     * @param hp health
+     * @param playerName player's name
+     * @param petType type of pet
+     */
     public Pet(String petName, int UID, double hp, String playerName, PetTypes petType) {
         this.petName = petName;
         this.UID = UID;
@@ -49,13 +61,20 @@ public class Pet implements Playable{
     }
 
 
-
+    /**
+     * gets player's name
+     * @return palyer's name
+     */
     @Override
     public String getPlayerName()
     {
         return playerName;
     }
 
+    /**
+     * gets player's type
+     * @return player's type
+     */
     @Override
     public PlayerTypes getPlayerType()
     {
@@ -63,46 +82,45 @@ public class Pet implements Playable{
     }
 
 
-    // pet should not have a player
-    //private Player player;
-
-    //Player name and type
-//    @Override
-//    public String getPlayerName() {
-//        return player.getPlayerName();
-//    }
-//
-//    @Override
-//    public PlayerTypes getPlayerType() {
-//        return player.getPlayerType();
-//    }
-//
 
 
 
-
-
-
-    private Skills[] skillOrder;
 
     //UID
+
+    /**
+     * gets the UID
+     * @return UID
+     */
     @Override
     public int getPlayableUid() {
         return UID;
     }
 
+    /**
+     * set's UID
+     * @param playableUid The unique id to assign to the current playable object
+     */
     @Override
     public void setPlayableUid(int playableUid) {
         this.UID = playableUid;
     }
 
 
+    /**
+     * gets name of pet
+     * @return name of pet
+     */
     //Pet Name and Type
     @Override
     public String getPetName() {
         return petName;
     }
 
+    /**
+     * gets type of pet
+     * @return type of pet
+     */
     @Override
     public PetTypes getPetType() {
         return petType;
@@ -110,33 +128,57 @@ public class Pet implements Playable{
 
 
     //HP methods
+
+    /**
+     * gets starting hp
+     * @return starting hp
+     */
     @Override
     public double getStartingHp() {
         return hp;
     }
 
+    /**
+     * updates the hp
+     * @param hp The hp which will be subtracted from the current hp
+     */
     @Override
     public void updateHp(double hp) {
 
         this.hp = hp;
     }
 
+    /**
+     * gets current hp
+     * @return current hp
+     */
     @Override
     public double getCurrentHp() {
         return currentHp;
     }
 
+    /**
+     * sets current hp
+     * @param currentHp current hp the pet has
+     */
     @Override
     public void setCurrentHp(double currentHp) {
 
         this.currentHp = currentHp;
     }
 
+    /**
+     * calculates percent of hp out of 100
+     * @return hp percentage
+     */
     @Override
     public double calculateHpPercent() {
         return currentHp / hp * 100;
     }
 
+    /**
+     * resets the HP to the starting value
+     */
     @Override
     public void resetHp() {
 
@@ -145,6 +187,11 @@ public class Pet implements Playable{
 
 
     //is pet "Awake" (Dead)
+
+    /**
+     *
+     * @return whether the pet is asleep
+     */
     @Override
     public boolean isAwake() {
         return isAwake;
@@ -152,6 +199,8 @@ public class Pet implements Playable{
 
 
     //AI
+
+
     @Override
     public Skills getSkillPrediction() {
         return null;
@@ -162,10 +211,18 @@ public class Pet implements Playable{
 // trying to fix null issue so we can test the game.
     private Skills nextSkillChoice; // temporarily holds skill for chooseSkill()
 
+    /**
+     * sets next skill choice
+     * @param skill skill that is being chosen
+     */
     public void setNextSkillChoice(Skills skill) {
         this.nextSkillChoice = skill;
     }
 
+    /**
+     * chooses skill
+     * @return chosen skill
+     */
     @Override
     public Skills chooseSkill() {
         return nextSkillChoice;
@@ -173,32 +230,15 @@ public class Pet implements Playable{
 
 
 
-    // pet should NOT be asking user for input.
-    //Returns a skill based on user input
-//    @Override
-//    public Skills chooseSkill() {
-//        int choice = -1; //Method in player will give choice value
-//
-//        if(choice == 0){
-//
-//            return Skills.ROCK_THROW;
-//        }
-//        else if(choice == 1){
-//
-//            return Skills.PAPER_CUT;
-//        }
-//        else if(choice == 2){
-//
-//            return Skills.SCISSORS_POKE;
-//
-//        }
-//        else{
-//            return null;
-//        }
-//
-//    }
+
 
     //Skill Recharge Time
+
+    /**
+     * gets recharge time of the skill
+     * @param skill skill
+     * @return recharge time
+     */
     @Override
     public int getSkillRechargeTime(Skills skill) {
         switch(skill){
@@ -217,6 +257,11 @@ public class Pet implements Playable{
         }
     }
 
+    /**
+     * sets recharge time
+     * @param skill skill
+     * @param rechargeTime recharge time of skill
+     */
     @Override
     public void setRechargeTime(Skills skill, int rechargeTime) {
         switch(skill){
@@ -231,6 +276,9 @@ public class Pet implements Playable{
 
     }
 
+    /**
+     * order of recharge times
+     */
     @Override
     public void decrementRechargeTimes() {
         for (int i = 0; i < skillCooldowns.length; i++) {
@@ -238,22 +286,14 @@ public class Pet implements Playable{
                 skillCooldowns[i]--;
             }
         }
-        // issue was comparing to skillCooldowns[0] instead of checking for the specific skill
-//        if(skillCooldowns[0] > 0)
-//        {
-//            skillCooldowns[0] = skillCooldowns[0] - 1;
-//        }
-//        if(skillCooldowns[1] > 0)
-//        {
-//            skillCooldowns[1] = skillCooldowns[0] - 1;
-//        }
-//        if(skillCooldowns[2] > 0)
-//        {
-//            skillCooldowns[2] = skillCooldowns[0] - 1;
-//        }
+
     }
 
     //Resets the pet between fights, hp/cooldowns
+
+    /**
+     * resets pet between fights, hp/cooldowns
+     */
     @Override
     public void reset() {
         // heal pet

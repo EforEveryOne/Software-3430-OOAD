@@ -7,8 +7,15 @@ import java.util.Scanner;
 // get and validate user input in a singleton pattern.
 // rough draft since we dont have a testable game yet, since input/output is needed to before we can start a battle
 // also changed from normal class to ENUM since that is the preferred singleton pattern.
+
+/**
+ * Controls input
+ */
 public enum Input {
 
+    /**
+     * Only One Instance of this class
+     */
     INSTANCE;
 
 
@@ -16,6 +23,12 @@ public enum Input {
 
 
     // get generic String input (for player or pet name)
+
+    /**
+     * gets input from console
+     * @param prompt prompt for the user that will be printed
+     * @return string that was collected from the console
+     */
     private String getNonEmptyString(String prompt)
     {
         String input;
@@ -33,12 +46,20 @@ public enum Input {
     }
 
     // get pet name input for the game
+
+    /**
+     * prompts player to enter a name and gets name
+     * @return player's name collected from console
+     */
     public String getPlayerName()
     {
         return getNonEmptyString("Enter player name: ");
     }
 
-
+    /**
+     * prompts player to enter a pet name and gets pet name
+     * @return pet's name collected from console
+     */
     // get pet name input for the game
     public String getPetName()
     {
@@ -46,12 +67,22 @@ public enum Input {
     }
 
     // get number of fights input for the game
+
+    /**
+     * prompts player to enter number of fights
+     * @return number of fights colelcted from console
+     */
     public int getNumberOfFights()
     {
         return getValidatedInt("Enter number of fights: ", 1, Integer.MAX_VALUE);
     }
 
     // get seed input for the game
+
+    /**
+     * prompts player to enter random seed
+     * @return random seed collected from console
+     */
     public int getRandomSeed()
     {
         while (true) {
@@ -65,6 +96,11 @@ public enum Input {
     }
 
     // get pet HP input for the game
+
+    /**
+     * prompts player to enter pet's hp value
+     * @return pet's hp value collected from console
+     */
     public double getStartingHP() {
         double hp = -1;
         while (hp <= 0) {
@@ -82,11 +118,22 @@ public enum Input {
     }
 
     // get pet type input for the game: 1 = Power, 2 = Speed, 3 = Intelligence
+
+    /**
+     * prompts player to enter a number to choose pet's type
+     * @return integer collected to determine type of pet
+     */
     public int getPetType() {
         return getValidatedInt("Choose pet type (1 = Power, 2 = Speed, 3 = Intelligence): ", 1, 3);
     }
 
     // get skill choice for the game: 1 = Rock Throw, 2 = Scissors Poke, 3 = Paper Cut
+
+    /**
+     * prompts player to enter an integer for choice of skill
+     * @param petName pet that is choosing a skill
+     * @return collected integer from console
+     */
     public int getSkillChoice(String petName) {
         return getValidatedInt(
                 "Choose a skill for " + petName + " (1 = Rock Throw, 2 = Scissors Poke, 3 = Paper Cut): ",
@@ -96,6 +143,14 @@ public enum Input {
 
 
     // Generic int (for pet type / skill selection)
+
+    /**
+     * prompts player to enter an integer
+     * @param prompt prompt printed
+     * @param min minimum integer
+     * @param max maximum integer
+     * @return accepted integer
+     */
     private int getValidatedInt(String prompt, int min, int max) {
         int input = min - 1;
         while (input < min || input > max) {
@@ -112,6 +167,10 @@ public enum Input {
         return input;
     }
 
+    /**
+     * prompts player to enter a letter for whether the wish to play again
+     * @return true if player does want to play again
+     */
     public boolean playAgain() {
         String input;
         while (true) {
@@ -128,8 +187,9 @@ public enum Input {
     }
 
 
-
-
+    /**
+     * closes scanner
+     */
     public void close() {
         scanner.close();
     }

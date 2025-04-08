@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"Battles"},{"l":"Functionality"},{"l":"Pets"},{"l":"Pets.Skills"},{"l":"Pets.Types"},{"l":"Players"},{"l":"Players.Types"}];updateSearchResults();

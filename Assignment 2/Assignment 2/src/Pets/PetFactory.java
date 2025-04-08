@@ -6,6 +6,9 @@ import Pets.Types.PowerPet;
 import Pets.Types.SpeedPet;
 import Players.Types.PlayerTypes;
 
+/**
+ * Creates a Pet
+ */
 public class PetFactory {
     private String playerName;
     private String petName;
@@ -14,10 +17,17 @@ public class PetFactory {
     private PlayerTypes playerType;
 
 
+    /**
+     * PetFactory Constructor
+     */
     public PetFactory() {
 
     }
 
+    /**
+     * creates a pet object
+     * @return finished pet object
+     */
     public Pet createPet() {
         UID++;
 

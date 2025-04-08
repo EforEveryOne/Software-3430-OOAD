@@ -1,13 +1,22 @@
 package Functionality;
 
+/**
+ * Enum utility
+ */
 public class Utils
 {
 	/**
+	 * Default Constructor
+	 */
+	public Utils(){
+
+	}
+    /**
 	 * turn underscores into spaces
 	 * capitalize first letter of each word
 	 * 
 	 * @param rawName String from enum.name()
-	 * @return 
+	 * @return string of enum
 	 */
 	public static String convertEnumString(String rawName)
 	{

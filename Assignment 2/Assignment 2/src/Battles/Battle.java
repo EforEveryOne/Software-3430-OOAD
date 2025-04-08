@@ -18,11 +18,29 @@ import Players.*;
 
 // keep list of playables
 
+/**
+ * Handles Battles
+ */
 public class Battle {
+    /**
+     * Fight Array
+     */
     public Fight[] fights;
+    /**
+     * Number of fights in the battle
+     */
     public int numberOfFights;
+    /**
+     * score of player 1
+     */
     public int playerOneScore;
+    /**
+     * score of player 2
+     */
     public int playerTwoScore;
+    /**
+     * Winner of the battle
+     */
     public Pet winner;
 
 
@@ -38,8 +56,12 @@ public class Battle {
     // and order by whatever we want, such as sort by current HP
 
 
-
-
+    /**
+     * Battle Constructor
+     * @param numberOfFights number of fights in the battle
+     * @param player1 player 1
+     * @param player2 player 2
+     */
     public Battle(int numberOfFights, Player player1, Player player2)
     {
         this.fights = new Fight[numberOfFights];
@@ -65,33 +87,61 @@ public class Battle {
     }
 
 // trying to handle the output logic issue
+
+    /**
+     * gets fights array
+     * @return fights array
+     */
     public Fight[] getFights() {
         return fights;
     }
 
+    /**
+     * gets score of player 1
+     * @return score of player 1
+     */
     public int getPlayerOneScore() {
         return playerOneScore;
     }
 
+    /**
+     * gets score of player 2
+     * @return score of player 2
+     */
     public int getPlayerTwoScore() {
         return playerTwoScore;
     }
 
+    /**
+     * gets player 1
+     * @return player 1
+     */
     public Player getPlayer1() {
         return player1;
     }
 
+    /**
+     * gets player 2
+     * @return player 2
+     */
     public Player getPlayer2() {
         return player2;
     }
 
 
-
+    /**
+     * gets the list of active playables
+     * @return list of active playables
+     */
     public List<Playable> getAllPlayables() {
         return allPlayables;
     }
 
 
+    /**
+     * gets the list of playables but sorted by hp value
+     * @return list of playables but sorted by hp value
+     */
     public List<Playable> getPlayablesSortedByHP() {
         List<Playable> sorted = new ArrayList<>(allPlayables);
         sorted.sort((p1, p2) -> Double.compare(p2.getCurrentHp(), p1.getCurrentHp()));
@@ -99,6 +149,10 @@ public class Battle {
     }
 
 
+    /**
+     * updates the score of the winning pet
+     * @param winner winning pet
+     */
     public void updateScore(Pet winner)
     {
         if (winner == player1.getPet()) {

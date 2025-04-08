@@ -4,6 +4,9 @@ import Pets.Pet;
 import Pets.Skills.*;
 import Players.Player;
 
+/**
+ * Speed Type Pet
+ */
 public class SpeedPet extends Pet {
     private PetTypes petType = PetTypes.SPEED;
 
@@ -17,12 +20,14 @@ public class SpeedPet extends Pet {
 
     private String playerName;
 
-
+    /**
+     * SpeedPet constructor
+     * @param petName pet's name
+     * @param UID UID of pet
+     * @param hp hp of pet
+     * @param playerName name of player that owns the pet
+     */
     public SpeedPet(String petName, int UID, double hp, String playerName) {
         super(petName, UID, hp, playerName, PetTypes.SPEED);
-//        this.petName = petName;
-//        this.UID = UID;
-//        this.hp = hp;
-//        this.playerName = playerName;
     }
 }

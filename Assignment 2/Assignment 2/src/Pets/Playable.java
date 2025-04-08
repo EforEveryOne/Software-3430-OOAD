@@ -3,6 +3,9 @@ import Pets.Skills.Skills;
 import Pets.Types.PetTypes;
 import Players.Types.PlayerTypes;
 
+/**
+ * Playable Interface
+ */
 public interface Playable
 {
 	/**

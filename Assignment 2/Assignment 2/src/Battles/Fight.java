@@ -10,10 +10,18 @@ import Pets.Types.PetTypes;
 // handle turn choices but not control them
 // combat resolution such as calculate dmg or update hp, winning logic
 // it should not be doing output for EBC since fight is an entity.
+
+/**
+ * Handles Fights
+ */
 public class Fight {
+
     private final Pet pet1;
     private final Pet pet2;
     private final Pet tiedBatleFlag; //Pet object that serves as a flag for a perfect tie(I.E both pets are both knocked out and at EXACTLY equal HP values
+    /**
+     * winning pet
+     */
     public Pet Winner; //Pet storage to store winner of fight
     boolean fightWon; //Flag that ends the fight when set true
     private Skills pet1SkillUsed;
@@ -27,6 +35,11 @@ public class Fight {
     private double pet2RandomDamage;
     private double pet2ConditionalDamage;
 
+    /**
+     * Fight Constructor
+     * @param pet1 pet 1
+     * @param pet2 pet 2
+     */
     //Constructor
     public Fight(Pet pet1, Pet pet2) {
         this.pet1 = pet1;
@@ -34,10 +47,13 @@ public class Fight {
         this.tiedBatleFlag = new Pet("tieFlag", -1, 1.0, "none", PetTypes.INTELLIGENCE);
         fightWon = false;
     }
+
+    /**
+     * Handles all of the logic for a particular round
+     * @param roundNumber number of current round
+     * @return false if no pet wins
+     */
     public boolean playRound(int roundNumber) {
-//        //Cooldowns
-//        pet1.decrementRechargeTimes();
-//        pet2.decrementRechargeTimes();
 
         // Skill select
         Skills pet1ChosenSkill = pet1.chooseSkill();
@@ -69,8 +85,10 @@ public class Fight {
 
         // set recharge to 2, then deccrement by 1, this works for round to round logic while keeping INTELLIGENCE
         // capable of conditional dmg to be applied correctly.
+
         //Pet1
         pet1.setRechargeTime(pet1ChosenSkill, 2);
+
         //Pet2
         pet2.setRechargeTime(pet2ChosenSkill, 2);
 
@@ -124,72 +142,83 @@ public class Fight {
         return fightWon;
     }
 
-
+    /**
+     * gets skill used by pet
+     * @param pet pet that is using the skill
+     * @return the skill that was used
+     */
     public Skills getPetSkillUsed(Playable pet) {
         if (pet == pet1) return pet1SkillUsed;
         if (pet == pet2) return pet2SkillUsed;
         throw new IllegalArgumentException("Unknown pet in fight.");
     }
 
+    /**
+     * gets the random damage value
+     * @param pet pet that we want the value from
+     * @return random damage value of selected pet
+     */
     public double getPetRandomDamage(Playable pet) {
         if (pet == pet1) return pet1RandomDamage;
         if (pet == pet2) return pet2RandomDamage;
         throw new IllegalArgumentException("Unknown pet in fight.");
     }
 
+    /**
+     * gets the selected pet's conditional damage
+     * @param pet selected pet
+     * @return conditional damage of selected pet
+     */
     public double getPetConditionalDamage(Playable pet) {
         if (pet == pet1) return pet1ConditionalDamage;
         if (pet == pet2) return pet2ConditionalDamage;
         throw new IllegalArgumentException("Unknown pet in fight.");
     }
 
+    /**
+     * gets total damage dealt by selected pet
+     * @param pet selected pet
+     * @return total damage dealt by selected pet
+     */
     public double getPetTotalDamageDealt(Playable pet) {
         if (pet == pet1) return pet1DamageDealt;
         if (pet == pet2) return pet2DamageDealt;
         throw new IllegalArgumentException("Unknown pet in fight.");
     }
 
-//    public Skills getPet1SkillUsed() {
-//        return pet1SkillUsed;
-//    }
-//    public Skills getPet2SkillUsed() {
-//        return pet2SkillUsed;
-//    }
-//    public double getPet1DamageDealt() {
-//        return pet1DamageDealt;
-//    }
-//    public double getPet2DamageDealt() {
-//        return pet2DamageDealt;
-//    }
-//    public double getPet1RandomDamage() {
-//        return pet1RandomDamage;
-//    }
-//    public double getPet1ConditionalDamage() {
-//        return pet1ConditionalDamage;
-//    }
-//    public double getPet2RandomDamage() {
-//        return pet2RandomDamage;
-//    }
-//    public double getPet2ConditionalDamage() {
-//        return pet2ConditionalDamage;
-//    }
 
-
-
-
-
+    /**
+     * sets the winning pet
+     * @param Winner winning pet
+     */
     public void setWinner(Pet Winner)
     {
         this.Winner = Winner;
     }
+
     //Returns pet object for a perfect tie
+
+    /**
+     * gets the pet object for a perfect tie
+     * @return pet object for a perfect tie
+     */
     public Pet getTiedBattleFlag()
     {
         return tiedBatleFlag;
     }
+
+    /**
+     * gets the winner
+     * @return the winner
+     */
     public Pet getWinner() {
         return Winner;
     }
+
+    /**
+     * gets if the fight was won
+     * @return if the fight was won
+     */
     public boolean isFightWon() {
         return fightWon;
     }

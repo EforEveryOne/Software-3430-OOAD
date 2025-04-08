@@ -13,14 +13,22 @@ import Players.PlayerFactory;
 import Players.Types.PlayerTypes;
 import java.util.List;
 
-
+/**
+ * Controls the Game
+ */
 // Control
 public class GameControl {
+    /**
+     * GameControl Constructor
+     */
     public GameControl()
     {
         // Constructor
     }
 
+    /**
+     * Sets up the game based on user input
+     */
     // Input collection to start the game
     public void setupGame()
     {
@@ -50,6 +58,15 @@ public class GameControl {
 
     }
 
+    /**
+     * Takes in a move and calculates the damage for it, immediately passes this value to the damage class
+     * @param User User of the skill
+     * @param Target Target of the pet's skill
+     * @param chosenSkill Skill the pet is using
+     * @param targetSkillChoice Skill the target is using
+     * @param randomDamage Damage that the conditional is applied to
+     * @return total damage of skill
+     */
     //Method to take in a move and calculate the damage for it, immediately passes this value to damage class
     public static double calculateConditionalDamage(Pet User, Pet Target, Skills chosenSkill, Skills targetSkillChoice, double randomDamage)
     {
@@ -133,6 +150,10 @@ public class GameControl {
         return conditionalDamage;
     }
 
+    /**
+     * Shows all skill options to the user using output
+     * @param pet Pet that's skills are being displayed
+     */
     public void showSkillOptions(Playable pet) {
         String petName = pet.getPetName();
         Skills[] skills = Skills.values();
@@ -147,6 +168,11 @@ public class GameControl {
         Output.INSTANCE.printAvailableSkills(petName, skillNames, cooldowns);
     }
 
+    /**
+     * Prints round number and all names of pets, their hp, and all of their skills
+     * @param round round number
+     * @param sortedPets list of pets in battle order
+     */
     public void printRoundStartDetails(int round, List<Playable> sortedPets) {
         Output.INSTANCE.printRoundStart(round);
 
@@ -156,7 +182,11 @@ public class GameControl {
         }
     }
 
-
+    /**
+     * Formats the name of the skill for output
+     * @param skill Skill that will be converted into String
+     * @return String of skill
+     */
     private String formatSkillName(Skills skill) {
         return switch (skill) {
             case ROCK_THROW -> "Rock Throw";
@@ -167,6 +197,11 @@ public class GameControl {
 
 
     // Scalable
+
+    /**
+     * Allows the user select a skill for the pet to use
+     * @param pet User's pet that is using the skill
+     */
     public void preparePetForTurn(Playable pet) {
         Skills[] allSkills = Skills.values();
 
@@ -185,7 +220,14 @@ public class GameControl {
         }
     }
 
-
+    /**
+     * determines winner of battle
+     * @param p1 Player 1's name
+     * @param score1 Player 1's score
+     * @param p2 Player 2's name
+     * @param score2 Player 2's score
+     * @return name of the winning player or "Tied Battle" if tied
+     */
     private String determineWinner(String p1, int score1, String p2, int score2) {
         if (score1 > score2) return p1;
         else if (score2 > score1) return p2;
@@ -193,6 +235,10 @@ public class GameControl {
     }
 
 
+    /**
+     * Runs the battle
+     * @param battle Battle instance
+     */
     private void runBattle(Battle battle) {
         for (int i = 0; i < battle.getFights().length; i++) {
             Output.INSTANCE.printFightHeader(i);
@@ -251,6 +297,10 @@ public class GameControl {
 
     // TODO: make sure game works according to the test case in assignment 3
     // for testing, this is only 1 of the two test cases
+
+    /**
+     * For testing only, sets up game for one of the two test cases
+     */
     public void setupGameWithHardcodedValues() {
         Output.INSTANCE.print("Battle Pets initializing with hardcoded values...");
 
