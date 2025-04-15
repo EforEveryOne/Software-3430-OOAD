@@ -17,7 +17,15 @@ public enum Skills
 	/**
 	 * Paper Cut Skill
 	 */
-	PAPER_CUT;
+	PAPER_CUT,
+	/**
+	 * Shoot the Moon Skill
+	 */
+	SHOOT_THE_MOON,
+	/**
+	 * Reversal Of Fortune Skill
+	 */
+	REVERSAL_OF_FORTUNE;
 
 	/**
 	 * converts skill enum to string
