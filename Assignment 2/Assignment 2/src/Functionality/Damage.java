@@ -5,6 +5,8 @@ package Functionality;
 * Can be used to store damage for all pets for all rounds by game controlling classes.
 */
 
+import java.util.ArrayList;
+
 /**
  * Handles Damage
  */
@@ -62,5 +64,4 @@ public enum Damage
 	{
 		return randomDamage + conditionalDamage;
 	}
-
 }
