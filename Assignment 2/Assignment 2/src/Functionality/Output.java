@@ -71,6 +71,8 @@ public enum Output {
     }
 
 
+
+
     /**
      * prints if a pet skips a turn when they select a skill that was on cooldown
      * @param petName name of current pet
@@ -126,6 +128,11 @@ public enum Output {
         print("  Total Damage: " + totalDamage);
     }
 
+    public void printPredictionResult(String predictedSkillName) {
+        print("  Predicted Opponent’s Move: " + predictedSkillName);
+    }
+
+
 
     /**
      * prints status of pet
@@ -138,9 +145,6 @@ public enum Output {
         print(petName + " | HP: " + hp + " | Cooldowns: " + cooldowns);
     }
 
-
-
-    // just hp
 
     /**
      * prints pet hp

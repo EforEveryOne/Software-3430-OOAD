@@ -192,8 +192,17 @@ public class GameControl {
             case ROCK_THROW -> "Rock Throw";
             case PAPER_CUT -> "Paper Cut";
             case SCISSORS_POKE -> "Scissors Poke";
+            case SHOOT_THE_MOON -> "Shoot The Moon";
+            case REVERSAL_OF_FORTUNE -> "Reversal Of Fortune";
         };
     }
+
+    // i think this should work but idk with the changes in fight anymore
+    private Playable getNextPetInList(List<Playable> playables, Playable current) {
+        int index = playables.indexOf(current);
+        return (index == playables.size() - 1) ? playables.get(0) : playables.get(index + 1);
+    }
+
 
 
     // Scalable
@@ -211,7 +220,19 @@ public class GameControl {
             int cooldown = pet.getSkillRechargeTime(selected);
 
             if (cooldown == 0) {
-                ((Pet) pet).setNextSkillChoice(selected); // Control still manages input
+                ((Pet) pet).setNextSkillChoice(selected);
+
+                // handle shoot the moon prediction
+                if (selected == Skills.SHOOT_THE_MOON) {
+                    int predictionChoice = Input.INSTANCE.getPredictionChoice();
+                    Skills predicted = allSkills[predictionChoice - 1];
+                    ((Pet) pet).setSkillPrediction(predicted);
+                }
+
+
+
+
+
                 break;
             } else {
                 String skillName = formatSkillName(selected);
@@ -261,6 +282,7 @@ public class GameControl {
 
                 fight.playRound(round);
 
+
                 for (Playable pet : battle.getAllPlayables()) {
                     Output.INSTANCE.printSkillResult(
                             pet.getPetName(),
@@ -269,7 +291,27 @@ public class GameControl {
                             fight.getPetConditionalDamage(pet),
                             fight.getPetTotalDamageDealt(pet)
                     );
-                }
+
+                    // something like this but, cant test because fight isn't functional.
+                    if (fight.getPetSkillUsed(pet) == Skills.SHOOT_THE_MOON) {
+                        Skills predicted = ((Pet) pet).getSkillPrediction();
+
+                        // get opponents actual skill used
+                        Playable opponent = getNextPetInList(battle.getAllPlayables(), pet);
+                        Skills actual = fight.getPetSkillUsed(opponent);
+
+                        // format both
+                        String predictedName = formatSkillName(predicted);
+                        String actualName = formatSkillName(actual);
+
+                        // print prediction result
+                        Output.INSTANCE.printPredictionResult(predictedName);
+
+                        if (predicted == actual) {
+                            Output.INSTANCE.print("Prediction correct! Bonus applied."); // needs real implementation of bonus, this is just output saying it should
+                        } else {
+                            Output.INSTANCE.print("Prediction incorrect. No bonus.");
+                        }
 
                 round++;
             }
@@ -295,9 +337,7 @@ public class GameControl {
 
 
 
-    // TODO: make sure game works according to the test case in assignment 3
     // for testing, this is only 1 of the two test cases
-
     /**
      * For testing only, sets up game for one of the two test cases
      */

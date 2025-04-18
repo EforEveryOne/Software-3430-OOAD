@@ -198,7 +198,9 @@ public class Pet implements Playable{
     }
 
 
-    //AI
+
+
+
 
 
     @Override
@@ -206,10 +208,23 @@ public class Pet implements Playable{
         return null;
     }
 
+    private Skills skillPrediction;
+
+    // setter for prediction
+    public void setSkillPrediction(Skills prediction) {
+        this.skillPrediction = prediction;
+    }
+
+
+
 
 
 // trying to fix null issue so we can test the game.
     private Skills nextSkillChoice; // temporarily holds skill for chooseSkill()
+
+
+
+
 
     /**
      * sets next skill choice

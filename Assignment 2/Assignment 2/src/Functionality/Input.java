@@ -127,8 +127,8 @@ public enum Input {
         return getValidatedInt("Choose pet type (1 = Power, 2 = Speed, 3 = Intelligence): ", 1, 3);
     }
 
-    // get skill choice for the game: 1 = Rock Throw, 2 = Scissors Poke, 3 = Paper Cut
-
+    // get skill choice for the game: 1 = Rock Throw, 2 = Scissors Poke, 3 = Paper Cut,
+    // 4 = Shoot The Moon, 5 = Reversal Of Fortune
     /**
      * prompts player to enter an integer for choice of skill
      * @param petName pet that is choosing a skill
@@ -136,10 +136,20 @@ public enum Input {
      */
     public int getSkillChoice(String petName) {
         return getValidatedInt(
-                "Choose a skill for " + petName + " (1 = Rock Throw, 2 = Scissors Poke, 3 = Paper Cut): ",
-                1, 3
+                "Choose a skill for " + petName +" (1 = Rock Throw, 2 = Scissors Poke," +
+                        "3 = Paper Cut, 4 = Shoot The Moon, 5 = Reversal Of Fortune): ",
+                1, 5
         );
     }
+
+    public int getPredictionChoice() {
+        return getValidatedInt(
+                "Predict your opponent's move (1 = Rock Throw, 2 = Scissors Poke," +
+                        "3 = Paper Cut, 4 = Shoot The Moon, 5 = Reversal of Fortune): ",
+                1, 5
+        );
+    }
+
 
 
     // Generic int (for pet type / skill selection)
