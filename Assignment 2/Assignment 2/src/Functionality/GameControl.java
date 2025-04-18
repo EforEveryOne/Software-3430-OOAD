@@ -11,6 +11,8 @@ import Pets.Types.SpeedPet;
 import Players.Player;
 import Players.PlayerFactory;
 import Players.Types.PlayerTypes;
+
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -34,26 +36,41 @@ public class GameControl {
     {
         Output.INSTANCE.print("Battle Pets initializing . . .");
 
-        int numberOfFights = Input.INSTANCE.getNumberOfFights();
-        int seed = Input.INSTANCE.getRandomSeed();
-        RandomClass.INSTANCE.setSeed(seed);
-        Output.INSTANCE.print("Seed set to: " + seed);
-        Output.INSTANCE.print("Number of fights: " + numberOfFights);
 
-        // Use factories
+        // list of players for making total players
+        List<Player> players = new ArrayList<>();
         PetFactory petFactory = new PetFactory();
         PlayerFactory playerFactory = new PlayerFactory();
 
-        Output.INSTANCE.print("Setting up Player 1");
-        Pet pet1 = petFactory.createPet();
-        Player player1 = playerFactory.createPlayer(pet1.getPlayerName(), PlayerTypes.HUMAN, pet1);
+        int numberOfPlayers = Input.INSTANCE.getNumberOfPlayers();
+        int numberOfFights = Input.INSTANCE.getNumberOfFights();
+        int seed = Input.INSTANCE.getRandomSeed();
+        RandomClass.INSTANCE.setSeed(seed);
+        Output.INSTANCE.print("Number of players: " + numberOfPlayers);
+        Output.INSTANCE.print("Number of fights: " + numberOfFights);
+        Output.INSTANCE.print("Seed set to: " + seed);
 
-        Output.INSTANCE.print("Setting up Player 2");
-        Pet pet2 = petFactory.createPet();
-        Player player2 = playerFactory.createPlayer(pet2.getPlayerName(), PlayerTypes.HUMAN, pet2);
+        // loop for player creation scalability
+        for (int i = 1; i <= numberOfPlayers; i++) {
+            Output.INSTANCE.print("Setting up Player " + i);
+            Pet pet = petFactory.createPet();
+            Player player = playerFactory.createPlayer(pet.getPlayerName(), PlayerTypes.HUMAN, pet);
+            players.add(player);
+        }
+
+//        Output.INSTANCE.print("Setting up Player 1");
+//        Pet pet1 = petFactory.createPet();
+//        Player player1 = playerFactory.createPlayer(pet1.getPlayerName(), PlayerTypes.HUMAN, pet1);
+//
+//        Output.INSTANCE.print("Setting up Player 2");
+//        Pet pet2 = petFactory.createPet();
+//        Player player2 = playerFactory.createPlayer(pet2.getPlayerName(), PlayerTypes.HUMAN, pet2);
 
         // Run battle
-        Battle battle = new Battle(numberOfFights, player1, player2);
+//        Battle battle = new Battle(numberOfFights, player1, player2);
+//        runBattle(battle);
+
+        Battle battle = new Battle(numberOfFights, players);
         runBattle(battle);
 
     }

@@ -1,7 +1,10 @@
 package Battles;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import Pets.*;
 import Players.*;
 
@@ -45,16 +48,20 @@ public class Battle {
 
 
 
-    private final Player player1;
-    private final Player player2;
+//    private final Player player1;
+//    private final Player player2;
+    private final List<Player> players;
 
     // Internal pet list (Playables)
     // ideally so GameControl can interact with any playable pet without needing to know type
-    // no need for pet1 pet2 pet3 situations
+    // to be clear this is a list of objects that implement our Playable.java interface (pets implement it)
     private final List<Playable> allPlayables;
-    // This way I think we can do it like our prof said by having a list, but from here we could make a new one
-    // and order by whatever we want, such as sort by current HP
 
+    // scalable scores can be done like this unless, we want to store them on the player or pet class?
+    // but really they should belong in Battle I think, since it's not really an attribute of a pet or player
+    // like a player/pet should never leave a battle and still have a score, even if 0
+    private final Map<Player, Integer> playerScores = new HashMap<>();
+    // mapping player to a score
 
     /**
      * Battle Constructor
@@ -62,31 +69,48 @@ public class Battle {
      * @param player1 player 1
      * @param player2 player 2
      */
-    public Battle(int numberOfFights, Player player1, Player player2)
-    {
-        this.fights = new Fight[numberOfFights];
+//    public Battle(int numberOfFights, Player player1, Player player2)
+    public Battle(int numberOfFights, List<Player> players) {
         this.numberOfFights = numberOfFights;
-        this.player1 = player1;
-        this.player2 = player2;
-        this.playerOneScore = 0;
-        this.playerTwoScore = 0;
+        this.players = players;
+        this.fights = new Fight[numberOfFights];
+//        this.player1 = player1;
+//        this.player2 = player2;
 
+        // initialize playables from players
         // add internal list of pets (Playables)
         this.allPlayables = new ArrayList<>();
-        this.allPlayables.add(player1.getPet());
-        this.allPlayables.add(player2.getPet());
+        for (Player player : players) {
+            // put the player pets into the Playables list.
+            // this is what I think Fight should use, but it is stored here.
+            allPlayables.add(player.getPet());
+            // players start with 0 score
+            playerScores.put(player, 0);
+        }
 
 
+//        this.allPlayables.add(player1.getPet());
+//        this.allPlayables.add(player2.getPet());
+//        this.playerOneScore = 0;
+//        this.playerTwoScore = 0;
 
 
         for (int i = 0; i < numberOfFights; i++)
         {
-            fights[i] = new Fight(player1.getPet(), player2.getPet());
+            // Pass list of playables to each fight
+            // the playables instead of array of pets decouples fight from the pets
+            // i know it might seem weird but think of scalability.
+            // if another team wanted to bring their pets to our game it wouldn't work, but it might if it's just playables.
+            // because playables, pets that implement the interface, promise certain behaviors that Fight should utilize
+
+            // if we use an ArrayList<Pet> it becomes hardcoded to the current pet system, not scalable.
+            // gamecontrol would break with an ArrayList<pet> due to pet types.
+            // Fight should only care about if something is a Playable (which is something that promised to implement the behavior required for a fight).
+            fights[i] = new Fight(new ArrayList<>(allPlayables));
+//            fights[i] = new Fight(player1.getPet(), player2.getPet());
         }
 
     }
-
-// trying to handle the output logic issue
 
     /**
      * gets fights array
@@ -112,20 +136,28 @@ public class Battle {
         return playerTwoScore;
     }
 
-    /**
-     * gets player 1
-     * @return player 1
-     */
-    public Player getPlayer1() {
-        return player1;
-    }
+//    /**
+//     * gets player 1
+//     * @return player 1
+//     */
+//    public Player getPlayer1() {
+//        return player1;
+//    }
+//
+//    /**
+//     * gets player 2
+//     * @return player 2
+//     */
+//    public Player getPlayer2() {
+//        return player2;
+//    }
 
-    /**
-     * gets player 2
-     * @return player 2
-     */
-    public Player getPlayer2() {
-        return player2;
+    // list of players.
+    // technically if we wanted we could get list of players then just call their pets or just use the playables which is a list of their pets anyway.
+    // but fight doesnt care about who owns what.
+    public List<Player> getPlayers()
+    {
+        return players;
     }
 
 
@@ -138,6 +170,7 @@ public class Battle {
     }
 
 
+    // i really do think gamecontrol should be able to do stuff like this from what is stored in battle, and fight should just do the logic w/o storing things.
     /**
      * gets the list of playables but sorted by hp value
      * @return list of playables but sorted by hp value
@@ -149,23 +182,43 @@ public class Battle {
     }
 
 
-    /**
-     * updates the score of the winning pet
-     * @param winner winning pet
-     */
-    public void updateScore(Pet winner)
-    {
-        if (winner == player1.getPet()) {
-            playerOneScore += 1;
-        } else if (winner == player2.getPet()) {
-            playerTwoScore += 1;
-        } else if (winner == fights[0].getTiedBattleFlag()) //Case for tie
-        {
-            playerOneScore += 1;
-            playerTwoScore += 1;
-        } else {
+//    /**
+//     * updates the score of the winning pet
+//     * @param winner winning pet
+//     */
+//    public void updateScore(Pet winner)
+//    {
+//        if (winner == player1.getPet()) {
+//            playerOneScore += 1;
+//        } else if (winner == player2.getPet()) {
+//            playerTwoScore += 1;
+//        } else if (winner == fights[0].getTiedBattleFlag()) //Case for tie
+//        {
+//            playerOneScore += 1;
+//            playerTwoScore += 1;
+//        } else {
+//
+//            throw new RuntimeException("Could not determine winner's player.");
+//        }
+//    }
 
-            throw new RuntimeException("Could not determine winner's player.");
+    // pass winner as an arg
+    // so i'm pretty sure you can just do the method calls in main
+    public void updateScore(Pet winnerPet) {
+        for (Player player : players) {
+            if (player.getPet().equals(winnerPet)) {
+                playerScores.put(player, playerScores.get(player) + 1);
+            }
         }
     }
+
+    // get player scores
+    public Map<Player, Integer> getPlayerScores() {
+        return playerScores;
+    }
+
+
+
+
+
 }

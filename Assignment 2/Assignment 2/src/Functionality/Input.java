@@ -77,7 +77,11 @@ public enum Input {
         return getValidatedInt("Enter number of fights: ", 1, Integer.MAX_VALUE);
     }
 
-    // get seed input for the game
+
+
+    public int getNumberOfPlayers() {
+        return getValidatedInt("Enter number of players: ", 1, Integer.MAX_VALUE);
+    }
 
     /**
      * prompts player to enter random seed
@@ -203,6 +207,4 @@ public enum Input {
     public void close() {
         scanner.close();
     }
-
-
 }
