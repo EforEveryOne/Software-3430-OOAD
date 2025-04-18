@@ -13,7 +13,9 @@ import Players.PlayerFactory;
 import Players.Types.PlayerTypes;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Controls the Game
@@ -300,7 +302,6 @@ public class GameControl {
                 fight.playRound(round);
 
 
-
                 // not totally sure how this is changing but for the reversal of fortune something like this for outputting the difference.
                 for (Playable pet : battle.getAllPlayables()) {
                     if (fight.getPetSkillUsed(pet) == Skills.REVERSAL_OF_FORTUNE) {
@@ -318,10 +319,6 @@ public class GameControl {
                         System.out.println("  Reversal of Fortune info (" + pet.getPetName() + ") - Random Damage Difference: " + difference);
                     }
                 }
-
-
-
-
 
 
                 for (Playable pet : battle.getAllPlayables()) {
@@ -354,56 +351,67 @@ public class GameControl {
                             Output.INSTANCE.print("Prediction incorrect. No bonus.");
                         }
 
-                round++;
+                        round++;
+                    }
+
+                    // scalable scores
+                    battle.updateScore(fight.getWinner());
+                    // Convert from  Player -> score
+                    //           to  String -> score
+                    Map<String, Integer> nameToScore = new LinkedHashMap<>();
+                    for (Player player : battle.getPlayers()) {
+                        nameToScore.put(player.getPlayerName(), battle.getScores().getOrDefault(player, 0));
+                    }
+                    // then pass it for output
+                    Output.INSTANCE.printBattleSummary(nameToScore);
+
+                }
+
+//                String player1Name = battle.getPlayer1().getPlayerName();
+//                String player2Name = battle.getPlayer2().getPlayerName();
+//                int score1 = battle.getPlayerOneScore();
+//                int score2 = battle.getPlayerTwoScore();
+
+
+
+//                String overallWinner = determineWinner(player1Name, score1, player2Name, score2);
+
+//                Output.INSTANCE.printBattleSummary(player1Name, score1, player2Name, score2, overallWinner);
+
+                if (Input.INSTANCE.playAgain()) {
+                    setupGame(); // Restart using manual mode
+                } else {
+                    Output.INSTANCE.print("Thanks for playing!");
+                }
             }
-
-            battle.updateScore(fight.getWinner());
-        }
-
-        String player1Name = battle.getPlayer1().getPlayerName();
-        String player2Name = battle.getPlayer2().getPlayerName();
-        int score1 = battle.getPlayerOneScore();
-        int score2 = battle.getPlayerTwoScore();
-
-        String overallWinner = determineWinner(player1Name, score1, player2Name, score2);
-        Output.INSTANCE.printBattleSummary(player1Name, score1, player2Name, score2, overallWinner);
-
-        if (Input.INSTANCE.playAgain()) {
-            setupGame(); // Restart using manual mode
-        } else {
-            Output.INSTANCE.print("Thanks for playing!");
         }
     }
 
+            // for testing, this is only 1 of the two test cases
+            /**
+             * For testing only, sets up game for one of the two test cases
+             */
+            public void setupGameWithHardcodedValues () {
+                Output.INSTANCE.print("Battle Pets initializing with hardcoded values...");
 
+                int numberOfFights = 1;
+                int seed = 434139;
+                RandomClass.INSTANCE.setSeed(seed);
 
+                Output.INSTANCE.print("Using seed: " + seed);
+                Output.INSTANCE.print("Number of fights: " + numberOfFights);
 
-    // for testing, this is only 1 of the two test cases
-    /**
-     * For testing only, sets up game for one of the two test cases
-     */
-    public void setupGameWithHardcodedValues() {
-        Output.INSTANCE.print("Battle Pets initializing with hardcoded values...");
+                // Player 1 with INTELLIGENCE pet
+                Player player1 = new Player("player1", PlayerTypes.HUMAN);
+                Pet pet1 = new IntelligencePet("pet_01", 1, 50, "player1");
+                player1.setPet(pet1);
 
-        int numberOfFights = 1;
-        int seed = 434139;
-        RandomClass.INSTANCE.setSeed(seed);
+                // Player 2 with SPEED pet
+                Player player2 = new Player("player2", PlayerTypes.HUMAN);
+                Pet pet2 = new SpeedPet("pet_02", 2, 50, "player2");
+                player2.setPet(pet2);
 
-        Output.INSTANCE.print("Using seed: " + seed);
-        Output.INSTANCE.print("Number of fights: " + numberOfFights);
-
-        // Player 1 with INTELLIGENCE pet
-        Player player1 = new Player("player1", PlayerTypes.HUMAN);
-        Pet pet1 = new IntelligencePet("pet_01", 1, 50, "player1");
-        player1.setPet(pet1);
-
-        // Player 2 with SPEED pet
-        Player player2 = new Player("player2", PlayerTypes.HUMAN);
-        Pet pet2 = new SpeedPet("pet_02", 2, 50, "player2");
-        player2.setPet(pet2);
-
-        Battle battle = new Battle(numberOfFights, player1, player2);
-
-        runBattle(battle);
-    }
-}
+//                Battle battle = new Battle(numberOfFights, player1, player2);
+//                runBattle(battle);
+            }
+        }

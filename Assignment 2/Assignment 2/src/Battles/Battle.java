@@ -63,12 +63,12 @@ public class Battle {
     private final Map<Player, Integer> playerScores = new HashMap<>();
     // mapping player to a score
 
-    /**
-     * Battle Constructor
-     * @param numberOfFights number of fights in the battle
-     * @param player1 player 1
-     * @param player2 player 2
-     */
+//    /**
+//     * Battle Constructor
+//     * @param numberOfFights number of fights in the battle
+//     * @param player1 player 1
+//     * @param player2 player 2
+//     */
 //    public Battle(int numberOfFights, Player player1, Player player2)
     public Battle(int numberOfFights, List<Player> players) {
         this.numberOfFights = numberOfFights;
@@ -120,21 +120,21 @@ public class Battle {
         return fights;
     }
 
-    /**
-     * gets score of player 1
-     * @return score of player 1
-     */
-    public int getPlayerOneScore() {
-        return playerOneScore;
-    }
-
-    /**
-     * gets score of player 2
-     * @return score of player 2
-     */
-    public int getPlayerTwoScore() {
-        return playerTwoScore;
-    }
+//    /**
+//     * gets score of player 1
+//     * @return score of player 1
+//     */
+//    public int getPlayerOneScore() {
+//        return playerOneScore;
+//    }
+//
+//    /**
+//     * gets score of player 2
+//     * @return score of player 2
+//     */
+//    public int getPlayerTwoScore() {
+//        return playerTwoScore;
+//    }
 
 //    /**
 //     * gets player 1
@@ -159,6 +159,12 @@ public class Battle {
     {
         return players;
     }
+
+    // get scores
+    public Map<Player, Integer> getScores() {
+        return playerScores;
+    }
+
 
 
     /**
@@ -204,6 +210,7 @@ public class Battle {
 
     // pass winner as an arg
     // so i'm pretty sure you can just do the method calls in main
+    // so Fight find a winner, and then we give the winning player matched to the winning met, a point
     public void updateScore(Pet winnerPet) {
         for (Player player : players) {
             if (player.getPet().equals(winnerPet)) {

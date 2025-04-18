@@ -2,6 +2,8 @@ package Functionality;
 
 // Boundary
 
+import java.util.Map;
+
 /**
  * Handles the ouput
  */
@@ -164,13 +166,22 @@ public enum Output {
      * @param wins2 score of player 2
      * @param overallWinner winner of the fight
      */
-    public void printBattleSummary(String player1Name, int wins1, String player2Name, int wins2, String overallWinner)
-    {
+//    public void printBattleSummary(String player1Name, int wins1, String player2Name, int wins2, String overallWinner)
+//    {
+//        print("\n=== Battle Summary ===");
+//        print(player1Name + ": " + wins1 + " wins");
+//        print(player2Name + ": " + wins2 + " wins");
+//        print("Overall Winner: " + overallWinner);
+//    }
+
+    public void printBattleSummary(Map<String, Integer> nameToScore) {
         print("\n=== Battle Summary ===");
-        print(player1Name + ": " + wins1 + " wins");
-        print(player2Name + ": " + wins2 + " wins");
-        print("Overall Winner: " + overallWinner);
+        for (Map.Entry<String, Integer> entry : nameToScore.entrySet()) {
+            print(entry.getKey() + ": " + entry.getValue() + " wins");
+        }
     }
+
+
 
 
 
