@@ -283,6 +283,30 @@ public class GameControl {
                 fight.playRound(round);
 
 
+
+                // not totally sure how this is changing but for the reversal of fortune something like this for outputting the difference.
+                for (Playable pet : battle.getAllPlayables()) {
+                    if (fight.getPetSkillUsed(pet) == Skills.REVERSAL_OF_FORTUNE) {
+                        double randomDealt = fight.getPetRandomDamage(pet);
+                        double damageTaken = 0;
+
+                        for (Playable attacker : battle.getAllPlayables()) {
+                            if (attacker != pet) {
+                                damageTaken += fight.getPetTotalDamageDealt(attacker);
+                            }
+                        }
+
+                        // according to assignment #4, the print statement is allowed here.
+                        double difference = randomDealt - damageTaken;
+                        System.out.println("  Reversal of Fortune info (" + pet.getPetName() + ") - Random Damage Difference: " + difference);
+                    }
+                }
+
+
+
+
+
+
                 for (Playable pet : battle.getAllPlayables()) {
                     Output.INSTANCE.printSkillResult(
                             pet.getPetName(),
