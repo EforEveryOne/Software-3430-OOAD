@@ -79,7 +79,7 @@ public class Battle {
 
         // initialize playables from players
         // add internal list of pets (Playables)
-        this.allPlayables = new ArrayList<>();
+        this.allPlayables = new ArrayList<Playable>();
         for (Player player : players) {
             // put the player pets into the Playables list.
             // this is what I think Fight should use, but it is stored here.
@@ -106,7 +106,7 @@ public class Battle {
             // if we use an ArrayList<Pet> it becomes hardcoded to the current pet system, not scalable.
             // gamecontrol would break with an ArrayList<pet> due to pet types.
             // Fight should only care about if something is a Playable (which is something that promised to implement the behavior required for a fight).
-            fights[i] = new Fight(new ArrayList<>(allPlayables));
+            fights[i] = new Fight(new ArrayList<>(allPlayables.size()));
 //            fights[i] = new Fight(player1.getPet(), player2.getPet());
         }
 

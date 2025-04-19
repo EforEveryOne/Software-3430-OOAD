@@ -29,6 +29,9 @@ public class Fight {
     private ArrayList<Double> conditionalDamages;
     private ArrayList<Double> totalDamages;
 
+    private ArrayList<Double> randomDamageDealt;
+    private ArrayList<Double> randomDamageTaken;
+
 
     //Constructor
     public Fight(ArrayList<Pet> pets) {
@@ -38,6 +41,8 @@ public class Fight {
         this.conditionalDamages = new ArrayList<Double>(pets.size());
         this.totalDamages = new ArrayList<Double>(pets.size());
 
+        this.randomDamageDealt = new ArrayList<Double>(pets.size());
+        this.randomDamageTaken = new ArrayList<Double>(pets.size());
         this.tiedBatleFlag = new Pet("tieFlag", -1, 1.0, "none", PetTypes.INTELLIGENCE);
         fightWon = false;
     }
@@ -55,17 +60,40 @@ public class Fight {
 
         // random dmg
         for (int i = 0; i < pets.size(); i++) {
-            randomDamages.set(i, RandomClass.INSTANCE.generateRandomDamage());
+            double randomDamage = RandomClass.INSTANCE.generateRandomDamage();
+            randomDamages.set(i, randomDamage);
+            randomDamageDealt.set(i,randomDamageDealt.get(i) + randomDamage);
+
+            if(i == pets.size() - 1) {
+                randomDamageTaken.set(0,randomDamageTaken.get(i) + randomDamage);
+            }
+            else{
+                randomDamageTaken.set(i + 1,randomDamageTaken.get(i) + randomDamage);
+            }
+
         }
 
         // conditional dmg
         for (int i = 0; i < pets.size(); i++) {
             if (i == pets.size() - 1) {
-                conditionalDamages.set(i, GameControl.calculateConditionalDamage(pets.get(i), pets.get(0), usedSkills.get(i), usedSkills.get(0), randomDamages.get(i)));
+                if(usedSkills.get(i) == Skills.REVERSAL_OF_FORTUNE) {
+                    conditionalDamages.set(i, (randomDamageDealt.get(i) - randomDamageTaken.get(i)) * 2);
+                }
+                else {
+                    conditionalDamages.set(i, GameControl.calculateConditionalDamage(pets.get(i), pets.get(0), usedSkills.get(i), usedSkills.get(0), randomDamages.get(i)));
+                }
+
             }
             else {
-                conditionalDamages.set(i, GameControl.calculateConditionalDamage(pets.get(i), pets.get(i + 1), usedSkills.get(i), usedSkills.get(i + 1), randomDamages.get(i)));
+                if(usedSkills.get(i) == Skills.REVERSAL_OF_FORTUNE) {
+                    conditionalDamages.set(i, (randomDamageDealt.get(i) - randomDamageTaken.get(i)) * 2);
+                }
+                else {
+                    conditionalDamages.set(i, GameControl.calculateConditionalDamage(pets.get(i), pets.get(i + 1), usedSkills.get(i), usedSkills.get(i + 1), randomDamages.get(i)));
+                }
+
             }
+
         }
 
         // total dmg for all pets
@@ -90,6 +118,9 @@ public class Fight {
         // capable of conditional dmg to be applied correctly.
 
         for (int i = 0; i < pets.size(); i++) {
+            if(usedSkills.get(i) == Skills.SHOOT_THE_MOON || usedSkills.get(i) == Skills.REVERSAL_OF_FORTUNE){
+                pets.get(i).setRechargeTime(usedSkills.get(i), 7);
+            }
             pets.get(i).setRechargeTime(usedSkills.get(i), 2);
         }
 
@@ -194,4 +225,61 @@ public class Fight {
     }
 
 
+    public Skills getPetSkillUsed(Playable pet){
+        for (int i = 0; i < pets.size(); i++) {
+            if(pets.get(i) == pet){
+                return usedSkills.get(i);
+            }
+        }
+        return null;
+    }
+
+    public double getPetRandomDamage(Playable pet){
+        for (int i = 0; i < pets.size(); i++) {
+            if(pets.get(i) == pet){
+                return randomDamages.get(i);
+            }
+        }
+        return -1;
+    }
+
+    public double getPetConditionalDamage(Playable pet){
+        for (int i = 0; i < pets.size(); i++) {
+            if(pets.get(i) == pet){
+                return conditionalDamages.get(i);
+            }
+        }
+        return -1;
+    }
+
+    public double getPetTotalDamageDealt(Playable pet){
+        for (int i = 0; i < pets.size(); i++) {
+            if(pets.get(i) == pet){
+                return totalDamages.get(i);
+            }
+        }
+        return -1;
+    }
+
+
+
+    public double getPetRandomDamageDealt(Playable pet){
+        for (int i = 0; i < pets.size(); i++) {
+            if(pets.get(i) == pet){
+                return randomDamageDealt.get(i);
+            }
+        }
+        return -1;
+    }
+
+
+
+    public double getPetRandomDamageTaken(Playable pet){
+        for (int i = 0; i < pets.size(); i++) {
+            if(pets.get(i) == pet){
+                return randomDamageTaken.get(i);
+            }
+        }
+        return -1;
+    }
 }
