@@ -17,7 +17,7 @@ import java.util.ArrayList;
  */
 public class Fight {
 
-    private final ArrayList<Pet> pets;
+    private final ArrayList<Playable> pets;
     private final Pet tiedBatleFlag; //Pet object that serves as a flag for a perfect tie(I.E both pets are both knocked out and at EXACTLY equal HP values
     /**
      * winning pet
@@ -34,7 +34,7 @@ public class Fight {
 
 
     //Constructor
-    public Fight(ArrayList<Pet> pets) {
+    public Fight(ArrayList<Playable> pets) {
         this.pets = pets;
         this.usedSkills = new ArrayList<Skills>(pets.size());
         this.randomDamages = new ArrayList<Double>(pets.size());
@@ -75,25 +75,12 @@ public class Fight {
 
         // conditional dmg
         for (int i = 0; i < pets.size(); i++) {
-            if (i == pets.size() - 1) {
-                if(usedSkills.get(i) == Skills.REVERSAL_OF_FORTUNE) {
-                    conditionalDamages.set(i, (randomDamageDealt.get(i) - randomDamageTaken.get(i)) * 2);
-                }
-                else {
-                    conditionalDamages.set(i, GameControl.calculateConditionalDamage(pets.get(i), pets.get(0), usedSkills.get(i), usedSkills.get(0), randomDamages.get(i)));
-                }
-
+            if(usedSkills.get(i) == Skills.REVERSAL_OF_FORTUNE) {
+                conditionalDamages.set(i, (randomDamageDealt.get(i) - randomDamageTaken.get(i)) * 2);
             }
             else {
-                if(usedSkills.get(i) == Skills.REVERSAL_OF_FORTUNE) {
-                    conditionalDamages.set(i, (randomDamageDealt.get(i) - randomDamageTaken.get(i)) * 2);
-                }
-                else {
-                    conditionalDamages.set(i, GameControl.calculateConditionalDamage(pets.get(i), pets.get(i + 1), usedSkills.get(i), usedSkills.get(i + 1), randomDamages.get(i)));
-                }
-
+                conditionalDamages.set(i, GameControl.calculateConditionalDamage(pets.get(i), findTarget(pets.get(i)), usedSkills.get(i), usedSkills.get(pets.indexOf(findTarget(pets.get(i)))), randomDamages.get(i)));
             }
-
         }
 
         // total dmg for all pets
@@ -134,16 +121,26 @@ public class Fight {
         //Fight end conditions
         //Check for both Pets losing simultaneously
 
-        if (pets.size() == 2) {
-            Pet pet1 = pets.get(0);
-            Pet pet2 = pets.get(1);
+        //Workaround method for all awake pets being found for current win logic
+        ArrayList<Playable> awakePets = new ArrayList<>();
+        for(int i = 0; i < pets.size(); i++)
+        {
+            if(pets.get(i).isAwake())
+            {
+                awakePets.add(pets.get(i));
+            }
+        }
+
+        if (awakePets.size() == 2) {
+            Playable pet1 = pets.get(0);
+            Playable pet2 = pets.get(1);
 
             if (pet1.getCurrentHp() <= 0 && pet2.getCurrentHp() <= 0) {
                 //Formula for Tie-Breaker
 
                 //If pet1 is "more" knocked out than pet2
                 if (pet1.getCurrentHp() >= pet2.getCurrentHp()) {
-                    Winner = pet2;
+                    Winner = (Pet) pet2;
                 }
                 //If both pets are equally knocked out
                 else if (pet1.getCurrentHp() == pet2.getCurrentHp()) {
@@ -151,7 +148,7 @@ public class Fight {
                 }
                 //Final Case: If pet2 is "more" knocked out than pet1
                 else {
-                    Winner = pet1;
+                    Winner = (Pet) pet1;
                 }
 
                 fightWon = true;
@@ -170,31 +167,47 @@ public class Fight {
             }
             return fightWon;
         }
+        return false;
+    }
 
-        //Check for removed pets in no fight win condition state
-        for(int i = 0; i < pets.size(); i++)
+    /**
+     * Finds the target for the pets next attack
+     * @param attacker The pet that is attacking
+     */
+    public Playable findTarget(Playable attacker) {
+        boolean targetFound = false;
+        while(!targetFound)
         {
-            if(pets.get(i).getCurrentHp() <= 0)
+            //Searches the "front" side of the arrayList, I.E every pet "right" of the attacker first as attack flow left to right
+            for(int i = pets.indexOf(attacker)+1; i<pets.size()-1; i++)
             {
-                //Removes a pets data upon it being defeated
-                pets.remove(pets.get(i));
-                usedSkills.remove(usedSkills.get(i));
-                randomDamages.remove(randomDamages.get(i));
-                conditionalDamages.remove(conditionalDamages.get(i));
-                totalDamages.remove(totalDamages.get(i));
+                if(pets.get(i).isAwake())
+                {
+                    return pets.get(i);
+                    targetFound = true;
+                }
+            }
+            //Searches the "left" side of the arrayList, I.E every pet "right" of the attacker first as attack flow left to right
+            for(int i = 0; i<pets.indexOf(attacker)-1; i++)
+            {
+                if(pets.get(i).isAwake())
+                {
+                    return pets.get(i);
+                    targetFound = true;
+                }
             }
         }
-
-        return false;
+        throw new RuntimeException("Attack target not found");
+        return null;
     }
 
     /**
      * sets the winning pet
      * @param Winner winning pet
      */
-    public void setWinner(Pet Winner)
+    public void setWinner(Playable Winner)
     {
-        this.Winner = Winner;
+        this.Winner = (Pet)Winner;
     }
 
     //Returns pet object for a perfect tie
