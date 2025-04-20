@@ -24,7 +24,7 @@ public class PlayerFactory {
      * @param pet pet player is using
      * @return built player
      */
-    public Player createPlayer(String playerName, PlayerTypes type, Playable pet) {
+    public Player createPlayer(String playerName, PlayerTypes type, Pet pet) {
         playerCount++;
         Player player = new Player(playerName, type);
         player.setPet(pet);

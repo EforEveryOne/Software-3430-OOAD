@@ -55,7 +55,7 @@ public class GameControl {
         // loop for player creation scalability
         for (int i = 1; i <= numberOfPlayers; i++) {
             Output.INSTANCE.print("Setting up Player " + i);
-            Playable pet = petFactory.createPet();
+            Pet pet = petFactory.createPet();
             Player player = playerFactory.createPlayer(pet.getPlayerName(), PlayerTypes.HUMAN, pet);
             players.add(player);
         }
@@ -87,7 +87,7 @@ public class GameControl {
      * @return total damage of skill
      */
     //Method to take in a move and calculate the damage for it, immediately passes this value to damage class
-    public static double calculateConditionalDamage(Playable User, Playable Target, Skills chosenSkill, Skills targetSkillChoice, double randomDamage)
+    public static double calculateConditionalDamage(Pet User, Pet Target, Skills chosenSkill, Skills targetSkillChoice, double randomDamage)
     {
         double conditionalDamage = 0;
         switch(chosenSkill) {

@@ -1,8 +1,7 @@
 package Players;
 import Pets.Pet;
-import Pets.Playable;
 import Players.Types.*;
-import Functionality.Input;
+
 
 /**
  * Handles Player
@@ -15,13 +14,13 @@ public class Player {
     // entity.
     // so player actually needs a pet.
     // player is an entity, but it will own another entity. This should work since it is not circular communication.
-    private Playable pet;
+    private Pet pet;
 
     /**
      * gets pet of player
      * @return player's pet
      */
-    public Playable getPet() {
+    public Pet getPet() {
         return pet;
     }
 
@@ -35,7 +34,7 @@ public class Player {
      * sets player's pet
      * @param pet player's pet
      */
-    public void setPet(Playable pet) {
+    public void setPet(Pet pet) {
         this.pet = pet;
     }
 

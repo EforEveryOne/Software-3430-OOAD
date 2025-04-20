@@ -4,6 +4,7 @@ import Pets.*;
 import Pets.Skills.*;
 import Pets.Types.PetTypes;
 import java.util.ArrayList;
+import java.util.List;
 
 // Entity (our fight logic)
 // Fight should own and manage state battle logic for a single fight
@@ -17,7 +18,7 @@ import java.util.ArrayList;
  */
 public class Fight {
 
-    private final ArrayList<Playable> pets;
+    private final List<Playable> pets;
     private final Pet tiedBatleFlag; //Pet object that serves as a flag for a perfect tie(I.E both pets are both knocked out and at EXACTLY equal HP values
     /**
      * winning pet
@@ -34,15 +35,31 @@ public class Fight {
 
 
     //Constructor
-    public Fight(ArrayList<Playable> pets) {
-        this.pets = pets;
+    // List is more flexible for API's as opposed to just ArrayList, reduced coupling
+    // we'll call the reference playables, but remember it is a list of pets that IMPLEMENT playable (promise behavior).
+    public Fight(List<Playable> playables) {
+        this.pets = playables;
+
+
+        // we need to initialize these lists to avoid indexoutofbounds/NULL stuff
         this.usedSkills = new ArrayList<Skills>(pets.size());
         this.randomDamages = new ArrayList<Double>(pets.size());
         this.conditionalDamages = new ArrayList<Double>(pets.size());
         this.totalDamages = new ArrayList<Double>(pets.size());
-
         this.randomDamageDealt = new ArrayList<Double>(pets.size());
         this.randomDamageTaken = new ArrayList<Double>(pets.size());
+        System.out.println("====INSIDE FIGHT CONSTRUCTOR=======TESTING=====");
+
+        // placeholder values
+        for (int i = 0; i < pets.size(); i++) {
+            this.usedSkills.add(null);
+            this.randomDamages.add(0.0);
+            this.randomDamageDealt.add(0.0);
+            this.randomDamageTaken.add(0.0);
+            this.conditionalDamages.add(0.0);
+            this.totalDamages.add(0.0);
+        }
+
         this.tiedBatleFlag = new Pet("tieFlag", -1, 1.0, "none", PetTypes.INTELLIGENCE);
         fightWon = false;
     }
@@ -54,12 +71,18 @@ public class Fight {
      */
     public boolean playRound(int roundNumber) {
         // Skill select
+        System.out.println("1ST=====INSIDE PLAY ROUND INSIDE FIGHT=======testing!!!!   !!!");
         for (int i = 0; i < pets.size(); i++) {
             usedSkills.set(i, pets.get(i).chooseSkill());
         }
 
+        System.out.println("2nd=====INSIDE PLAY ROUND INSIDE FIGHT=======testing!!!!   !!!");
         // random dmg
         for (int i = 0; i < pets.size(); i++) {
+
+            System.out.println("================Random damage loop index: " + i);
+
+
             double randomDamage = RandomClass.INSTANCE.generateRandomDamage();
             randomDamages.set(i, randomDamage);
             randomDamageDealt.set(i,randomDamageDealt.get(i) + randomDamage);
@@ -71,15 +94,35 @@ public class Fight {
                 randomDamageTaken.set(i + 1,randomDamageTaken.get(i) + randomDamage);
             }
 
+            System.out.println("==================randomDamageTaken size: " + randomDamageTaken.size());
+            System.out.println("===============pets.size: " + pets.size());
+
+
         }
+
+        System.out.println("\n===============Entering conditional damage phase...");
 
         // conditional dmg
         for (int i = 0; i < pets.size(); i++) {
+
+            System.out.println("Checking skill for pet " + i + ": " + usedSkills.get(i));
+
+
             if(usedSkills.get(i) == Skills.REVERSAL_OF_FORTUNE) {
                 conditionalDamages.set(i, (randomDamageDealt.get(i) - randomDamageTaken.get(i)) * 2);
+
+
+                System.out.println("====== inside REVERSE_OF_FORTUNE if block ROF damage set for " + i);
+
             }
             else {
-                conditionalDamages.set(i, GameControl.calculateConditionalDamage(pets.get(i), findTarget(pets.get(i)), usedSkills.get(i), usedSkills.get(pets.indexOf(findTarget(pets.get(i)))), randomDamages.get(i)));
+
+                // current issue afaik is that Fight should NOT be calling GameControl
+                conditionalDamages.set(i, GameControl.calculateConditionalDamage((Pet) pets.get(i), (Pet) findTarget(pets.get(i)), usedSkills.get(i), usedSkills.get(pets.indexOf(findTarget(pets.get(i)))), randomDamages.get(i)));
+
+
+                System.out.println("=========  inside else block Calculating conditional for " + i);
+
             }
         }
 
@@ -93,6 +136,7 @@ public class Fight {
         // apply dmg for all pets
         for (int i = 0; i < pets.size(); i++) {
             if (i == 0) {
+                pets.get(i).setCurrentHp(pets.get(i).getCurrentHp() - totalDamages.get(pets.size() - 1));
                 pets.get(i).setCurrentHp(pets.get(i).getCurrentHp() - totalDamages.get(pets.size() - 1));
             } else {
                 pets.get(i).setCurrentHp(pets.get(i).getCurrentHp() - totalDamages.get(i + 1));
