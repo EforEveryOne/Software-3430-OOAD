@@ -266,6 +266,9 @@ public class Pet implements Playable{
             case SCISSORS_POKE -> {
                 return skillCooldowns[2];
             }
+            case SHOOT_THE_MOON -> {
+                return skillCooldowns[3];
+            }
             default -> {
                 return 0;
             }
@@ -286,7 +289,8 @@ public class Pet implements Playable{
                 skillCooldowns[1] = rechargeTime;
             case SCISSORS_POKE ->
                 skillCooldowns[2] = rechargeTime;
-
+            case SHOOT_THE_MOON ->
+                skillCooldowns[3] = rechargeTime;
         }
 
     }
