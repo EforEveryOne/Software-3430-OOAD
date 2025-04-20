@@ -163,6 +163,14 @@ public class GameControl {
                     }
                 }
                 break;
+            case SHOOT_THE_MOON:
+                switch (User.getPetType()){
+                    case POWER, SPEED, INTELLIGENCE: {
+                        if( chosenSkill == targetSkillChoice) conditionalDamage += 20;
+                        break;
+                    }
+                }
+                break;
         }
 
         //Returns total damage dealt by move
