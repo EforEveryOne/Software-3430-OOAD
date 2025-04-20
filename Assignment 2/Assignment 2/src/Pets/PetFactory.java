@@ -28,7 +28,7 @@ public class PetFactory {
      * creates a pet object
      * @return finished pet object
      */
-    public Pet createPet() {
+    public Playable createPet() {
         UID++;
 
         this.playerName = Input.INSTANCE.getPlayerName();

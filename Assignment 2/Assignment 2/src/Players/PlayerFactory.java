@@ -1,6 +1,7 @@
 package Players;
 
 import Pets.Pet;
+import Pets.Playable;
 import Players.Types.PlayerTypes;
 
 /**
@@ -23,7 +24,7 @@ public class PlayerFactory {
      * @param pet pet player is using
      * @return built player
      */
-    public Player createPlayer(String playerName, PlayerTypes type, Pet pet) {
+    public Player createPlayer(String playerName, PlayerTypes type, Playable pet) {
         playerCount++;
         Player player = new Player(playerName, type);
         player.setPet(pet);
