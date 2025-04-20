@@ -183,8 +183,8 @@ public class Fight {
             {
                 if(pets.get(i).isAwake())
                 {
-                    return pets.get(i);
                     targetFound = true;
+                    return pets.get(i);
                 }
             }
             //Searches the "left" side of the arrayList, I.E every pet "right" of the attacker first as attack flow left to right
@@ -192,13 +192,12 @@ public class Fight {
             {
                 if(pets.get(i).isAwake())
                 {
-                    return pets.get(i);
                     targetFound = true;
+                    return pets.get(i);
                 }
             }
         }
         throw new RuntimeException("Attack target not found");
-        return null;
     }
 
     /**
@@ -239,7 +238,7 @@ public class Fight {
 
 
     public Skills getPetSkillUsed(Playable pet){
-        for (int i = 0; i < pets.size(); i++) {
+        for (int i = 0; i < pets.size()-1; i++) {
             if(pets.get(i) == pet){
                 return usedSkills.get(i);
             }

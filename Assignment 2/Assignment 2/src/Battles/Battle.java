@@ -223,9 +223,4 @@ public class Battle {
     public Map<Player, Integer> getPlayerScores() {
         return playerScores;
     }
-
-
-
-
-
 }
