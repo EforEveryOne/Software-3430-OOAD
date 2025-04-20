@@ -166,7 +166,7 @@ public class GameControl {
             case SHOOT_THE_MOON:
                 switch (User.getPetType()){
                     case POWER, SPEED, INTELLIGENCE: {
-                        if( chosenSkill == targetSkillChoice) conditionalDamage += 20;
+                        if( User.getSkillPrediction() == targetSkillChoice) conditionalDamage += 20;
                         break;
                     }
                 }
