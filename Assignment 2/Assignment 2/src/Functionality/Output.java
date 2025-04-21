@@ -130,8 +130,15 @@ public enum Output {
         print("  Total Damage: " + totalDamage);
     }
 
-    public void printPredictionResult(String predictedSkillName) {
+    public void printPredictionResult(String predictedSkillName, String actualSkillName, boolean isCorrect) {
         print("  Predicted Opponent’s Move: " + predictedSkillName);
+        print("  Actual Opponent’s Move:    " + actualSkillName);
+
+        if (isCorrect) {
+            print("  Prediction correct! Bonus applied.");
+        } else {
+            print("  Prediction incorrect. No bonus.");
+        }
     }
 
 

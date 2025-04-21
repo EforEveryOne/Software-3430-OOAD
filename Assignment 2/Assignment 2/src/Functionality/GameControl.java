@@ -164,9 +164,10 @@ public class GameControl {
                 }
                 break;
             case SHOOT_THE_MOON:
-                switch (User.getPetType()){
+                switch (User.getPetType()) {
                     case POWER, SPEED, INTELLIGENCE: {
-                        if( User.getSkillPrediction() == targetSkillChoice) conditionalDamage += 20;
+                        if (User.getSkillPrediction() == targetSkillChoice)
+                            conditionalDamage += 20;
                         break;
                     }
                 }
@@ -224,11 +225,11 @@ public class GameControl {
         };
     }
 
-    // i think this should work but idk with the changes in fight anymore
-    private Playable getNextPetInList(List<Playable> playables, Playable current) {
-        int index = playables.indexOf(current);
-        return (index == playables.size() - 1) ? playables.get(0) : playables.get(index + 1);
-    }
+//    // i think this should work but idk with the changes in fight anymore
+//    private Playable getNextPetInList(List<Playable> playables, Playable current) {
+//        int index = playables.indexOf(current);
+//        return (index == playables.size() - 1) ? playables.get(0) : playables.get(index + 1);
+//    }
 
 
 
@@ -238,7 +239,7 @@ public class GameControl {
      * Allows the user select a skill for the pet to use
      * @param pet User's pet that is using the skill
      */
-    public void preparePetForTurn(Playable pet) {
+    public void preparePetForTurn(Playable pet, Fight fight) {
         Skills[] allSkills = Skills.values();
 
         while (true) {
@@ -249,16 +250,14 @@ public class GameControl {
             if (cooldown == 0) {
                 ((Pet) pet).setNextSkillChoice(selected);
 
+                fight.setSkillUsed(pet, selected);
+
                 // handle shoot the moon prediction
                 if (selected == Skills.SHOOT_THE_MOON) {
                     int predictionChoice = Input.INSTANCE.getPredictionChoice();
                     Skills predicted = allSkills[predictionChoice - 1];
                     ((Pet) pet).setSkillPrediction(predicted);
                 }
-
-
-
-
 
                 break;
             } else {
@@ -288,6 +287,7 @@ public class GameControl {
      * @param battle Battle instance
      */
     private void runBattle(Battle battle) {
+
         for (int i = 0; i < battle.getFights().length; i++) {
             Output.INSTANCE.printFightHeader(i);
 
@@ -297,33 +297,55 @@ public class GameControl {
 
             Fight fight = battle.getFights()[i];
 
+
+            // round starts here
             int round = 1;
-            while (!fight.isFightWon()) {
+
+            while (true) {
+
                 printRoundStartDetails(round, battle.getPlayablesSortedByHP());
 
                 for (Playable pet : battle.getAllPlayables()) {
+                    if (!pet.isAwake()) continue;
                     Output.INSTANCE.printTurnStart(pet.getPetName());
                     showSkillOptions(pet);
-                    preparePetForTurn(pet);
+                    preparePetForTurn(pet, fight);
                 }
 
-                fight.playRound(round);
+                // Calculate conditional damage BEFORE the round plays
+                for (Playable attacker : battle.getAllPlayables()) {
+                    if (!attacker.isAwake()) continue;
+                    if (attacker instanceof Pet attackerPet) {
+                        Pet targetPet = (Pet) fight.getNextPetInList(attackerPet);
+                        Skills attackerSkill = fight.getPetSkillUsed(attackerPet);
+                        Skills targetSkill = fight.getPetSkillUsed(targetPet);
 
+                        double random = fight.getPetRandomDamageDealt(attackerPet);
+                        double conditional = calculateConditionalDamage(attackerPet, targetPet, attackerSkill, targetSkill, random);
 
-                // not totally sure how this is changing but for the reversal of fortune something like this for outputting the difference.
-                for (Playable pet : battle.getAllPlayables()) {
-                    if (fight.getPetSkillUsed(pet) == Skills.REVERSAL_OF_FORTUNE) {
-                        double randomDealt = fight.getPetRandomDamageDealt(pet);
-                        double damageTaken = fight.getPetRandomDamageTaken(pet);
+                        // SHOOT_THE_MOON bonus gets applied here if prediction was correct
+//                        if (attackerSkill == Skills.SHOOT_THE_MOON) {
+//                            Skills predicted = attackerPet.getSkillPrediction();
+//                            Skills actual = fight.getPetSkillUsed(targetPet);
+//                            if (predicted == actual) {
+//                                conditional += 20.0;
+//                            }
+//                        }
 
-                        // according to assignment #4, the print statement is allowed here.
-                        double difference = randomDealt - damageTaken;
-                        System.out.println("  Reversal of Fortune info (" + pet.getPetName() + ") - Random Damage Difference: " + difference);
+                        fight.setConditionalDamage(attackerPet, conditional);
                     }
                 }
 
+                // end round logic
+                boolean fightEnded = fight.playRound(round);
+                // do check here to exit loop if fight is over.
+                if (fightEnded) {
+                    break;
+                }
 
+                // print skull results / shoot moon predictions
                 for (Playable pet : battle.getAllPlayables()) {
+                    if (!pet.isAwake()) continue;
                     Output.INSTANCE.printSkillResult(
                             pet.getPetName(),
                             fight.getPetSkillUsed(pet).toString(),
@@ -332,12 +354,11 @@ public class GameControl {
                             fight.getPetTotalDamageDealt(pet)
                     );
 
-                    // something like this but, cant test because fight isn't functional.
-                    if (fight.getPetSkillUsed(pet) == Skills.SHOOT_THE_MOON) {
-                        Skills predicted = ((Pet) pet).getSkillPrediction();
 
-                        // get opponents actual skill used
-                        Playable opponent = getNextPetInList(battle.getAllPlayables(), pet);
+                    if (fight.getPetSkillUsed(pet) == Skills.SHOOT_THE_MOON) {
+
+                        Skills predicted = ((Pet) pet).getSkillPrediction();
+                        Playable opponent = fight.getNextPetInList(pet);
                         Skills actual = fight.getPetSkillUsed(opponent);
 
                         // format both
@@ -345,75 +366,67 @@ public class GameControl {
                         String actualName = formatSkillName(actual);
 
                         // print prediction result
-                        Output.INSTANCE.printPredictionResult(predictedName);
-
-                        if (predicted == actual) {
-                            Output.INSTANCE.print("Prediction correct! Bonus applied."); // needs real implementation of bonus, this is just output saying it should
-                        } else {
-                            Output.INSTANCE.print("Prediction incorrect. No bonus.");
-                        }
-
-                        round++;
+                        Output.INSTANCE.printPredictionResult(predictedName, actualName, predicted == actual);
                     }
-
-                    // scalable scores
-                    battle.updateScore(fight.getWinner());
-                    // Convert from  Player -> score
-                    //           to  String -> score
-                    Map<String, Integer> nameToScore = new LinkedHashMap<>();
-                    for (Player player : battle.getPlayers()) {
-                        nameToScore.put(player.getPlayerName(), battle.getScores().getOrDefault(player, 0));
-                    }
-                    // then pass it for output
-                    Output.INSTANCE.printBattleSummary(nameToScore);
-
                 }
-
-//                String player1Name = battle.getPlayer1().getPlayerName();
-//                String player2Name = battle.getPlayer2().getPlayerName();
-//                int score1 = battle.getPlayerOneScore();
-//                int score2 = battle.getPlayerTwoScore();
+                // increase round ONCE per round
+                round++;
+            }
 
 
+            Output.INSTANCE.print("\n=== Final HP Status ===");
+            for (Playable pet : battle.getAllPlayables()) {
+                Output.INSTANCE.printPetHP(pet.getPetName(), pet.getCurrentHp());
+            }
+            Output.INSTANCE.print("");
 
-//                String overallWinner = determineWinner(player1Name, score1, player2Name, score2);
 
-//                Output.INSTANCE.printBattleSummary(player1Name, score1, player2Name, score2, overallWinner);
+            // call after fight is complete
+            // scalable scores
+            battle.updateScore(fight.getWinner());
+            // Convert from  Player -> score
+            //           to  String -> score
+            Map<String, Integer> nameToScore = new LinkedHashMap<>();
+            for (Player player : battle.getPlayers()) {
+                nameToScore.put(player.getPlayerName(), battle.getScores().getOrDefault(player, 0));
+            }
+            // then pass it for output
+            Output.INSTANCE.printBattleSummary(nameToScore);
 
-                if (Input.INSTANCE.playAgain()) {
-                    setupGame(); // Restart using manual mode
-                } else {
-                    Output.INSTANCE.print("Thanks for playing!");
-                }
+
+            if (Input.INSTANCE.playAgain()) {
+                setupGame(); // Restart using manual mode
+            } else {
+                Output.INSTANCE.print("Thanks for playing!");
             }
         }
     }
 
-            // for testing, this is only 1 of the two test cases
-            /**
-             * For testing only, sets up game for one of the two test cases
-             */
-            public void setupGameWithHardcodedValues () {
-                Output.INSTANCE.print("Battle Pets initializing with hardcoded values...");
+    // for testing, this is only 1 of the two test cases
+    /**
+     * For testing only, sets up game for one of the two test cases
+     */
+    public void setupGameWithHardcodedValues () {
+        Output.INSTANCE.print("Battle Pets initializing with hardcoded values...");
 
-                int numberOfFights = 1;
-                int seed = 434139;
-                RandomClass.INSTANCE.setSeed(seed);
+        int numberOfFights = 1;
+        int seed = 434139;
+        RandomClass.INSTANCE.setSeed(seed);
 
-                Output.INSTANCE.print("Using seed: " + seed);
-                Output.INSTANCE.print("Number of fights: " + numberOfFights);
+        Output.INSTANCE.print("Using seed: " + seed);
+        Output.INSTANCE.print("Number of fights: " + numberOfFights);
 
-                // Player 1 with INTELLIGENCE pet
-                Player player1 = new Player("player1", PlayerTypes.HUMAN);
-                Pet pet1 = new IntelligencePet("pet_01", 1, 50, "player1");
-                player1.setPet(pet1);
+        // Player 1 with INTELLIGENCE pet
+        Player player1 = new Player("player1", PlayerTypes.HUMAN);
+        Pet pet1 = new IntelligencePet("pet_01", 1, 50, "player1");
+        player1.setPet(pet1);
 
-                // Player 2 with SPEED pet
-                Player player2 = new Player("player2", PlayerTypes.HUMAN);
-                Pet pet2 = new SpeedPet("pet_02", 2, 50, "player2");
-                player2.setPet(pet2);
+        // Player 2 with SPEED pet
+        Player player2 = new Player("player2", PlayerTypes.HUMAN);
+        Pet pet2 = new SpeedPet("pet_02", 2, 50, "player2");
+        player2.setPet(pet2);
 
 //                Battle battle = new Battle(numberOfFights, player1, player2);
 //                runBattle(battle);
-            }
-        }
+    }
+}

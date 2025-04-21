@@ -9,7 +9,7 @@ import Players.Types.PlayerTypes;
  * Pet Entity
  */
 // Entity
-public class Pet implements Playable{
+public class Pet implements Playable {
 
     // Pet shouldn't know who controls it (the player, but player can know their pet).
     // which is to say, control -> entity is the way
@@ -57,7 +57,7 @@ public class Pet implements Playable{
         this.currentHp = hp;
         this.playerName = playerName;
         this.petType = petType;
-        this.skillCooldowns = new int[3];
+        this.skillCooldowns = new int[5];
     }
 
 
@@ -194,9 +194,9 @@ public class Pet implements Playable{
      */
     @Override
     public boolean isAwake() {
-        return isAwake;
+//        return isAwake;
+        return currentHp > 0;
     }
-
 
 
 
@@ -205,7 +205,7 @@ public class Pet implements Playable{
 
     @Override
     public Skills getSkillPrediction() {
-        return null;
+        return skillPrediction;
     }
 
     private Skills skillPrediction;
@@ -269,6 +269,9 @@ public class Pet implements Playable{
             case SHOOT_THE_MOON -> {
                 return skillCooldowns[3];
             }
+            case REVERSAL_OF_FORTUNE -> {
+                return skillCooldowns[4];
+            }
             default -> {
                 return 0;
             }
@@ -291,7 +294,11 @@ public class Pet implements Playable{
                 skillCooldowns[2] = rechargeTime;
             case SHOOT_THE_MOON ->
                 skillCooldowns[3] = rechargeTime;
+            case REVERSAL_OF_FORTUNE ->
+                skillCooldowns[4] = rechargeTime;
+
         }
+
 
     }
 

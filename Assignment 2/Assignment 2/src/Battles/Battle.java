@@ -209,15 +209,47 @@ public class Battle {
 //    }
 
     // pass winner as an arg
-    // so i'm pretty sure you can just do the method calls in main
-    // so Fight find a winner, and then we give the winning player matched to the winning met, a point
+    // so Fight find a winner, and then we give the winning player matched to the winning pet, a point
     public void updateScore(Pet winnerPet) {
-        for (Player player : players) {
-            if (player.getPet().equals(winnerPet)) {
-                playerScores.put(player, playerScores.get(player) + 1);
+        if (winnerPet.getPetName().equals("tieFlag")) {
+
+            // tied fight. find pets with max hp who were awake at start of last round
+            double maxHp = -Double.MAX_VALUE;
+            List<Playable> topPets = new ArrayList<>();
+
+            for (Playable pet : allPlayables) {
+                // must be awake to count
+                if (!pet.isAwake()) continue;
+                double hp = pet.getCurrentHp();
+
+                if (hp > maxHp) {
+                    topPets.clear();
+                    topPets.add(pet);
+                    maxHp = hp;
+                } else if (hp == maxHp) {
+                    topPets.add(pet);
+                }
+            }
+
+            // each tied pet's player gets 1 point
+            for (Playable pet : topPets) {
+                for (Player player : players) {
+                    if (player.getPet().equals(pet)) {
+                        playerScores.put(player, playerScores.get(player) + 1);
+                    }
+                }
+            }
+
+        } else {
+            // normal win. find the owner and increment score
+            for (Player player : players) {
+                if (player.getPet().equals(winnerPet)) {
+                    playerScores.put(player, playerScores.get(player) + 1);
+                }
             }
         }
     }
+
 
     // get player scores
     public Map<Player, Integer> getPlayerScores() {
