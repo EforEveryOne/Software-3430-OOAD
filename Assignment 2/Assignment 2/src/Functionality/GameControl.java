@@ -60,17 +60,7 @@ public class GameControl {
             players.add(player);
         }
 
-//        Output.INSTANCE.print("Setting up Player 1");
-//        Pet pet1 = petFactory.createPet();
-//        Player player1 = playerFactory.createPlayer(pet1.getPlayerName(), PlayerTypes.HUMAN, pet1);
-//
-//        Output.INSTANCE.print("Setting up Player 2");
-//        Pet pet2 = petFactory.createPet();
-//        Player player2 = playerFactory.createPlayer(pet2.getPlayerName(), PlayerTypes.HUMAN, pet2);
 
-        // Run battle
-//        Battle battle = new Battle(numberOfFights, player1, player2);
-//        runBattle(battle);
 
         Battle battle = new Battle(numberOfFights, players);
         runBattle(battle);
@@ -109,7 +99,7 @@ public class GameControl {
                     }
                     case INTELLIGENCE: {
                         if (Target.getSkillRechargeTime(Skills.SCISSORS_POKE) > 0) conditionalDamage += 3;
-                        if (Target.getSkillRechargeTime(Skills.ROCK_THROW) > 0) conditionalDamage += 2;
+                        if (Target.getSkillRechargeTime(Skills.ROCK_THROW) > 0 || Target.getSkillRechargeTime(Skills.SHOOT_THE_MOON) > 0) conditionalDamage += 2;
                         break;
                     }
                 }
@@ -133,7 +123,7 @@ public class GameControl {
                     }
                     case INTELLIGENCE: {
                         if (Target.getSkillRechargeTime(Skills.ROCK_THROW) > 0) conditionalDamage += 3;
-                        if (Target.getSkillRechargeTime(Skills.PAPER_CUT) > 0) conditionalDamage += 2;
+                        if (Target.getSkillRechargeTime(Skills.PAPER_CUT) > 0 || Target.getSkillRechargeTime(Skills.SHOOT_THE_MOON) > 0) conditionalDamage += 2;
                         break;
 
                     }
@@ -158,7 +148,7 @@ public class GameControl {
                     }
                     case INTELLIGENCE: {
                         if (Target.getSkillRechargeTime(Skills.PAPER_CUT) > 0) conditionalDamage += 3;
-                        if (Target.getSkillRechargeTime(Skills.SCISSORS_POKE) > 0) conditionalDamage += 2;
+                        if (Target.getSkillRechargeTime(Skills.SCISSORS_POKE) > 0 || Target.getSkillRechargeTime(Skills.SHOOT_THE_MOON) > 0) conditionalDamage += 2;
                         break;
                     }
                 }
@@ -225,11 +215,7 @@ public class GameControl {
         };
     }
 
-//    // i think this should work but idk with the changes in fight anymore
-//    private Playable getNextPetInList(List<Playable> playables, Playable current) {
-//        int index = playables.indexOf(current);
-//        return (index == playables.size() - 1) ? playables.get(0) : playables.get(index + 1);
-//    }
+
 
 
 
@@ -312,39 +298,6 @@ public class GameControl {
                     preparePetForTurn(pet, fight);
                 }
 
-                // Calculate conditional damage BEFORE the round plays
-//                for (Playable attacker : battle.getAllPlayables()) {
-//                    if (!attacker.isAwake()) continue;
-//                    if (attacker instanceof Pet attackerPet) {
-//                        Pet targetPet = (Pet) fight.getNextPetInList(attackerPet);
-//                        Skills attackerSkill = fight.getPetSkillUsed(attackerPet);
-//                        Skills targetSkill = fight.getPetSkillUsed(targetPet);
-//
-//                        double random = fight.getPetRandomDamageDealt(attackerPet);
-//
-//                        System.out.println("DEBUG: Attacker: " + attackerPet.getPetName() +
-//                                ", Target: " + targetPet.getPetName() +
-//                                ", Attacker Skill: " + attackerSkill +
-//                                ", Target Skill: " + targetSkill);
-//
-//                        double conditional = calculateConditionalDamage(attackerPet, targetPet, attackerSkill, targetSkill, random);
-//
-//
-//
-//
-//
-//                       if(attackerSkill == Skills.REVERSAL_OF_FORTUNE){
-//                           double randomDealt = fight.getPetRandomDamageDealt(attackerPet);
-//                           double damageTaken = fight.getPetRandomDamageTaken(attackerPet);
-//
-//                           conditional = (randomDealt - damageTaken) *2;
-//                       }
-//
-//                        fight.setConditionalDamage(attackerPet, conditional);
-//
-//
-//                    }
-//                }
 
                 // end round logic
                 boolean fightEnded = fight.playRound(round);
@@ -444,7 +397,5 @@ public class GameControl {
         Pet pet2 = new SpeedPet("pet_02", 2, 50, "player2");
         player2.setPet(pet2);
 
-//                Battle battle = new Battle(numberOfFights, player1, player2);
-//                runBattle(battle);
     }
 }

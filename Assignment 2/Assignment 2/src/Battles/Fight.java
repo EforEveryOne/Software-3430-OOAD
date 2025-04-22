@@ -27,14 +27,14 @@ public class Fight {
     boolean fightWon; //Flag that ends the fight when set true
 
 
-    private Map<Playable, Skills> usedSkills = new HashMap<>();
-    private Map<Playable, Double> conditionalDamages = new HashMap<>();
-    private Map<Playable, Double> totalDamages = new HashMap<>();
+    private Map<Playable, Skills> usedSkills;
+    private Map<Playable, Double> randomDamages;
+    private Map<Playable, Double> conditionalDamages;
+    private Map<Playable, Double> totalDamages;
 
     // for assignment #4, reversal of fortune
     private Map<Playable, Double> randomDamageDealt;
     private Map<Playable, Double> randomDamageTaken;
-
 
 
     //Constructor
@@ -45,8 +45,10 @@ public class Fight {
 
         // we need to initialize these lists to avoid indexoutofbounds/NULL stuff
         this.usedSkills = new HashMap<>();
+        this.randomDamages = new HashMap<>();
         this.conditionalDamages = new HashMap<>();
         this.totalDamages = new HashMap<>();
+
 
         this.randomDamageDealt = new HashMap<>();
         this.randomDamageTaken = new HashMap<>();
@@ -54,6 +56,7 @@ public class Fight {
         // Initialize all maps so every pet starts with 0 or null-entry
         for (Playable p : playables) {
             usedSkills.put(p, null);
+            randomDamages.put(p, 0d);
             randomDamageDealt.put(p, 0d);
             randomDamageTaken.put(p, 0d);
             conditionalDamages.put(p, 0d);
@@ -66,15 +69,15 @@ public class Fight {
 
     /**
      * Handles all of the logic for a particular round
+     *
      * @param roundNumber number of current round
      * @return false if no pet wins
      */
     public boolean playRound(int roundNumber) {
 
 //        // 1. clear last round data.
+        randomDamages.clear();
         usedSkills.clear();
-        randomDamageDealt.clear();
-        randomDamageTaken.clear();
         conditionalDamages.clear();
         totalDamages.clear();
 
@@ -98,8 +101,13 @@ public class Fight {
         // 4. random damage roll
         for (Playable attacker : playables) {
             if (!attacker.isAwake()) continue;
+
             double random = RandomClass.INSTANCE.generateRandomDamage();
-            randomDamageDealt.put(attacker, random);
+            randomDamages.put(attacker, random);
+
+            double damageDealt = random + randomDamageDealt.get(attacker);
+            randomDamageDealt.put(attacker, damageDealt);
+
         }
 
 
@@ -120,7 +128,7 @@ public class Fight {
 
             Playable target = getNextPetInList(attacker);
 
-            double random = randomDamageDealt.getOrDefault(attacker, 0.0);
+            double random = randomDamages.getOrDefault(attacker, 0.0);
             double conditional = conditionalDamages.getOrDefault(attacker, 0.0);
             double total = random + conditional;
 
@@ -172,10 +180,6 @@ public class Fight {
     }
 
 
-
-
-
-
     public Playable getNextPetInList(Playable attacker) {
         int index = playables.indexOf(attacker);
         for (int offset = 1; offset < playables.size(); offset++) {
@@ -188,13 +192,12 @@ public class Fight {
     }
 
 
-
-
     public Skills getPetSkillUsed(Playable pet) {
         return usedSkills.getOrDefault(pet, Skills.ROCK_THROW); // or any safe fallback
     }
+
     public double getPetRandomDamage(Playable pet) {
-        return randomDamageDealt.getOrDefault(pet, 0.0);
+        return randomDamages.getOrDefault(pet, 0.0);
     }
 
     public double getPetConditionalDamage(Playable pet) {
@@ -206,8 +209,6 @@ public class Fight {
     }
 
 
-
-
     public void applyConditionalBonuses() {
         for (Playable attacker : playables) {
             if (!attacker.isAwake()) continue;
@@ -217,13 +218,18 @@ public class Fight {
             Skills attackerSkill = getPetSkillUsed(attackerPet);
             Skills targetSkill = getPetSkillUsed(targetPet);
 
-            double random = getPetRandomDamageDealt(attackerPet);
+            double random = getPetRandomDamage(attackerPet);
             double conditional = GameControl.calculateConditionalDamage(attackerPet, targetPet, attackerSkill, targetSkill, random);
 
             if (attackerSkill == Skills.REVERSAL_OF_FORTUNE) {
                 double randomDealt = getPetRandomDamageDealt(attackerPet);
                 double damageTaken = getPetRandomDamageTaken(attackerPet);
-                conditional = (randomDealt - damageTaken) * 2;
+
+                conditional = -(randomDealt - damageTaken);
+
+                randomDamages.put(attackerPet, random + conditional);
+
+                random += conditional;
             }
 
             setConditionalDamage(attackerPet, conditional);
@@ -237,40 +243,36 @@ public class Fight {
 
             // Track total damage received
             double takenSoFar = randomDamageTaken.getOrDefault(target, 0.0);
-            randomDamageTaken.put(target, takenSoFar + (random + conditional));
+            randomDamageTaken.put(target, takenSoFar + random);
 
         }
     }
 
 
-
-
-
-
     /**
      * sets the winning pet
+     *
      * @param Winner winning pet
      */
-    public void setWinner(Playable Winner)
-    {
-        this.Winner = (Pet)Winner;
+    public void setWinner(Playable Winner) {
+        this.Winner = (Pet) Winner;
     }
-
 
 
     //Returns pet object for a perfect tie
 
     /**
      * gets the pet object for a perfect tie
+     *
      * @return pet object for a perfect tie
      */
-    public Pet getTiedBattleFlag()
-    {
+    public Pet getTiedBattleFlag() {
         return tiedBatleFlag;
     }
 
     /**
      * gets the winner
+     *
      * @return the winner
      */
     public Pet getWinner() {
@@ -279,6 +281,7 @@ public class Fight {
 
     /**
      * gets if the fight was won
+     *
      * @return if the fight was won
      */
     public boolean isFightWon() {
@@ -296,10 +299,6 @@ public class Fight {
     }
 
 
-
-
-
-
     public double getPetRandomDamageDealt(Playable pet) {
         return randomDamageDealt.getOrDefault(pet, 0.0);
     }
@@ -311,29 +310,8 @@ public class Fight {
 
     public void clearRoundData() {
         usedSkills.clear();
-        randomDamageDealt.clear();
-        randomDamageTaken.clear();
+        randomDamages.clear();
         conditionalDamages.clear();
         totalDamages.clear();
     }
-
-
-//    public double getPetRandomDamageDealt(Playable pet){
-//        for (int i = 0; i < playables.size(); i++) {
-//            if(playables.get(i) == pet){
-//                return randomDamageDealt.get(i);
-//            }
-//        }
-//        return -1;
-//    }
-//
-//
-//    public double getPetRandomDamageTaken(Playable pet){
-//        for (int i = 0; i < playables.size(); i++) {
-//            if(playables.get(i) == pet){
-//                return randomDamageTaken.get(i);
-//            }
-//        }
-//        return -1;
-//    }
 }
