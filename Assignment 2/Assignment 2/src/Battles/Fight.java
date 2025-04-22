@@ -225,7 +225,7 @@ public class Fight {
                 double randomDealt = getPetRandomDamageDealt(attackerPet);
                 double damageTaken = getPetRandomDamageTaken(attackerPet);
 
-                conditional = -(randomDealt - damageTaken);
+                conditional = 0 - (randomDealt - damageTaken);
 
                 randomDamages.put(attackerPet, random + conditional);
 
