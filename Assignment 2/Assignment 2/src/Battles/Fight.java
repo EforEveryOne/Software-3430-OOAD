@@ -229,7 +229,7 @@ public class Fight {
 
                 randomDamages.put(attackerPet, random + conditional);
 
-                random += conditional;
+                random -= (randomDealt - damageTaken);
             }
 
             setConditionalDamage(attackerPet, conditional);
