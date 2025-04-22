@@ -323,14 +323,12 @@ public class GameControl {
                         double random = fight.getPetRandomDamageDealt(attackerPet);
                         double conditional = calculateConditionalDamage(attackerPet, targetPet, attackerSkill, targetSkill, random);
 
-                        // SHOOT_THE_MOON bonus gets applied here if prediction was correct
-//                        if (attackerSkill == Skills.SHOOT_THE_MOON) {
-//                            Skills predicted = attackerPet.getSkillPrediction();
-//                            Skills actual = fight.getPetSkillUsed(targetPet);
-//                            if (predicted == actual) {
-//                                conditional += 20.0;
-//                            }
-//                        }
+                       if(attackerSkill == Skills.REVERSAL_OF_FORTUNE){
+                           double randomDealt = fight.getPetRandomDamageDealt(attackerPet);
+                           double damageTaken = fight.getPetRandomDamageTaken(attackerPet);
+
+                           conditional = (randomDealt - damageTaken) *2;
+                       }
 
                         fight.setConditionalDamage(attackerPet, conditional);
                     }
