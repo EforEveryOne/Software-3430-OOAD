@@ -313,26 +313,38 @@ public class GameControl {
                 }
 
                 // Calculate conditional damage BEFORE the round plays
-                for (Playable attacker : battle.getAllPlayables()) {
-                    if (!attacker.isAwake()) continue;
-                    if (attacker instanceof Pet attackerPet) {
-                        Pet targetPet = (Pet) fight.getNextPetInList(attackerPet);
-                        Skills attackerSkill = fight.getPetSkillUsed(attackerPet);
-                        Skills targetSkill = fight.getPetSkillUsed(targetPet);
-
-                        double random = fight.getPetRandomDamageDealt(attackerPet);
-                        double conditional = calculateConditionalDamage(attackerPet, targetPet, attackerSkill, targetSkill, random);
-
-                       if(attackerSkill == Skills.REVERSAL_OF_FORTUNE){
-                           double randomDealt = fight.getPetRandomDamageDealt(attackerPet);
-                           double damageTaken = fight.getPetRandomDamageTaken(attackerPet);
-
-                           conditional = (randomDealt - damageTaken) *2;
-                       }
-
-                        fight.setConditionalDamage(attackerPet, conditional);
-                    }
-                }
+//                for (Playable attacker : battle.getAllPlayables()) {
+//                    if (!attacker.isAwake()) continue;
+//                    if (attacker instanceof Pet attackerPet) {
+//                        Pet targetPet = (Pet) fight.getNextPetInList(attackerPet);
+//                        Skills attackerSkill = fight.getPetSkillUsed(attackerPet);
+//                        Skills targetSkill = fight.getPetSkillUsed(targetPet);
+//
+//                        double random = fight.getPetRandomDamageDealt(attackerPet);
+//
+//                        System.out.println("DEBUG: Attacker: " + attackerPet.getPetName() +
+//                                ", Target: " + targetPet.getPetName() +
+//                                ", Attacker Skill: " + attackerSkill +
+//                                ", Target Skill: " + targetSkill);
+//
+//                        double conditional = calculateConditionalDamage(attackerPet, targetPet, attackerSkill, targetSkill, random);
+//
+//
+//
+//
+//
+//                       if(attackerSkill == Skills.REVERSAL_OF_FORTUNE){
+//                           double randomDealt = fight.getPetRandomDamageDealt(attackerPet);
+//                           double damageTaken = fight.getPetRandomDamageTaken(attackerPet);
+//
+//                           conditional = (randomDealt - damageTaken) *2;
+//                       }
+//
+//                        fight.setConditionalDamage(attackerPet, conditional);
+//
+//
+//                    }
+//                }
 
                 // end round logic
                 boolean fightEnded = fight.playRound(round);
@@ -340,6 +352,10 @@ public class GameControl {
                 if (fightEnded) {
                     break;
                 }
+
+
+                fight.applyConditionalBonuses();
+
 
                 // print skull results / shoot moon predictions
                 for (Playable pet : battle.getAllPlayables()) {
@@ -367,6 +383,10 @@ public class GameControl {
                         Output.INSTANCE.printPredictionResult(predictedName, actualName, predicted == actual);
                     }
                 }
+
+                // Clear round-specific data after printing results
+                fight.clearRoundData();
+
                 // increase round ONCE per round
                 round++;
             }

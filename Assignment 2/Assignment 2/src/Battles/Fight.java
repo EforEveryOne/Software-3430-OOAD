@@ -126,39 +126,15 @@ public class Fight {
 
             totalDamages.put(attacker, total);
 
-            // apply damage to target
-            double currentHP = target.getCurrentHp();
-            target.setCurrentHp(currentHP - total);
+//            // apply damage to target
+//            double currentHP = target.getCurrentHp();
+//            target.setCurrentHp(currentHP - total);
+//
+//            // track damage received
+//            double takenSoFar = randomDamageTaken.getOrDefault(target, 0.0);
+////            randomDamageTaken.put(target, takenSoFar + random);
+//            randomDamageTaken.put(target, takenSoFar + total);
 
-            // track damage received
-            double takenSoFar = randomDamageTaken.getOrDefault(target, 0.0);
-            randomDamageTaken.put(target, takenSoFar + random);
-        }
-
-
-
-
-
-        // 6. calculate total damage and record damage taken
-        for (Playable attacker : playables) {
-            if (!attacker.isAwake()) continue;
-
-            Playable target = getNextPetInList(attacker);
-
-
-            double random = randomDamageDealt.getOrDefault(attacker, 0.0);
-            double conditional = conditionalDamages.getOrDefault(attacker, 0.0);
-            double total = random + conditional;
-
-            totalDamages.put(attacker, total);
-
-            // apply damage to the target
-            double currentHP = target.getCurrentHp();
-            target.setCurrentHp(currentHP - total);
-
-            // track how much damage each target took
-            double takenSoFar = randomDamageTaken.getOrDefault(target, 0.0);
-            randomDamageTaken.put(target, takenSoFar + random);
         }
 
 
@@ -232,6 +208,42 @@ public class Fight {
 
 
 
+    public void applyConditionalBonuses() {
+        for (Playable attacker : playables) {
+            if (!attacker.isAwake()) continue;
+            if (!(attacker instanceof Pet attackerPet)) continue;
+
+            Pet targetPet = (Pet) getNextPetInList(attackerPet);
+            Skills attackerSkill = getPetSkillUsed(attackerPet);
+            Skills targetSkill = getPetSkillUsed(targetPet);
+
+            double random = getPetRandomDamageDealt(attackerPet);
+            double conditional = GameControl.calculateConditionalDamage(attackerPet, targetPet, attackerSkill, targetSkill, random);
+
+            if (attackerSkill == Skills.REVERSAL_OF_FORTUNE) {
+                double randomDealt = getPetRandomDamageDealt(attackerPet);
+                double damageTaken = getPetRandomDamageTaken(attackerPet);
+                conditional = (randomDealt - damageTaken) * 2;
+            }
+
+            setConditionalDamage(attackerPet, conditional);
+            totalDamages.put(attacker, random + conditional);
+
+
+            // Apply damage to target HP
+            Playable target = getNextPetInList(attacker);
+            double currentHP = target.getCurrentHp();
+            target.setCurrentHp(currentHP - (random + conditional));
+
+            // Track total damage received
+            double takenSoFar = randomDamageTaken.getOrDefault(target, 0.0);
+            randomDamageTaken.put(target, takenSoFar + (random + conditional));
+
+        }
+    }
+
+
+
 
 
 
@@ -296,6 +308,14 @@ public class Fight {
         return randomDamageTaken.getOrDefault(pet, 0.0);
     }
 
+
+    public void clearRoundData() {
+        usedSkills.clear();
+        randomDamageDealt.clear();
+        randomDamageTaken.clear();
+        conditionalDamages.clear();
+        totalDamages.clear();
+    }
 
 
 //    public double getPetRandomDamageDealt(Playable pet){
