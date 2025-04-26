@@ -92,6 +92,29 @@ public enum Input {
         return getValidatedInt("Enter number of players: ", 2, Integer.MAX_VALUE);
     }
 
+
+    public int wantAIPlayers() {
+        String input;
+        while (true) {
+            System.out.print("Do you want to include AI players? (y/n): ");
+            input = scanner.nextLine().trim().toLowerCase();
+            if (input.equals("y") || input.equals("yes")) {
+                return getNumberOfAIPlayers();
+            } else if (input.equals("n") || input.equals("no")) {
+                return 0;
+            } else {
+                System.out.println("Please enter y or n.");
+            }
+        }
+    }
+
+    public int getNumberOfAIPlayers() {
+        return getValidatedInt("Enter the number of AI players (enter 0 for no AI players): ", 0, Integer.MAX_VALUE);
+    }
+
+
+
+
     /**
      * prompts player to enter random seed
      * @return random seed collected from console

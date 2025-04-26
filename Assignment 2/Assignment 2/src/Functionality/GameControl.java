@@ -250,22 +250,6 @@ public class GameControl {
         return count;
     }
 
-
-//    /**
-//     * determines winner of battle
-//     * @param p1 Player 1's name
-//     * @param score1 Player 1's score
-//     * @param p2 Player 2's name
-//     * @param score2 Player 2's score
-//     * @return name of the winning player or "Tied Battle" if tied
-//     */
-//    private String determineWinner(String p1, int score1, String p2, int score2) {
-//        if (score1 > score2) return p1;
-//        else if (score2 > score1) return p2;
-//        else return "Tied Battle";
-//    }
-
-
     /**
      * Runs the battle
      * @param battle Battle instance
@@ -408,10 +392,17 @@ public class GameControl {
         PlayerFactory playerFactory = new PlayerFactory();
 
         int numberOfPlayers = Input.INSTANCE.getNumberOfPlayers();
+
+        // wantAIplayers() calls and returns getNumberOfAIPlayers()
+        int numberOfAIPlayers = Input.INSTANCE.wantAIPlayers();
+
         int numberOfFights = Input.INSTANCE.getNumberOfFights();
         int seed = Input.INSTANCE.getRandomSeed();
         RandomClass.INSTANCE.setSeed(seed);
+
         Output.INSTANCE.print("Number of players: " + numberOfPlayers);
+        Output.INSTANCE.print("Number of AI players: " + numberOfAIPlayers);
+
         Output.INSTANCE.print("Number of fights: " + numberOfFights);
         Output.INSTANCE.print("Seed set to: " + seed);
 
@@ -420,6 +411,14 @@ public class GameControl {
             Output.INSTANCE.print("Setting up Player " + i);
             Pet pet = petFactory.createPet();
             Player player = playerFactory.createPlayer(pet.getPlayerName(), PlayerTypes.HUMAN, pet);
+            players.add(player);
+        }
+
+        // loop for AI player creation scalability
+        for (int i = 1; i <= numberOfAIPlayers; i++) {
+            Output.INSTANCE.print("Setting up AI Player " + i);
+            Pet pet = petFactory.createPet();
+            Player player = playerFactory.createPlayer(pet.getPlayerName(), PlayerTypes.COMPUTER, pet);
             players.add(player);
         }
 
