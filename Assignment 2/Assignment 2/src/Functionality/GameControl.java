@@ -253,6 +253,16 @@ public class GameControl {
         }
     }
 
+    // used to help determine if the battle is still going, so we don't prompt MOVE input from ANY user if battle is over.
+    private int countAwake(List<Playable> playables) {
+        int count = 0;
+        for (Playable p : playables) {
+            if (p.isAwake()) count++;
+        }
+        return count;
+    }
+
+
     /**
      * determines winner of battle
      * @param p1 Player 1's name
@@ -288,19 +298,28 @@ public class GameControl {
             int round = 1;
 
             while (true) {
-
                 printRoundStartDetails(round, battle.getPlayablesSortedByHP());
 
                 for (Playable pet : battle.getAllPlayables()) {
                     if (!pet.isAwake()) continue;
-                    Output.INSTANCE.printTurnStart(pet.getPetName());
-                    showSkillOptions(pet);
-                    preparePetForTurn(pet, fight);
-                }
 
+                    // is there at least 1 opponent awake?
+                    Playable target = fight.getNextPetInList(pet);
+                    if (!target.isAwake()) {
+                        // no point to pick move. Battle is over.
+                        continue;
+                    }
+
+                    if (countAwake(battle.getAllPlayables()) >= 2) {
+                        Output.INSTANCE.printTurnStart(pet.getPetName());
+                        showSkillOptions(pet);
+                        preparePetForTurn(pet, fight);
+                    }
+                }
 
                 // end round logic
                 boolean fightEnded = fight.playRound(round);
+
                 // do check here to exit loop if fight is over.
                 if (fightEnded) {
                     break;
@@ -324,7 +343,7 @@ public class GameControl {
 
                     if (fight.getPetSkillUsed(pet) == Skills.SHOOT_THE_MOON) {
 
-                        Skills predicted = ((Pet) pet).getSkillPrediction();
+                        Skills predicted = pet.getSkillPrediction();
                         Playable opponent = fight.getNextPetInList(pet);
                         Skills actual = fight.getPetSkillUsed(opponent);
 
