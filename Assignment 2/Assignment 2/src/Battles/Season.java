@@ -5,7 +5,7 @@ import java.util.function.Consumer;
 
 import Pets.Playable;
 
-public class Season implements Iterable{
+public class Season implements Iterable {
     public final List<Playable> pets; //List of pets in the Season
     public final Map<Playable, Double> petScore;  //Map to map score values to pets
     public ArrayList<Fight> fights; //Fights for the season
@@ -32,8 +32,10 @@ public class Season implements Iterable{
     }
 
     //Method to use iterator to make round robin tournament in the form of a list of fights
-    public ArrayList<Fight> formRoundRobin(){
+    public ArrayList<Fight> formRoundRobin() {
 
+
+        return null;
     }
 
     @Override
