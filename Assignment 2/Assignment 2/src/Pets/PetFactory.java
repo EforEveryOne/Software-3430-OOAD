@@ -15,7 +15,7 @@ public class PetFactory {
     private double hp;
     private int UID = 0;
     private PlayerTypes playerType;
-
+    private int aiNum = 0;
 
     /**
      * PetFactory Constructor
@@ -34,10 +34,33 @@ public class PetFactory {
         this.playerName = Input.INSTANCE.getPlayerName();
         this.petName = Input.INSTANCE.getPetName();
         this.hp = Input.INSTANCE.getStartingHP();
-        this.playerType = PlayerTypes.HUMAN; // i think we only need human for now
+        this.playerType = PlayerTypes.HUMAN;
 
         int choice = Input.INSTANCE.getPetType();
         
+
+        if(choice == 1) {
+            return new PowerPet(petName, UID, hp, playerName);
+        }
+        else if(choice == 2) {
+            return new SpeedPet(petName, UID, hp, playerName);
+        }
+        else if(choice == 3) {
+            return new IntelligencePet(petName, UID, hp, playerName);
+        }
+        else{
+            return null;
+        }
+    }
+
+    public Pet createAiPet(){
+        UID++;
+        aiNum++;
+        this.playerName = "AI " + aiNum;
+        this.petName = "AI Pet " + aiNum;
+        this.hp = 100;
+        this.playerType = PlayerTypes.COMPUTER;
+        int choice = AiPet.aiRandom.nextInt(4);
 
         if(choice == 1) {
             return new PowerPet(petName, UID, hp, playerName);

@@ -26,7 +26,7 @@ public enum RandomClass {
      */
     public double generateRandomDamage()
     {
-        return randomGen.nextDouble(0,5);
+        return randomGen.nextDouble(5);
     }
 
     // so we can set it for user input or testing
