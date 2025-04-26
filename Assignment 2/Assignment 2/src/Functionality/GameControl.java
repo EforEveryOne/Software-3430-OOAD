@@ -396,12 +396,23 @@ public class GameControl {
         // wantAIplayers() calls and returns getNumberOfAIPlayers()
         int numberOfAIPlayers = Input.INSTANCE.wantAIPlayers();
 
+
+        if (numberOfPlayers + numberOfAIPlayers < 2) {
+            Output.INSTANCE.printError("At least two total players are required. Please restart setup.");
+            setupGame();
+            return;
+        }
+
+
         int numberOfFights = Input.INSTANCE.getNumberOfFights();
         int seed = Input.INSTANCE.getRandomSeed();
         RandomClass.INSTANCE.setSeed(seed);
 
         Output.INSTANCE.print("Number of players: " + numberOfPlayers);
         Output.INSTANCE.print("Number of AI players: " + numberOfAIPlayers);
+
+
+
 
         Output.INSTANCE.print("Number of fights: " + numberOfFights);
         Output.INSTANCE.print("Seed set to: " + seed);

@@ -89,7 +89,7 @@ public enum Input {
 
 
     public int getNumberOfPlayers() {
-        return getValidatedInt("Enter number of players: ", 2, Integer.MAX_VALUE);
+        return getValidatedInt("Enter number of players: ", 0, Integer.MAX_VALUE);
     }
 
 
