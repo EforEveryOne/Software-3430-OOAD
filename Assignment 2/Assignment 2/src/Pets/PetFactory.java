@@ -1,5 +1,6 @@
 package Pets;
 
+import Functionality.AIRandom;
 import Functionality.Input;
 import Pets.Types.IntelligencePet;
 import Pets.Types.PowerPet;
@@ -58,9 +59,9 @@ public class PetFactory {
         aiNum++;
         this.playerName = "AI " + aiNum;
         this.petName = "AI Pet " + aiNum;
-        this.hp = 100;
+        this.hp = 100; // elijah add stuff to make player choose it I guess
         this.playerType = PlayerTypes.COMPUTER;
-        int choice = AiPet.aiRandom.nextInt(4);
+        int choice = AIRandom.INSTANCE.chooseType();
 
         if(choice == 1) {
             return new PowerPet(petName, UID, hp, playerName);
