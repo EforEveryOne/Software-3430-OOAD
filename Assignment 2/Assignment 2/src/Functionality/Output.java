@@ -5,19 +5,13 @@ package Functionality;
 import java.util.Map;
 
 /**
- * Handles the ouput
+ * Handles the output
  */
 public enum Output {
     /**
      * Only one instance of this class
      */
     INSTANCE;
-
-    // we need different things at different stages/steps of parts of the game so we can group organize around that.
-
-    // ----- Round-Level Output Methods -----
-    // Called at the start of each round
-    // Prints round header and information about pet order (ordered by HP descending).
 
     /**
      * prints the start of the round
@@ -142,7 +136,6 @@ public enum Output {
     }
 
 
-
     /**
      * prints status of pet
      * @param petName name of pet
@@ -165,28 +158,22 @@ public enum Output {
     }
 
 
-    /**
-     * prints summary of battle
-     * @param player1Name name of player 1
-     * @param wins1 player 1 score
-     * @param player2Name player 2 name
-     * @param wins2 score of player 2
-     * @param overallWinner winner of the fight
-     */
-//    public void printBattleSummary(String player1Name, int wins1, String player2Name, int wins2, String overallWinner)
-//    {
-//        print("\n=== Battle Summary ===");
-//        print(player1Name + ": " + wins1 + " wins");
-//        print(player2Name + ": " + wins2 + " wins");
-//        print("Overall Winner: " + overallWinner);
-//    }
-
     public void printBattleSummary(Map<String, Integer> nameToScore) {
         print("\n=== Battle Summary ===");
         for (Map.Entry<String, Integer> entry : nameToScore.entrySet()) {
             print(entry.getKey() + ": " + entry.getValue() + " wins");
         }
     }
+
+    // Might not work depending on implementation / assignment 5 requirements.
+    public void printSeasonSummary(Map<String, Integer> nameToWins) {
+        print("\n=== Final Season Standings ===");
+        for (Map.Entry<String, Integer> entry : nameToWins.entrySet()) {
+            print(entry.getKey() + ": " + entry.getValue() + " battle wins");
+        }
+    }
+
+
 
 
 
@@ -233,7 +220,4 @@ public enum Output {
     {
         System.out.println(message);
     }
-
-
-
 }

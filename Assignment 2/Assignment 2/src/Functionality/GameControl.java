@@ -39,31 +39,19 @@ public class GameControl {
         Output.INSTANCE.print("Battle Pets initializing . . .");
 
 
-        // list of players for making total players
-        List<Player> players = new ArrayList<>();
-        PetFactory petFactory = new PetFactory();
-        PlayerFactory playerFactory = new PlayerFactory();
+        // Setup for each mode may be different, at the end of the setup once all the data is ready,
+        // it calls the run method for the mode based on the data.
+        int mode = Input.INSTANCE.getGameModeChoice();
 
-        int numberOfPlayers = Input.INSTANCE.getNumberOfPlayers();
-        int numberOfFights = Input.INSTANCE.getNumberOfFights();
-        int seed = Input.INSTANCE.getRandomSeed();
-        RandomClass.INSTANCE.setSeed(seed);
-        Output.INSTANCE.print("Number of players: " + numberOfPlayers);
-        Output.INSTANCE.print("Number of fights: " + numberOfFights);
-        Output.INSTANCE.print("Seed set to: " + seed);
-
-        // loop for player creation scalability
-        for (int i = 1; i <= numberOfPlayers; i++) {
-            Output.INSTANCE.print("Setting up Player " + i);
-            Pet pet = petFactory.createPet();
-            Player player = playerFactory.createPlayer(pet.getPlayerName(), PlayerTypes.HUMAN, pet);
-            players.add(player);
+        if (mode == 1) {
+            setupExhibitionFight();
+        } else if (mode == 2) {
+            setupBattleMode();
+        } else if (mode == 3) {
+            setupSeasonMode();
+        } else {
+            Output.INSTANCE.printError("Invalid game mode selected.");
         }
-
-
-
-        Battle battle = new Battle(numberOfFights, players);
-        runBattle(battle);
 
     }
 
@@ -263,26 +251,27 @@ public class GameControl {
     }
 
 
-    /**
-     * determines winner of battle
-     * @param p1 Player 1's name
-     * @param score1 Player 1's score
-     * @param p2 Player 2's name
-     * @param score2 Player 2's score
-     * @return name of the winning player or "Tied Battle" if tied
-     */
-    private String determineWinner(String p1, int score1, String p2, int score2) {
-        if (score1 > score2) return p1;
-        else if (score2 > score1) return p2;
-        else return "Tied Battle";
-    }
+//    /**
+//     * determines winner of battle
+//     * @param p1 Player 1's name
+//     * @param score1 Player 1's score
+//     * @param p2 Player 2's name
+//     * @param score2 Player 2's score
+//     * @return name of the winning player or "Tied Battle" if tied
+//     */
+//    private String determineWinner(String p1, int score1, String p2, int score2) {
+//        if (score1 > score2) return p1;
+//        else if (score2 > score1) return p2;
+//        else return "Tied Battle";
+//    }
 
 
     /**
      * Runs the battle
      * @param battle Battle instance
      */
-    private void runBattle(Battle battle) {
+    private void runBattleMode(Battle battle) {
+        Output.INSTANCE.print("Setting up an Battle Mode...");
 
         for (int i = 0; i < battle.getFights().length; i++) {
             Output.INSTANCE.printFightHeader(i);
@@ -392,29 +381,135 @@ public class GameControl {
         }
     }
 
-    // for testing, this is only 1 of the two test cases
-    /**
-     * For testing only, sets up game for one of the two test cases
-     */
-    public void setupGameWithHardcodedValues () {
-        Output.INSTANCE.print("Battle Pets initializing with hardcoded values...");
 
-        int numberOfFights = 1;
-        int seed = 434139;
+
+
+
+
+    // 1 fight
+    private void setupExhibitionFight() {
+
+        // TODO stuff here
+
+        runExhibitionFight();
+    }
+
+
+
+
+
+
+    // 1 or more fights
+    private void setupBattleMode() {
+
+        // list of players for making total players
+        List<Player> players = new ArrayList<>();
+        PetFactory petFactory = new PetFactory();
+        PlayerFactory playerFactory = new PlayerFactory();
+
+        int numberOfPlayers = Input.INSTANCE.getNumberOfPlayers();
+        int numberOfFights = Input.INSTANCE.getNumberOfFights();
+        int seed = Input.INSTANCE.getRandomSeed();
         RandomClass.INSTANCE.setSeed(seed);
-
-        Output.INSTANCE.print("Using seed: " + seed);
+        Output.INSTANCE.print("Number of players: " + numberOfPlayers);
         Output.INSTANCE.print("Number of fights: " + numberOfFights);
+        Output.INSTANCE.print("Seed set to: " + seed);
 
-        // Player 1 with INTELLIGENCE pet
-        Player player1 = new Player("player1", PlayerTypes.HUMAN);
-        Pet pet1 = new IntelligencePet("pet_01", 1, 50, "player1");
-        player1.setPet(pet1);
+        // loop for player creation scalability
+        for (int i = 1; i <= numberOfPlayers; i++) {
+            Output.INSTANCE.print("Setting up Player " + i);
+            Pet pet = petFactory.createPet();
+            Player player = playerFactory.createPlayer(pet.getPlayerName(), PlayerTypes.HUMAN, pet);
+            players.add(player);
+        }
 
-        // Player 2 with SPEED pet
-        Player player2 = new Player("player2", PlayerTypes.HUMAN);
-        Pet pet2 = new SpeedPet("pet_02", 2, 50, "player2");
-        player2.setPet(pet2);
+
+
+        Battle battle = new Battle(numberOfFights, players);
+        runBattleMode(battle);
+    }
+
+
+
+
+
+
+
+    // round-robin
+    private void setupSeasonMode() {
+
+        // TODO stuff here
+
+        runSeasonMode();
+    }
+
+
+
+
+
+
+
+
+
+    private void runSeasonMode() {
+        Output.INSTANCE.print("Setting up Season Mode...");
+
+        // TODO when working on rest of game, remember that is comes from here.
+        // as you work on the assignment, make sure to confirm it's runnable
+        // if lost look at the runBattleMode method.        Main -> GameControl -> Battle -> Fight
 
     }
+
+    private void runExhibitionFight() {
+        Output.INSTANCE.print("Setting up an Exhibition Fight...");
+
+        // TODO when working on rest of game, remember that is comes from here.
+        // as you work on the assignment, make sure to confirm it's runnable
+        // if lost look at the runBattleMode method.        Main -> GameControl -> Battle -> Fight
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// if you want hardcode for easier testing you will need to update this
+
+//    // for testing, this is only 1 of the two test cases
+//    /**
+//     * For testing only, sets up game for one of the two test cases
+//     */
+//    public void setupGameWithHardcodedValues () {
+//        Output.INSTANCE.print("Battle Pets initializing with hardcoded values...");
+//
+//        int numberOfFights = 1;
+//        int seed = 434139;
+//        RandomClass.INSTANCE.setSeed(seed);
+//
+//        Output.INSTANCE.print("Using seed: " + seed);
+//        Output.INSTANCE.print("Number of fights: " + numberOfFights);
+//
+//        // Player 1 with INTELLIGENCE pet
+//        Player player1 = new Player("player1", PlayerTypes.HUMAN);
+//        Pet pet1 = new IntelligencePet("pet_01", 1, 50, "player1");
+//        player1.setPet(pet1);
+//
+//        // Player 2 with SPEED pet
+//        Player player2 = new Player("player2", PlayerTypes.HUMAN);
+//        Pet pet2 = new SpeedPet("pet_02", 2, 50, "player2");
+//        player2.setPet(pet2);
+//
+//    }
 }

@@ -77,6 +77,15 @@ public enum Input {
         return getValidatedInt("Enter number of fights: ", 1, Integer.MAX_VALUE);
     }
 
+    public int getGameModeChoice() {
+        System.out.println("\nSelect a game mode to play: ");
+        System.out.println("1. Exhibition Fight (Single Fight)");
+        System.out.println("2. Battle (Multiple Fights)");
+        System.out.println("3. Season Mode (Round-Robin Tournament)");
+
+        return getValidatedInt("Enter your choice (1-3): ", 1, 3);
+    }
+
 
 
     public int getNumberOfPlayers() {
