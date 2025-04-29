@@ -17,7 +17,12 @@ public class Season implements Iterable {
     }
 
     //Season Game Loop
-    public void playSeason() {
+    public void playSeason()
+    {
+        if(pets.size() % 2 != 0)
+        {
+            pets.add("BYE");
+        }
         fights = formRoundRobin();
 
         //TODO: Method to output round robin
@@ -32,10 +37,49 @@ public class Season implements Iterable {
     }
 
     //Method to use iterator to make round robin tournament in the form of a list of fights
-    public ArrayList<Fight> formRoundRobin() {
+    public ArrayList<Fight> formRoundRobin()
+    {
+        ArrayList<Fight> fightOrder = new ArrayList<>();
+        int n = pets.size();
+        int numRounds = n - 1;
+        int numMatchesPerRound = n / 2;
 
+        System.out.println("\nRound Robin Schedule:");
+        for(int round = 0; round < numRounds; round++)
+        {
+            System.out.println("\nRound " + (round + 1) + ":");
+            for(int match = 0; match < numMatchesPerRound; match++)
+            {
+                int home = (round + match) % (n - 1);
+                int away = (n - 1 - match + round) % (n - 1);
 
-        return null;
+                if(match == 0)
+                {
+                    away = n - 1;
+                }
+
+                Playable team1 = pets.get(home);
+                Playable team2 = pets.get(away);
+
+                if(!team1.equals("BYE") && !team2.equals("BYE"))
+                {
+                    fightOrder.add(home);
+                    fightOrder.add(away);
+                    System.out.println(team1 + " vs " + team2);
+                }
+                else if (team1.equals("BYE"))
+                {
+                    System.out.println(team2 + " has a BYE");
+                }
+                else
+                {
+                    System.out.println(team1 + " has a BYE");
+                }
+
+            }
+        }
+
+        return fightOrder;
     }
 
     @Override
