@@ -3,7 +3,9 @@ package Battles;
 import java.util.*;
 import java.util.function.Consumer;
 
+import Pets.Pet;
 import Pets.Playable;
+import Pets.Types.PetTypes;
 
 public class Season implements Iterable {
     public final List<Playable> pets; //List of pets in the Season
@@ -21,18 +23,31 @@ public class Season implements Iterable {
     {
         if(pets.size() % 2 != 0)
         {
-            pets.add("BYE");
+            //Add a "Bye" pet
+            pets.add(new Pet("BYE", 142218257, 1, "BYE", PetTypes.POWER));
         }
         fights = formRoundRobin();
 
         //TODO: Method to output round robin
+
+        //Running the fights
         for(int i = 0; i<fights.size(); i++)
         {
             currentFight = fights.get(i);
             currentFight.playRound(1); //To play the fight?
             Playable winner = currentFight.getWinner();
 
-            //TODO: Method to take winner and increase score for that player(Pet)
+            //Method to update score
+            if(petScore.containsKey(winner))
+            {
+                petScore.put(winner, petScore.get(winner)+1);
+            }
+            else
+            {
+                throw new RuntimeException("Winner not found in score HashMap");
+            }
+
+            //TODO: Method to OUTPUT a sorted HashMap with scores
         }
     }
 
@@ -61,13 +76,17 @@ public class Season implements Iterable {
                 Playable team1 = pets.get(home);
                 Playable team2 = pets.get(away);
 
-                if(!team1.equals("BYE") && !team2.equals("BYE"))
+                //Makes ArrayList of the 2 pets fighting to make fight object
+                ArrayList<Playable> fighters = new ArrayList<>();
+                fighters.add(team1);
+                fighters.add(team2);
+
+                if(!Objects.equals(team1.getPetName(), "BYE") && !Objects.equals(team2.getPetName(), "BYE"))
                 {
-                    fightOrder.add(home);
-                    fightOrder.add(away);
+                    fightOrder.add(new Fight(fighters)); //Makes fight object
                     System.out.println(team1 + " vs " + team2);
                 }
-                else if (team1.equals("BYE"))
+                else if (Objects.equals(team1.getPetName(), "BYE"))
                 {
                     System.out.println(team2 + " has a BYE");
                 }
@@ -76,6 +95,9 @@ public class Season implements Iterable {
                     System.out.println(team1 + " has a BYE");
                 }
 
+                //Resets the fighters list so a new list can be made for the next fight
+                fighters.remove(team1);
+                fighters.remove(team2);
             }
         }
 
