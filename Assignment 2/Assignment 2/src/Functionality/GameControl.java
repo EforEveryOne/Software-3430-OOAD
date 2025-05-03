@@ -295,7 +295,9 @@ public class GameControl {
         }
 
 
-        int numberOfFights = Input.INSTANCE.getNumberOfFights();
+//        int numberOfFights = Input.INSTANCE.getNumberOfFights();
+        // Exhibition Fight is only 1 fight.
+        int numberOfFights = 1;
         int seed = Input.INSTANCE.getRandomSeed();
         RandomClass.INSTANCE.setSeed(seed);
 
@@ -305,7 +307,8 @@ public class GameControl {
 
 
 
-        Output.INSTANCE.print("Number of fights: " + numberOfFights);
+//        Output.INSTANCE.print("Number of fights: " + numberOfFights);
+        Output.INSTANCE.print(numberOfFights + " Exhibition Fight being set up! " );
         Output.INSTANCE.print("Seed set to: " + seed);
 
         // loop for player creation scalability
