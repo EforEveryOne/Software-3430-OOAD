@@ -29,39 +29,26 @@ public class PetFactory {
      * creates a pet object
      * @return finished pet object
      */
-    public Pet createPet() {
+    public Pet createPet(String playerName, String petName, double hp, PlayerTypes playerType, int petType) {
         UID++;
 
-        this.playerName = Input.INSTANCE.getPlayerName();
-        this.petName = Input.INSTANCE.getPetName();
-        this.hp = Input.INSTANCE.getStartingHP();
-        this.playerType = PlayerTypes.HUMAN;
 
-        int choice = Input.INSTANCE.getPetType();
-        
+        this.hp = hp;
+        this.playerType = playerType;
+        int choice = 0;
 
-        if(choice == 1) {
-            return new PowerPet(petName, UID, hp, playerName);
-        }
-        else if(choice == 2) {
-            return new SpeedPet(petName, UID, hp, playerName);
-        }
-        else if(choice == 3) {
-            return new IntelligencePet(petName, UID, hp, playerName);
+        if(playerType == PlayerTypes.HUMAN){
+            this.playerName = playerName;
+            this.petName = petName;
+            choice = petType;
         }
         else{
-            return null;
+            choice = AIRandom.INSTANCE.chooseType();
+            aiNum++;
+            this.playerName = "AI " + aiNum;
+            this.petName = "AI Pet " + aiNum;
         }
-    }
-
-    public Pet createAiPet(){
-        UID++;
-        aiNum++;
-        this.playerName = "AI " + aiNum;
-        this.petName = "AI Pet " + aiNum;
-        this.hp = 100; // elijah add stuff to make player choose it I guess
-        this.playerType = PlayerTypes.COMPUTER;
-        int choice = AIRandom.INSTANCE.chooseType();
+        
 
         if(choice == 1) {
             return new PowerPet(petName, UID, hp, playerName);

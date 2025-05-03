@@ -219,7 +219,7 @@ public class Fight {
             Skills targetSkill = getPetSkillUsed(targetPet);
 
             double random = getPetRandomDamage(attackerPet);
-            double conditional = GameControl.calculateConditionalDamage(attackerPet, targetPet, attackerSkill, targetSkill, random);
+            double conditional = calculateConditionalDamage(attackerPet, targetPet, attackerSkill, targetSkill, random);
 
             if (attackerSkill == Skills.REVERSAL_OF_FORTUNE) {
                 double randomDealt = getPetRandomDamageDealt(attackerPet);
@@ -306,6 +306,9 @@ public class Fight {
     public double getPetRandomDamageTaken(Playable pet) {
         return randomDamageTaken.getOrDefault(pet, 0.0);
     }
+    public List<Playable> getPlayables() {
+        return playables;
+    }
 
 
     public void clearRoundData() {
@@ -313,5 +316,106 @@ public class Fight {
         randomDamages.clear();
         conditionalDamages.clear();
         totalDamages.clear();
+    }
+
+    /**
+     * Takes in a move and calculates the damage for it, immediately passes this value to the damage class
+     * @param User User of the skill
+     * @param Target Target of the pet's skill
+     * @param chosenSkill Skill the pet is using
+     * @param targetSkillChoice Skill the target is using
+     * @param randomDamage Damage that the conditional is applied to
+     * @return total damage of skill
+     */
+    //Method to take in a move and calculate the damage for it, immediately passes this value to damage class
+    public static double calculateConditionalDamage(Pet User, Pet Target, Skills chosenSkill, Skills targetSkillChoice, double randomDamage)
+    {
+        double conditionalDamage = 0;
+        switch(chosenSkill) {
+            case ROCK_THROW:
+                switch (User.getPetType()) {
+                    case POWER: {
+                        if(targetSkillChoice == Skills.SCISSORS_POKE)
+                        {
+                            conditionalDamage = randomDamage * 5;
+                        }
+                        break;
+                    }
+                    case SPEED: {
+                        if(Target.calculateHpPercent() >= 75 && chosenSkill != targetSkillChoice)
+                        {
+                            conditionalDamage = 12.5;
+                        }
+                        break;
+                    }
+                    case INTELLIGENCE: {
+                        if (Target.getSkillRechargeTime(Skills.SCISSORS_POKE) > 0) conditionalDamage += 3;
+                        if (Target.getSkillRechargeTime(Skills.ROCK_THROW) > 0 || Target.getSkillRechargeTime(Skills.SHOOT_THE_MOON) > 0) conditionalDamage += 2;
+                        break;
+                    }
+                }
+                break;
+
+            case PAPER_CUT:
+                switch (User.getPetType()) {
+                    case POWER: {
+                        if(targetSkillChoice == Skills.PAPER_CUT)
+                        {
+                            conditionalDamage = randomDamage * 5;
+                        }
+                        break;
+                    }
+                    case SPEED: {
+                        if(Target.calculateHpPercent() >= 25 && Target.calculateHpPercent() <= 75 && chosenSkill != targetSkillChoice)
+                        {
+                            conditionalDamage = 12.5;
+                        }
+                        break;
+                    }
+                    case INTELLIGENCE: {
+                        if (Target.getSkillRechargeTime(Skills.ROCK_THROW) > 0) conditionalDamage += 3;
+                        if (Target.getSkillRechargeTime(Skills.PAPER_CUT) > 0 || Target.getSkillRechargeTime(Skills.SHOOT_THE_MOON) > 0) conditionalDamage += 2;
+                        break;
+
+                    }
+                }
+                break;
+
+            case SCISSORS_POKE:
+                switch (User.getPetType()) {
+                    case POWER: {
+                        if(targetSkillChoice == Skills.ROCK_THROW)
+                        {
+                            conditionalDamage = randomDamage * 5;
+                        }
+                        break;
+                    }
+                    case SPEED: {
+                        if(Target.calculateHpPercent() <= 25 && chosenSkill != targetSkillChoice)
+                        {
+                            conditionalDamage = 12.5;
+                        }
+                        break;
+                    }
+                    case INTELLIGENCE: {
+                        if (Target.getSkillRechargeTime(Skills.PAPER_CUT) > 0) conditionalDamage += 3;
+                        if (Target.getSkillRechargeTime(Skills.SCISSORS_POKE) > 0 || Target.getSkillRechargeTime(Skills.SHOOT_THE_MOON) > 0) conditionalDamage += 2;
+                        break;
+                    }
+                }
+                break;
+            case SHOOT_THE_MOON:
+                switch (User.getPetType()) {
+                    case POWER, SPEED, INTELLIGENCE: {
+                        if (User.getSkillPrediction() == targetSkillChoice)
+                            conditionalDamage += 20;
+                        break;
+                    }
+                }
+                break;
+        }
+
+        //Returns total damage dealt by move
+        return conditionalDamage;
     }
 }

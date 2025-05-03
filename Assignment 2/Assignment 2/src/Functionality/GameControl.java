@@ -5,9 +5,6 @@ import Pets.Pet;
 import Pets.PetFactory;
 import Pets.Playable;
 import Pets.Skills.Skills;
-import Pets.Types.IntelligencePet;
-import Pets.Types.PetTypes;
-import Pets.Types.SpeedPet;
 import Players.Player;
 import Players.PlayerFactory;
 import Players.Types.PlayerTypes;
@@ -55,106 +52,7 @@ public class GameControl {
 
     }
 
-    /**
-     * Takes in a move and calculates the damage for it, immediately passes this value to the damage class
-     * @param User User of the skill
-     * @param Target Target of the pet's skill
-     * @param chosenSkill Skill the pet is using
-     * @param targetSkillChoice Skill the target is using
-     * @param randomDamage Damage that the conditional is applied to
-     * @return total damage of skill
-     */
-    //Method to take in a move and calculate the damage for it, immediately passes this value to damage class
-    public static double calculateConditionalDamage(Pet User, Pet Target, Skills chosenSkill, Skills targetSkillChoice, double randomDamage)
-    {
-        double conditionalDamage = 0;
-        switch(chosenSkill) {
-            case ROCK_THROW:
-                switch (User.getPetType()) {
-                    case POWER: {
-                        if(targetSkillChoice == Skills.SCISSORS_POKE)
-                        {
-                            conditionalDamage = randomDamage * 5;
-                        }
-                        break;
-                    }
-                    case SPEED: {
-                        if(Target.calculateHpPercent() >= 75 && chosenSkill != targetSkillChoice)
-                        {
-                            conditionalDamage = 12.5;
-                        }
-                        break;
-                    }
-                    case INTELLIGENCE: {
-                        if (Target.getSkillRechargeTime(Skills.SCISSORS_POKE) > 0) conditionalDamage += 3;
-                        if (Target.getSkillRechargeTime(Skills.ROCK_THROW) > 0 || Target.getSkillRechargeTime(Skills.SHOOT_THE_MOON) > 0) conditionalDamage += 2;
-                        break;
-                    }
-                }
-                break;
 
-            case PAPER_CUT:
-                switch (User.getPetType()) {
-                    case POWER: {
-                        if(targetSkillChoice == Skills.PAPER_CUT)
-                        {
-                            conditionalDamage = randomDamage * 5;
-                        }
-                        break;
-                    }
-                    case SPEED: {
-                        if(Target.calculateHpPercent() >= 25 && Target.calculateHpPercent() <= 75 && chosenSkill != targetSkillChoice)
-                        {
-                            conditionalDamage = 12.5;
-                        }
-                        break;
-                    }
-                    case INTELLIGENCE: {
-                        if (Target.getSkillRechargeTime(Skills.ROCK_THROW) > 0) conditionalDamage += 3;
-                        if (Target.getSkillRechargeTime(Skills.PAPER_CUT) > 0 || Target.getSkillRechargeTime(Skills.SHOOT_THE_MOON) > 0) conditionalDamage += 2;
-                        break;
-
-                    }
-                }
-                break;
-
-            case SCISSORS_POKE:
-                switch (User.getPetType()) {
-                    case POWER: {
-                        if(targetSkillChoice == Skills.ROCK_THROW)
-                        {
-                            conditionalDamage = randomDamage * 5;
-                        }
-                        break;
-                    }
-                    case SPEED: {
-                        if(Target.calculateHpPercent() <= 25 && chosenSkill != targetSkillChoice)
-                        {
-                            conditionalDamage = 12.5;
-                        }
-                        break;
-                    }
-                    case INTELLIGENCE: {
-                        if (Target.getSkillRechargeTime(Skills.PAPER_CUT) > 0) conditionalDamage += 3;
-                        if (Target.getSkillRechargeTime(Skills.SCISSORS_POKE) > 0 || Target.getSkillRechargeTime(Skills.SHOOT_THE_MOON) > 0) conditionalDamage += 2;
-                        break;
-                    }
-                }
-                break;
-            case SHOOT_THE_MOON:
-                switch (User.getPetType()) {
-                    case POWER, SPEED, INTELLIGENCE: {
-                        if (User.getSkillPrediction() == targetSkillChoice)
-                            conditionalDamage += 20;
-                        break;
-                    }
-                }
-                break;
-        }
-
-        //Returns total damage dealt by move
-        return conditionalDamage;
-    }
 
     /**
      * Shows all skill options to the user using output
@@ -182,6 +80,12 @@ public class GameControl {
     public void printRoundStartDetails(int round, List<Playable> sortedPets) {
         Output.INSTANCE.printRoundStart(round);
 
+        for (Playable pet : sortedPets) {
+            Output.INSTANCE.printPetHP(pet.getPetName(), pet.getCurrentHp());
+            showSkillOptions(pet);
+        }
+    }
+    public void printFightStartDetails(List<Playable> sortedPets) {
         for (Playable pet : sortedPets) {
             Output.INSTANCE.printPetHP(pet.getPetName(), pet.getCurrentHp());
             showSkillOptions(pet);
@@ -372,10 +276,62 @@ public class GameControl {
 
     // 1 fight
     private void setupExhibitionFight() {
+        // list of players for making total players
+        List<Player> players = new ArrayList<>();
+        PetFactory petFactory = new PetFactory();
+        PlayerFactory playerFactory = new PlayerFactory();
+        List<Playable> allPlayables = new ArrayList<Playable>();
 
-        // TODO stuff here
+        int numberOfPlayers = Input.INSTANCE.getNumberOfPlayers();
 
-        runExhibitionFight();
+        // wantAIplayers() calls and returns getNumberOfAIPlayers()
+        int numberOfAIPlayers = Input.INSTANCE.wantAIPlayers();
+
+
+        if (numberOfPlayers + numberOfAIPlayers < 2) {
+            Output.INSTANCE.printError("At least two total players are required. Please restart setup.");
+            setupGame();
+            return;
+        }
+
+
+        int numberOfFights = Input.INSTANCE.getNumberOfFights();
+        int seed = Input.INSTANCE.getRandomSeed();
+        RandomClass.INSTANCE.setSeed(seed);
+
+        Output.INSTANCE.print("Number of players: " + numberOfPlayers);
+        Output.INSTANCE.print("Number of AI players: " + numberOfAIPlayers);
+
+
+
+
+        Output.INSTANCE.print("Number of fights: " + numberOfFights);
+        Output.INSTANCE.print("Seed set to: " + seed);
+
+        // loop for player creation scalability
+        for (int i = 1; i <= numberOfPlayers; i++) {
+            Output.INSTANCE.print("Setting up Player " + i);
+            Pet pet = petFactory.createPet(Input.INSTANCE.getPlayerName(), Input.INSTANCE.getPetName(), Input.INSTANCE.getStartingHP(), PlayerTypes.HUMAN, Input.INSTANCE.getPetType());
+            Player player = playerFactory.createPlayer(pet.getPlayerName(), PlayerTypes.HUMAN, pet);
+            players.add(player);
+        }
+
+        // loop for AI player creation scalability
+        for (int i = 1; i <= numberOfAIPlayers; i++) {
+            Output.INSTANCE.print("Setting up AI Player " + i);
+            Pet pet = petFactory.createPet("", "", Input.INSTANCE.getStartingHP(), PlayerTypes.COMPUTER,0);
+            Player player = playerFactory.createPlayer(pet.getPlayerName(), PlayerTypes.COMPUTER, pet);
+            players.add(player);
+        }
+
+        for (Player player : players) {
+            // put the player pets into the Playables list.
+            // this is what I think Fight should use, but it is stored here.
+            allPlayables.add(player.getPet());
+        }
+
+        Fight exhibition = new Fight(allPlayables);
+        runExhibitionFight(exhibition);
     }
 
 
@@ -420,7 +376,7 @@ public class GameControl {
         // loop for player creation scalability
         for (int i = 1; i <= numberOfPlayers; i++) {
             Output.INSTANCE.print("Setting up Player " + i);
-            Pet pet = petFactory.createPet();
+            Pet pet = petFactory.createPet(Input.INSTANCE.getPlayerName(), Input.INSTANCE.getPetName(), Input.INSTANCE.getStartingHP(), PlayerTypes.HUMAN, Input.INSTANCE.getPetType());
             Player player = playerFactory.createPlayer(pet.getPlayerName(), PlayerTypes.HUMAN, pet);
             players.add(player);
         }
@@ -428,7 +384,7 @@ public class GameControl {
         // loop for AI player creation scalability
         for (int i = 1; i <= numberOfAIPlayers; i++) {
             Output.INSTANCE.print("Setting up AI Player " + i);
-            Pet pet = petFactory.createPet();
+            Pet pet = petFactory.createPet("", "", Input.INSTANCE.getStartingHP(), PlayerTypes.COMPUTER,0);
             Player player = playerFactory.createPlayer(pet.getPlayerName(), PlayerTypes.COMPUTER, pet);
             players.add(player);
         }
@@ -470,12 +426,83 @@ public class GameControl {
 
     }
 
-    private void runExhibitionFight() {
+    private void runExhibitionFight(Fight fight) {
         Output.INSTANCE.print("Setting up an Exhibition Fight...");
 
         // TODO when working on rest of game, remember that is comes from here.
         // as you work on the assignment, make sure to confirm it's runnable
         // if lost look at the runBattleMode method.        Main -> GameControl -> Battle -> Fight
+
+        while(true){
+            List<Playable> sorted = new ArrayList<>(fight.getPlayables());
+            sorted.sort((p1, p2) -> Double.compare(p2.getCurrentHp(), p1.getCurrentHp()));
+
+            printFightStartDetails(sorted);
+
+            for (Playable pet : fight.getPlayables()) {
+                if (!pet.isAwake()) continue;
+
+                // is there at least 1 opponent awake?
+                Playable target = fight.getNextPetInList(pet);
+                if (!target.isAwake()) {
+                    // no point to pick move. Battle is over.
+                    continue;
+                }
+
+                if (countAwake(fight.getPlayables()) >= 2) {
+                    Output.INSTANCE.printTurnStart(pet.getPetName());
+                    showSkillOptions(pet);
+                    preparePetForTurn(pet, fight);
+                }
+            }
+
+            boolean fightEnded = fight.playRound(0);
+
+            // do check here to exit loop if fight is over.
+            if (fightEnded) {
+                break;
+            }
+
+
+            fight.applyConditionalBonuses();
+
+
+            // print skull results / shoot moon predictions
+            for (Playable pet : fight.getPlayables()) {
+                if (!pet.isAwake()) continue;
+                Output.INSTANCE.printSkillResult(
+                        pet.getPetName(),
+                        fight.getPetSkillUsed(pet).toString(),
+                        fight.getPetRandomDamage(pet),
+                        fight.getPetConditionalDamage(pet),
+                        fight.getPetTotalDamageDealt(pet)
+                );
+
+
+                if (fight.getPetSkillUsed(pet) == Skills.SHOOT_THE_MOON) {
+
+                    Skills predicted = pet.getSkillPrediction();
+                    Playable opponent = fight.getNextPetInList(pet);
+                    Skills actual = fight.getPetSkillUsed(opponent);
+
+                    // format both
+                    String predictedName = formatSkillName(predicted);
+                    String actualName = formatSkillName(actual);
+
+                    // print prediction result
+                    Output.INSTANCE.printPredictionResult(predictedName, actualName, predicted == actual);
+                }
+            }
+
+        }
+
+        Output.INSTANCE.print("\nWinner: " + fight.getWinner().getPetName() + "!");
+
+        if (Input.INSTANCE.playAgain()) {
+            setupGame(); // Restart using manual mode
+        } else {
+            Output.INSTANCE.print("Thanks for playing!");
+        }
 
     }
 
