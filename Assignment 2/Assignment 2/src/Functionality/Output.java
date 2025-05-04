@@ -1,7 +1,5 @@
 package Functionality;
 
-// Boundary
-
 import java.util.Map;
 
 /**
@@ -14,25 +12,78 @@ public enum Output {
     INSTANCE;
 
     /**
-     * prints the start of the round
-     * @param roundNumber number of the current round
-     */
-    public void printRoundStart(int roundNumber)
-    {
-        print("\n--- Round " + roundNumber + " ---");
-        // how to handle internal list?
-    }
-
-    // format stuff
-
-    /**
      * prints the fight header
      * @param fightNumber number of the current fight
      */
     public void printFightHeader(int fightNumber)
     {
-        print("Fight:" + fightNumber);
+        print("=== Fight Mode === ");
+        print("Fight: " + fightNumber);
     }
+
+    public void printExhibitionHeader()
+    {
+        print("=== Exhibition Mode === ");
+//        print("Fight: " + fightNumber);
+    }
+
+    // if you want specific language for season
+    public void printSeasonHeader(int fightNumber) {
+        print("=== Season Mode (Round Robin) === ");
+        print("Match: " + fightNumber);
+    }
+
+    /**
+     * prints the start of the round
+     * @param roundNumber number of the current round
+     */
+    public void printRoundStart(int roundNumber)
+    {
+        print("\n--- Round " + roundNumber + " --- ");
+    }
+
+    // Specific for Season, round robin style of duels.
+    public void printSeasonFightIntro(int fightNumber, String pet1, String pet2) {
+        print("\n--- Match " + (fightNumber) + " --- ");
+        print(pet1 + " vs " + pet2);
+    }
+
+    /**
+     * prints the winner of the fight
+     * @param winnerName name of the winner
+     */
+    public void printWinner(String winnerName)
+    {
+        print("Winner: " + winnerName + "! ");
+    }
+
+
+
+    // This should be used and called in gamecontrol as required in the runseasonmode()
+    // for the game and not be inside the Season object.
+    public void printByeMessage(String petName) {
+        print(petName + " has a BYE this round. ");
+    }
+
+    // After a match (between two pets that duel), but before moving onto the next match, print the scores.
+    public void printSeasonScoreboard(Map<String, Integer> scoreboard) {
+        print("\n=== Current Season Scores === ");
+        for (Map.Entry<String, Integer> entry : scoreboard.entrySet()) {
+            print(entry.getKey() + ": " + entry.getValue() + " wins ");
+        }
+    }
+
+    // This should be the final summary.
+    public void printSeasonSummary(Map<String, Integer> nameToWins) {
+        print("\n=== Final Season Standings === ");
+        for (Map.Entry<String, Integer> entry : nameToWins.entrySet()) {
+            print(entry.getKey() + ": " + entry.getValue() + " match wins ");
+        }
+    }
+
+
+
+
 
     /**
      * prints the start of a pet's turn
@@ -42,6 +93,7 @@ public enum Output {
     {
         print("\n" + petName + "'s turn begins.");
     }
+
 
     /**
      * prints the available skills of the selected pet and the cooldowns
@@ -66,26 +118,6 @@ public enum Output {
         System.out.println();
     }
 
-
-
-
-    /**
-     * prints if a pet skips a turn when they select a skill that was on cooldown
-     * @param petName name of current pet
-     */
-    public void printTurnSkipped(String petName)
-    {
-        print(petName + " skipped their turn (skill on cooldown).");
-    }
-
-    /**
-     * prints when player chooses a skill that doesn't exist
-     */
-    public void printInvalidSkillChoice()
-    {
-        print("Invalid skill choice. Please choose 1, 2, or 3.");
-    }
-
     /**
      * print when player tries to pick a skill on cooldown
      * @param skillName skill being picked
@@ -95,20 +127,6 @@ public enum Output {
         print("That skill (" + skillName + ") is on cooldown for " + cooldown + " more round(s). Please choose a different skill.");
     }
 
-
-    /**
-     * prints the winner of the fight
-     * @param winnerName name of the winner
-     */
-    public void printWinner(String winnerName)
-    {
-        print("Winner: " + winnerName);
-    }
-
-
-
-    // ----- Combat Related Output -----
-
     /**
      * prints the result of a skill being used
      * @param attackerName name of the pet using the skill
@@ -117,6 +135,7 @@ public enum Output {
      * @param conditionalDamage conditional damage being built
      * @param totalDamage total damage being dealt
      */
+
     public void printSkillResult(String attackerName, String skillName, double randomDamage, double conditionalDamage, double totalDamage) {
         print(attackerName + " used " + skillName + "!");
         print("  Random Damage: " + randomDamage);
@@ -135,17 +154,6 @@ public enum Output {
         }
     }
 
-
-    /**
-     * prints status of pet
-     * @param petName name of pet
-     * @param hp hp of pet
-     * @param cooldowns current amount of cooldowns
-     */
-    public void printPetStatus(String petName, double hp, int cooldowns)
-    {
-        print(petName + " | HP: " + hp + " | Cooldowns: " + cooldowns);
-    }
 
 
     /**
@@ -166,44 +174,11 @@ public enum Output {
     }
 
 
-    // Might not work depending on implementation / assignment 5 requirements.
-    public void printSeasonSummary(Map<String, Integer> nameToWins) {
-        print("\n=== Final Season Standings ===");
-        for (Map.Entry<String, Integer> entry : nameToWins.entrySet()) {
-            print(entry.getKey() + ": " + entry.getValue() + " battle wins");
-        }
-    }
-
-
-
-
 
 
 
 
     // ----- Utility Output Methods -----
-
-    /**
-     * prints names of pets
-     * @param petNames names of pets
-     */
-    public void printInternalPetList(String[] petNames)
-    {
-        // TODO: Print pets in internal list order
-    }
-
-    /**
-     * prints pets ordered by hp
-     * @param petNames names of pets
-     * @param hps hps of pets
-     */
-    public void printPetsOrderedByHP(String[] petNames, double[] hps)
-    {
-        // TODO: Print pets ordered by HP
-    }
-
-    // probably useful
-
     /**
      * prints and error message
      * @param message message being printed
@@ -221,4 +196,28 @@ public enum Output {
     {
         System.out.println(message);
     }
+
+
+
+
+
+    /**
+     * prints if a pet skips a turn when they select a skill that was on cooldown
+     * @param petName name of current pet
+     */
+    public void printTurnSkipped(String petName)
+    {
+        print(petName + " skipped their turn (skill on cooldown).");
+    }
+
+    /**
+     * prints when player chooses a skill that doesn't exist
+     */
+    public void printInvalidSkillChoice()
+    {
+        print("Invalid skill choice. Please choose 1, 2, or 3.");
+    }
+
+
+
 }

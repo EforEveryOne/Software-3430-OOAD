@@ -477,6 +477,7 @@ public class GameControl {
 
     private void runExhibitionFight(Fight fight) {
         Output.INSTANCE.print("Setting up an Exhibition Fight...");
+        Output.INSTANCE.printExhibitionHeader();
 
         // TODO when working on rest of game, remember that is comes from here.
         // as you work on the assignment, make sure to confirm it's runnable
@@ -545,7 +546,7 @@ public class GameControl {
 
         }
 
-        Output.INSTANCE.print("\nWinner: " + fight.getWinner().getPetName() + "!");
+        Output.INSTANCE.printWinner(String.valueOf(fight.getWinner().getPetName()));
 
         if (Input.INSTANCE.playAgain()) {
             setupGame(); // Restart using manual mode
