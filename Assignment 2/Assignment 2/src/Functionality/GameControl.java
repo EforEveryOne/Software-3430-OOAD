@@ -398,6 +398,7 @@ public class GameControl {
 
     // round-robin
     private void setupSeasonMode() {
+        Output.INSTANCE.print("Setting up Season Mode...");
 
         // TODO stuff here
         List<Player> players = new ArrayList<>();
@@ -452,25 +453,20 @@ public class GameControl {
     }
 
     private void runSeasonMode(Season season) {
-        Output.INSTANCE.print("Setting up Season Mode...");
-
         // TODO when working on rest of game, remember that is comes from here.
         // as you work on the assignment, make sure to confirm it's runnable
         // if lost look at the runBattleMode method.        Main -> GameControl -> Battle -> Fight
-
         //TODO: Method to output round robin
-
         //Running the fights
         for(int i = 0; i< season.getNumberOfFights(); i++)
         {
+            Output.INSTANCE.printSeasonHeader(i);
             //TODO: Method to output current fight
-            Fight currentFight = season.getFight(i);
-            currentFight.playRound(1);
-
-            Playable winner = currentFight.getWinner();
+            season.getFight(i).playRound(i);
+            Playable winner = season.getFight(i).getWinner();
 
             //Method to update score
-           season.incrementPetScore(winner);
+            season.incrementPetScore(winner);
             //TODO: Method to OUTPUT a sorted HashMap with scores
         }
     }
