@@ -3,6 +3,7 @@ package Pets.Types;
 import Pets.Pet;
 import Pets.Skills.*;
 import Players.Player;
+import Players.Types.PlayerTypes;
 
 /**
  * Power Type Pet
@@ -19,6 +20,7 @@ public class PowerPet extends Pet {
     private String petName;
 
     private String playerName;
+    private PlayerTypes playerType;
 
     /**
      * PowerPet constructor
@@ -27,8 +29,8 @@ public class PowerPet extends Pet {
      * @param hp hp of pet
      * @param playerName name of player that owns the pet
      */
-    public PowerPet(String petName, int UID, double hp, String playerName) {
-        super(petName, UID, hp, playerName, PetTypes.POWER);
+    public PowerPet(String petName, int UID, double hp, String playerName, PlayerTypes playerType) {
+        super(petName, UID, hp, playerName, PetTypes.POWER, playerType);
 
     }
 

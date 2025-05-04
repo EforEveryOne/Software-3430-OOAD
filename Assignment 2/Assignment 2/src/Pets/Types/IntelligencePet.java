@@ -2,7 +2,7 @@ package Pets.Types;
 
 import Pets.Pet;
 import Pets.Skills.*;
-import Players.Player;
+import Players.Types.PlayerTypes;
 
 /**
  * Intelligence Type Pet
@@ -19,7 +19,7 @@ public class IntelligencePet extends Pet {
     private String petName;
 
     private String playerName;
-
+    private PlayerTypes playerType;
 
     /**
      * intelligence pet constructor
@@ -28,8 +28,8 @@ public class IntelligencePet extends Pet {
      * @param hp hp of pet
      * @param playerName name of player that owns the pet
      */
-    public IntelligencePet(String petName, int UID, double hp, String playerName) {
-        super(petName, UID, hp, playerName, PetTypes.INTELLIGENCE);
+    public IntelligencePet(String petName, int UID, double hp, String playerName, PlayerTypes playerType) {
+        super(petName, UID, hp, playerName, PetTypes.INTELLIGENCE, playerType);
 
     }
 }

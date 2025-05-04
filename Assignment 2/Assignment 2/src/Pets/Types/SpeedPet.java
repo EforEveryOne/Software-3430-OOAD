@@ -2,7 +2,7 @@ package Pets.Types;
 
 import Pets.Pet;
 import Pets.Skills.*;
-import Players.Player;
+import Players.Types.PlayerTypes;
 
 /**
  * Speed Type Pet
@@ -19,6 +19,7 @@ public class SpeedPet extends Pet {
     private String petName;
 
     private String playerName;
+    private PlayerTypes playerType;
 
     /**
      * SpeedPet constructor
@@ -27,7 +28,7 @@ public class SpeedPet extends Pet {
      * @param hp hp of pet
      * @param playerName name of player that owns the pet
      */
-    public SpeedPet(String petName, int UID, double hp, String playerName) {
-        super(petName, UID, hp, playerName, PetTypes.SPEED);
+    public SpeedPet(String petName, int UID, double hp, String playerName, PlayerTypes playerType) {
+        super(petName, UID, hp, playerName, PetTypes.SPEED, playerType);
     }
 }

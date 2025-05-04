@@ -3,6 +3,7 @@ import Functionality.*;
 import Pets.*;
 import Pets.Skills.*;
 import Pets.Types.PetTypes;
+import Players.Types.PlayerTypes;
 
 import java.util.*;
 
@@ -63,7 +64,7 @@ public class Fight {
             totalDamages.put(p, 0d);
         }
 
-        this.tiedBatleFlag = new Pet("tieFlag", -1, 1.0, "none", PetTypes.INTELLIGENCE);
+        this.tiedBatleFlag = new Pet("tieFlag", -1, 1.0, "none", PetTypes.INTELLIGENCE, PlayerTypes.COMPUTER);
         fightWon = false;
     }
 

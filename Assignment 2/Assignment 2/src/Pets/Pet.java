@@ -3,7 +3,6 @@ package Pets;
 import Functionality.AIRandom;
 import Pets.Skills.*;
 import Pets.Types.*;
-import Players.*;
 import Players.Types.PlayerTypes;
 
 /**
@@ -45,18 +44,21 @@ public class Pet implements Playable {
 
     /**
      * Pet constructor
-     * @param petName name of pet
-     * @param UID UID of pet
-     * @param hp health
+     *
+     * @param petName    name of pet
+     * @param UID        UID of pet
+     * @param hp         health
      * @param playerName player's name
-     * @param petType type of pet
+     * @param petType    type of pet
+     * @param playerType
      */
-    public Pet(String petName, int UID, double hp, String playerName, PetTypes petType) {
+    public Pet(String petName, int UID, double hp, String playerName, PetTypes petType, PlayerTypes playerType) {
         this.petName = petName;
         this.UID = UID;
         this.hp = hp;
         this.currentHp = hp;
         this.playerName = playerName;
+        this.playerType = playerType;
         this.petType = petType;
         this.skillCooldowns = new int[5];
     }
@@ -261,6 +263,7 @@ public class Pet implements Playable {
      */
     @Override
     public Skills chooseSkill() {
+        Skills selected = null;
         if(playerType == PlayerTypes.COMPUTER){
             boolean skillChosen = false;
             Skills chosenSkill = null;
@@ -299,11 +302,12 @@ public class Pet implements Playable {
                         break;
                 }
             }
-            return chosenSkill;
+            selected = chosenSkill;
         }
         else{
-            return nextSkillChoice;
+            selected = nextSkillChoice;
         }
+        return selected;
 
     }
 

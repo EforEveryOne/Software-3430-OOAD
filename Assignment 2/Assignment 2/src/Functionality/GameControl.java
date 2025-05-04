@@ -118,21 +118,43 @@ public class GameControl {
     public void preparePetForTurn(Playable pet, Fight fight) {
         Skills[] allSkills = Skills.values();
 
+        PlayerTypes playerType = ((Pet) pet).getPlayerType();
+        boolean human = playerType == PlayerTypes.HUMAN;
         while (true) {
-            int choice = Input.INSTANCE.getSkillChoice(pet.getPetName());
-            Skills selected = allSkills[choice - 1];
-            int cooldown = pet.getSkillRechargeTime(selected);
+            Skills selected = null;
+            int cooldown = -1;
+
+            if(human){
+                int choice = Input.INSTANCE.getSkillChoice(pet.getPetName());
+                selected = allSkills[choice - 1];
+
+            }else{
+               selected = ((Pet) pet).chooseSkill();
+            }
+
+            cooldown = pet.getSkillRechargeTime(selected);
+
 
             if (cooldown == 0) {
-                ((Pet) pet).setNextSkillChoice(selected);
 
+
+                ((Pet) pet).setNextSkillChoice(selected);
                 fight.setSkillUsed(pet, selected);
+
+
 
                 // handle shoot the moon prediction
                 if (selected == Skills.SHOOT_THE_MOON) {
-                    int predictionChoice = Input.INSTANCE.getPredictionChoice();
-                    Skills predicted = allSkills[predictionChoice - 1];
-                    ((Pet) pet).setSkillPrediction(predicted);
+                    int predictionChoice = -1;
+                    if(human){
+                        predictionChoice = Input.INSTANCE.getPredictionChoice();
+                        Skills predicted = allSkills[predictionChoice - 1];
+                        ((Pet) pet).setSkillPrediction(predicted);
+                    }
+                    else{
+                        ((Pet) pet).setSkillPrediction(((Pet) pet).getSkillPrediction());
+                    }
+
                 }
 
                 break;
