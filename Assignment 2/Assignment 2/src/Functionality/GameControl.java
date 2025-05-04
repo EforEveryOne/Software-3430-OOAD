@@ -1,6 +1,7 @@
 package Functionality;
 import Battles.Battle;
 import Battles.Fight;
+import Battles.Season;
 import Pets.Pet;
 import Pets.PetFactory;
 import Pets.Playable;
@@ -9,10 +10,7 @@ import Players.Player;
 import Players.PlayerFactory;
 import Players.Types.PlayerTypes;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Controls the Game
@@ -398,35 +396,83 @@ public class GameControl {
         runBattleMode(battle);
     }
 
-
-
-
-
-
-
     // round-robin
     private void setupSeasonMode() {
 
         // TODO stuff here
+        List<Player> players = new ArrayList<>();
+        ArrayList<Fight> fights = new ArrayList<>();
+        PetFactory petFactory = new PetFactory();
+        PlayerFactory playerFactory = new PlayerFactory();
+        HashMap<Pet,Double> petScoreMap = new HashMap<Pet, Double>();
 
-        runSeasonMode();
+        int numberOfPlayers = Input.INSTANCE.getNumberOfPlayers();
+
+        // wantAIplayers() calls and returns getNumberOfAIPlayers()
+        int numberOfAIPlayers = Input.INSTANCE.wantAIPlayers();
+
+
+        if (numberOfPlayers + numberOfAIPlayers < 2) {
+            Output.INSTANCE.printError("At least two total players are required. Please restart setup.");
+            setupGame();
+            return;
+        }
+
+
+        //int numberOfFights = Input.INSTANCE.getNumberOfFights();
+        int seed = Input.INSTANCE.getRandomSeed();
+        RandomClass.INSTANCE.setSeed(seed);
+
+        Output.INSTANCE.print("Number of players: " + numberOfPlayers);
+        Output.INSTANCE.print("Number of AI players: " + numberOfAIPlayers);
+
+        Output.INSTANCE.print("Number of total players: " + numberOfPlayers + numberOfAIPlayers);
+        Output.INSTANCE.print("Seed set to: " + seed);
+
+        // loop for player creation scalability
+        for (int i = 1; i <= numberOfPlayers; i++) {
+            Output.INSTANCE.print("Setting up Player " + i);
+            Pet pet = petFactory.createPet(Input.INSTANCE.getPlayerName(), Input.INSTANCE.getPetName(), Input.INSTANCE.getStartingHP(), PlayerTypes.HUMAN, Input.INSTANCE.getPetType());
+            Player player = playerFactory.createPlayer(pet.getPlayerName(), PlayerTypes.HUMAN, pet);
+            players.add(player);
+        }
+
+        // loop for AI player creation scalability
+        for (int i = 1; i <= numberOfAIPlayers; i++) {
+            Output.INSTANCE.print("Setting up AI Player " + i);
+            Pet pet = petFactory.createPet("", "", Input.INSTANCE.getStartingHP(), PlayerTypes.COMPUTER,0);
+            Player player = playerFactory.createPlayer(pet.getPlayerName(), PlayerTypes.COMPUTER, pet);
+            players.add(player);
+        }
+
+        fights = Season.formRoundRobin(players);
+
+        Season mySeason = new Season(players, fights);
+        runSeasonMode(mySeason);
     }
 
-
-
-
-
-
-
-
-
-    private void runSeasonMode() {
+    private void runSeasonMode(Season season) {
         Output.INSTANCE.print("Setting up Season Mode...");
 
         // TODO when working on rest of game, remember that is comes from here.
         // as you work on the assignment, make sure to confirm it's runnable
         // if lost look at the runBattleMode method.        Main -> GameControl -> Battle -> Fight
 
+        //TODO: Method to output round robin
+
+        //Running the fights
+        for(int i = 0; i< season.getNumberOfFights(); i++)
+        {
+            //TODO: Method to output current fight
+            Fight currentFight = season.getFight(i);
+            currentFight.playRound(1);
+
+            Playable winner = currentFight.getWinner();
+
+            //Method to update score
+           season.incrementPetScore(winner);
+            //TODO: Method to OUTPUT a sorted HashMap with scores
+        }
     }
 
     private void runExhibitionFight(Fight fight) {
