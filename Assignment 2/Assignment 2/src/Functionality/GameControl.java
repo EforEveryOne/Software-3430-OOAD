@@ -568,7 +568,14 @@ public class GameControl {
 
 
             //Method to update score after the fight
-            season.incrementPetScore(winner);
+            if(winner.equals(currentFight.getTiedBattleFlag())){
+                season.incrementPetScore(pet1);
+                season.incrementPetScore(pet2);
+            }
+            else {
+                season.incrementPetScore(winner);
+            }
+
             //TODO: Method to OUTPUT a sorted HashMap with scores
             playerScores.put(winner.getPlayerName(), playerScores.get(winner.getPlayerName()) + 1);
 
