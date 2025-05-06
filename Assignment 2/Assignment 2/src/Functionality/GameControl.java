@@ -168,7 +168,6 @@ public class GameControl {
 
             Fight fight = battle.getFights()[i];
 
-
             // round starts here
             int round = 1;
 
@@ -200,9 +199,7 @@ public class GameControl {
                     break;
                 }
 
-
                 fight.applyConditionalBonuses();
-
 
                 // print skull results / shoot moon predictions
                 for (Playable pet : battle.getAllPlayables()) {
@@ -302,9 +299,6 @@ public class GameControl {
         Output.INSTANCE.print("Number of players: " + numberOfPlayers);
         Output.INSTANCE.print("Number of AI players: " + numberOfAIPlayers);
 
-
-
-
 //        Output.INSTANCE.print("Number of fights: " + numberOfFights);
         Output.INSTANCE.print(numberOfFights + " Exhibition Fight being set up! " );
         Output.INSTANCE.print("Seed set to: " + seed);
@@ -335,11 +329,6 @@ public class GameControl {
         runExhibitionFight(exhibition);
     }
 
-
-
-
-
-
     // 1 or more fights
     private void setupBattleMode() {
 
@@ -360,16 +349,12 @@ public class GameControl {
             return;
         }
 
-
         int numberOfFights = Input.INSTANCE.getNumberOfFights();
         int seed = Input.INSTANCE.getRandomSeed();
         RandomClass.INSTANCE.setSeed(seed);
 
         Output.INSTANCE.print("Number of players: " + numberOfPlayers);
         Output.INSTANCE.print("Number of AI players: " + numberOfAIPlayers);
-
-
-
 
         Output.INSTANCE.print("Number of fights: " + numberOfFights);
         Output.INSTANCE.print("Seed set to: " + seed);
@@ -462,10 +447,20 @@ public class GameControl {
         {
             Output.INSTANCE.printSeasonHeader(i);
             //TODO: Method to output current fight
+            Fight currentFight = season.getFight(i);
+            List<Playable> pets = currentFight.getPlayables();
+
+            //Grab boh pets
+            Playable pet1 = pets.get(0);
+            Playable pet2 = pets.get(1);
+
+            Output.INSTANCE.printSeasonFightIntro(i, pet1.getPetName(), pet2.getPetName());
+
+            //Logic for doing the fight
             season.getFight(i).playRound(i);
             Playable winner = season.getFight(i).getWinner();
 
-            //Method to update score
+            //Method to update score after the fight
             season.incrementPetScore(winner);
             //TODO: Method to OUTPUT a sorted HashMap with scores
         }
@@ -509,9 +504,7 @@ public class GameControl {
                 break;
             }
 
-
             fight.applyConditionalBonuses();
-
 
             // print skull results / shoot moon predictions
             for (Playable pet : fight.getPlayables()) {
