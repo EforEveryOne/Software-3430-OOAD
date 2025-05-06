@@ -7,6 +7,7 @@ import Pets.Pet;
 import Pets.Playable;
 import Pets.Types.PetTypes;
 import Players.Player;
+import Players.Types.PlayerTypes;
 
 public class Season implements Iterable {
     public final List<Player> players; //List of pets in the Season
@@ -36,7 +37,7 @@ public class Season implements Iterable {
         if(pets.size() % 2 != 0)
         {
             //Add a "Bye" pet
-            pets.add(new Pet("BYE", 142218257, 1, "BYE", PetTypes.POWER));
+            pets.add(new Pet("BYE", 142218257, 1, "BYE", PetTypes.POWER, PlayerTypes.COMPUTER));
         }
 
         System.out.println("\nRound Robin Schedule:");
