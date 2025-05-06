@@ -69,8 +69,9 @@ public enum Output {
     public void printSeasonScoreboard(Map<String, Integer> scoreboard) {
         print("\n=== Current Season Scores === ");
         for(Map.Entry<String, Integer> entry : scoreboard.entrySet()) {
-            print(entry.getKey() + ": " + entry.getValue() + " wins ");
-
+            if(!entry.getKey().equals("BYE")) {
+                print(entry.getKey() + ": " + entry.getValue() + " wins ");
+            }
         }
 
     }
@@ -79,7 +80,10 @@ public enum Output {
     public void printSeasonSummary(Map<String, Integer> nameToWins) {
         print("\n=== Final Season Standings === ");
         for (Map.Entry<String, Integer> entry : nameToWins.entrySet()) {
-            print(entry.getKey() + ": " + entry.getValue() + " match wins ");
+            if (!entry.getKey().equals("BYE")) {
+                print(entry.getKey() + ": " + entry.getValue() + " match wins ");
+
+            }
         }
     }
 
