@@ -212,15 +212,15 @@ public class Pet implements Playable {
             int prediction = AIRandom.INSTANCE.chooseSkill();
 
             switch (prediction) {
-                case 1:
+                case 0:
                     return Skills.ROCK_THROW;
-                case 2:
+                case 1:
                     return Skills.PAPER_CUT;
-                case 3:
+                case 2:
                     return Skills.SCISSORS_POKE;
-                case 4:
+                case 3:
                     return Skills.SHOOT_THE_MOON;
-                case 5:
+                case 4:
                     return Skills.REVERSAL_OF_FORTUNE;
             }
         }
@@ -270,31 +270,31 @@ public class Pet implements Playable {
             while (!skillChosen) {
                 int skillChoice = AIRandom.INSTANCE.chooseSkill();
                 switch (skillChoice) {
-                    case 1:
+                    case 0:
                         if(getSkillRechargeTime(Skills.ROCK_THROW) == 0) {
                             chosenSkill = Skills.ROCK_THROW;
                             skillChosen = true;
                         }
                         break;
-                    case 2:
+                    case 1:
                         if(getSkillRechargeTime(Skills.PAPER_CUT) == 0) {
                             chosenSkill = Skills.PAPER_CUT;
                             skillChosen = true;
                         }
                         break;
-                    case 3:
+                    case 2:
                         if(getSkillRechargeTime(Skills.SCISSORS_POKE) == 0) {
                             chosenSkill = Skills.SCISSORS_POKE;
                             skillChosen = true;
                         }
                         break;
-                    case 4:
+                    case 3:
                         if(getSkillRechargeTime(Skills.SHOOT_THE_MOON) == 0){
                             chosenSkill = Skills.SHOOT_THE_MOON;
                             skillChosen = true;
                         }
                         break;
-                    case 5:
+                    case 4:
                         if(getSkillRechargeTime(Skills.REVERSAL_OF_FORTUNE) == 0){
                             chosenSkill = Skills.REVERSAL_OF_FORTUNE;
                             skillChosen = true;

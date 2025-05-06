@@ -50,13 +50,13 @@ public class PetFactory {
         }
         
 
-        if(choice == 1) {
+        if(choice == 0) {
             return new PowerPet(this.petName, UID, hp, this.playerName, this.playerType);
         }
-        else if(choice == 2) {
+        else if(choice == 1) {
             return new SpeedPet(this.petName, UID, hp, this.playerName, this.playerType);
         }
-        else if(choice == 3) {
+        else if(choice == 2) {
             return new IntelligencePet(this.petName, UID, hp, this.playerName, this.playerType);
         }
         else{

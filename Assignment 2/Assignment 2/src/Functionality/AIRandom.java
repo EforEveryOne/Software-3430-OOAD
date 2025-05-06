@@ -12,10 +12,10 @@ public enum AIRandom {
     private Random randomGen = new Random(7);
 
     public int chooseType(){
-        return randomGen.nextInt(4);
+        return randomGen.nextInt(3);
     }
     public int chooseSkill(){
-        return randomGen.nextInt(6);
+        return randomGen.nextInt(4);
     }
 
 }

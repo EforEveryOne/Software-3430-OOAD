@@ -412,7 +412,8 @@ public class GameControl {
         ArrayList<Fight> fights = new ArrayList<>();
         PetFactory petFactory = new PetFactory();
         PlayerFactory playerFactory = new PlayerFactory();
-        HashMap<Pet,Double> petScoreMap = new HashMap<Pet, Double>();
+        HashMap<String,Integer> playerScores = new HashMap<>();
+
 
         int numberOfPlayers = Input.INSTANCE.getNumberOfPlayers();
 
@@ -453,38 +454,149 @@ public class GameControl {
             players.add(player);
         }
 
+        for(int i = 0; i < players.size(); i++) {
+            playerScores.put(players.get(i).getPlayerName(), 0);
+        }
+
         fights = Season.formRoundRobin(players);
 
         Season mySeason = new Season(players, fights);
-        runSeasonMode(mySeason);
+        runSeasonMode(mySeason,playerScores);
     }
 
-    private void runSeasonMode(Season season) {
+    private void runSeasonMode(Season season,HashMap<String,Integer> playerScores) {
         // TODO when working on rest of game, remember that is comes from here.
         // as you work on the assignment, make sure to confirm it's runnable
         // if lost look at the runBattleMode method.        Main -> GameControl -> Battle -> Fight
         //TODO: Method to output round robin
         //Running the fights
+
+
+        LinkedHashMap<String,Integer> sortedScores = new LinkedHashMap<>();
+
         for(int i = 0; i< season.getNumberOfFights(); i++)
         {
+            int round = 0;
             Output.INSTANCE.printSeasonHeader(i);
             //TODO: Method to output current fight
             Fight currentFight = season.getFight(i);
             List<Playable> pets = currentFight.getPlayables();
 
-            //Grab boh pets
+            //Grab both pets
             Playable pet1 = pets.get(0);
             Playable pet2 = pets.get(1);
 
-            Output.INSTANCE.printSeasonFightIntro(i, pet1.getPetName(), pet2.getPetName());
 
-            //Logic for doing the fight
-            season.getFight(i).playRound(i);
-            Playable winner = season.getFight(i).getWinner();
+            Playable winner = null;
+            if(!(Objects.equals(pet1.getPetName(), "BYE")||Objects.equals(pet2.getPetName(), "BYE"))) {
+                Output.INSTANCE.printSeasonFightIntro(i, ((Pet)pet1).getPetName(), ((Pet)pet2).getPetName());
+                //Logic for doing the fight
+                while (true) {
+                    round++;
+
+                    List<Playable> sorted = new ArrayList<>(currentFight.getPlayables());
+                    sorted.sort((p1, p2) -> Double.compare(p2.getCurrentHp(), p1.getCurrentHp()));
+
+                    printFightStartDetails(sorted);
+
+                    for (Playable pet : currentFight.getPlayables()) {
+                        if (!pet.isAwake()) continue;
+
+                        // is there at least 1 opponent awake?
+                        Playable target = currentFight.getNextPetInList(pet);
+                        if (!target.isAwake()) {
+                            // no point to pick move. Battle is over.
+                            continue;
+                        }
+
+                        if (countAwake(currentFight.getPlayables()) >= 2) {
+                            Output.INSTANCE.printTurnStart(pet.getPetName());
+                            showSkillOptions(pet);
+                            preparePetForTurn(pet, currentFight);
+                        }
+                    }
+
+                    boolean fightEnded = currentFight.playRound(round);
+
+                    if (fightEnded) {
+                        break;
+                    }
+
+                    currentFight.applyConditionalBonuses();
+
+                    // print skull results / shoot moon predictions
+                    for (Playable pet : currentFight.getPlayables()) {
+                        if (!pet.isAwake()) continue;
+                        Output.INSTANCE.printSkillResult(
+                                pet.getPetName(),
+                                currentFight.getPetSkillUsed(pet).toString(),
+                                currentFight.getPetRandomDamage(pet),
+                                currentFight.getPetConditionalDamage(pet),
+                                currentFight.getPetTotalDamageDealt(pet)
+                        );
+
+
+                        if (currentFight.getPetSkillUsed(pet) == Skills.SHOOT_THE_MOON) {
+
+                            Skills predicted = pet.getSkillPrediction();
+                            Playable opponent = currentFight.getNextPetInList(pet);
+                            Skills actual = currentFight.getPetSkillUsed(opponent);
+
+                            // format both
+                            String predictedName = formatSkillName(predicted);
+                            String actualName = formatSkillName(actual);
+
+                            // print prediction result
+                            Output.INSTANCE.printPredictionResult(predictedName, actualName, predicted == actual);
+                        }
+                    }
+                }
+                winner = season.getFight(i).getWinner();
+                Output.INSTANCE.printWinner(String.valueOf(currentFight.getWinner().getPetName()));
+            }
+            else if (Objects.equals(pet1.getPetName(), "BYE")) {
+                Output.INSTANCE.printByeMessage(pet1.getPetName());
+                winner = pet1;
+            }
+            else{
+                Output.INSTANCE.printByeMessage(pet2.getPetName());
+                winner = pet2;
+            }
+
+
+
+
 
             //Method to update score after the fight
             season.incrementPetScore(winner);
             //TODO: Method to OUTPUT a sorted HashMap with scores
+            playerScores.put(winner.getPlayerName(), playerScores.get(winner.getPlayerName()) + 1);
+
+
+            ArrayList<Integer> values = new ArrayList<>();
+            for(Map.Entry<String, Integer> entry : playerScores.entrySet()) {
+                values.add(entry.getValue());
+            }
+            Collections.sort(values);
+            for(int num : values){
+                for(Map.Entry<String, Integer> entry : playerScores.entrySet()) {
+                    if(entry.getValue() == num){
+                        sortedScores.put(entry.getKey(), num);
+                    }
+                }
+            }
+
+            Output.INSTANCE.printSeasonScoreboard(sortedScores);
+
+        }
+
+        Output.INSTANCE.printSeasonSummary(sortedScores);
+
+        if (Input.INSTANCE.playAgain()) {
+            setupGame(); // Restart using manual mode
+        }
+        else {
+            Output.INSTANCE.print("Thanks for playing!");
         }
     }
 

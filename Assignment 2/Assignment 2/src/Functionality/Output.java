@@ -68,9 +68,11 @@ public enum Output {
     // After a match (between two pets that duel), but before moving onto the next match, print the scores.
     public void printSeasonScoreboard(Map<String, Integer> scoreboard) {
         print("\n=== Current Season Scores === ");
-        for (Map.Entry<String, Integer> entry : scoreboard.entrySet()) {
+        for(Map.Entry<String, Integer> entry : scoreboard.entrySet()) {
             print(entry.getKey() + ": " + entry.getValue() + " wins ");
+
         }
+
     }
 
     // This should be the final summary.

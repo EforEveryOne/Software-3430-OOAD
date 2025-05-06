@@ -42,7 +42,8 @@ public class Fight {
     // List is more flexible for API's as opposed to just ArrayList, reduced coupling
     // we'll call the reference playables, but remember it is a list of pets that IMPLEMENT playable (promise behavior).
     public Fight(List<Playable> playables) {
-        this.playables = playables; // is this right?
+        this.playables = new ArrayList<>();
+        this.playables.addAll(playables);
 
         // we need to initialize these lists to avoid indexoutofbounds/NULL stuff
         this.usedSkills = new HashMap<>();
