@@ -63,13 +63,11 @@ public class Battle {
     private final Map<Player, Integer> playerScores = new HashMap<>();
     // mapping player to a score
 
-//    /**
-//     * Battle Constructor
-//     * @param numberOfFights number of fights in the battle
-//     * @param player1 player 1
-//     * @param player2 player 2
-//     */
-//    public Battle(int numberOfFights, Player player1, Player player2)
+    /**
+     * Constructor for battle class
+     * @param numberOfFights number of fights in the battle
+     * @param players all partaking players
+     */
     public Battle(int numberOfFights, List<Player> players) {
         this.numberOfFights = numberOfFights;
         this.players = players;
@@ -208,8 +206,11 @@ public class Battle {
 //        }
 //    }
 
-    // pass winner as an arg
-    // so Fight find a winner, and then we give the winning player matched to the winning pet, a point
+    /**
+     * Method to update the score in the battle by finding the winning pet and adding a point
+     * has logic for cases in which a battle was tied
+     * @param winnerPet the winning pet
+     */
     public void updateScore(Pet winnerPet) {
         if (winnerPet.getPetName().equals("tieFlag")) {
 

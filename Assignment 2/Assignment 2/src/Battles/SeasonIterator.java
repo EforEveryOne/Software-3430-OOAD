@@ -36,6 +36,10 @@ public class SeasonIterator implements Iterator<Fight> {
         return currentRound < numRounds;
     }
 
+    /**
+     * @return returns a fight to be added to the fights list in formRoundRobin, the fight
+     * returned is a 1v1 fight between 2 pets who have not fought yet
+     * */
     @Override
     public Fight next() {
         ArrayList<Playable> fighters = new ArrayList<>();
