@@ -481,6 +481,12 @@ public class GameControl {
             Output.INSTANCE.printSeasonHeader(i);
             //TODO: Method to output current fight
             Fight currentFight = season.getFight(i);
+
+            // so pets don't keep damage between matches.
+            for (Playable p : currentFight.getPlayables()) {
+                p.reset();
+            }
+
             List<Playable> pets = currentFight.getPlayables();
 
             //Grab both pets

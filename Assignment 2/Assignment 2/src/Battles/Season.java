@@ -26,17 +26,36 @@ public class Season implements Iterable<Fight> {
         ArrayList<Fight> fightOrder = new ArrayList<>();
         Iterator<Fight> iterator = iterator();
 
+        int n = players.size();
+        // for the BYE the iterator will add
+        if (n % 2 != 0) n++;
+
+        //  6/2 = 3
+        int matchesPerRound = n / 2;
+        //  6‑1 = 5
+        int totalRounds = n - 1;
+
+
         Output.INSTANCE.print("\nRound Robin Schedule:");
         int roundCounter = 1;
 
-        while (iterator.hasNext()) {
+
+
+        while (roundCounter <= totalRounds && iterator.hasNext()) {
             Output.INSTANCE.print("\nRound " + roundCounter + ":");
-            for (int i = 0; i < players.size() / 2; i++) {
+
+
+            for (int i = 0; i < matchesPerRound && iterator.hasNext(); i++) {
+//            for (int i = 0; i < players.size() / 2; i++) {
                 if (!iterator.hasNext()) {
                     break;
                 }
-
                 Fight fight = iterator.next();
+
+
+
+
+
 
                 String name1 = fight.getPlayables().get(0).getPetName();
                 String name2 = fight.getPlayables().get(1).getPetName();
@@ -58,6 +77,10 @@ public class Season implements Iterable<Fight> {
 
         return fightOrder;
     }
+
+
+
+
     public List<Player> getPlayers() {
         return players;
     }
