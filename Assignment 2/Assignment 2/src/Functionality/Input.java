@@ -159,9 +159,15 @@ public enum Input {
      * prompts player to enter a number to choose pet's type
      * @return integer collected to determine type of pet
      */
+//    public int getPetType() {
+//        return getValidatedInt("Choose pet type (1 = Power, 2 = Speed, 3 = Intelligence): ", 1, 3);
+//    }
+
+    // Change to accommodate current AI setup
     public int getPetType() {
-        return getValidatedInt("Choose pet type (1 = Power, 2 = Speed, 3 = Intelligence): ", 1, 3);
+        return getValidatedInt("Choose pet type (0 = Power, 1 = Speed, 2 = Intelligence): ", 0, 2);
     }
+
 
     // get skill choice for the game: 1 = Rock Throw, 2 = Scissors Poke, 3 = Paper Cut,
     // 4 = Shoot The Moon, 5 = Reversal Of Fortune
