@@ -1,98 +1,63 @@
 package Battles;
 
 import java.util.*;
-import java.util.function.Consumer;
 
 import Functionality.Output;
-import Pets.Pet;
 import Pets.Playable;
-import Pets.Types.PetTypes;
 import Players.Player;
-import Players.Types.PlayerTypes;
 
-public class Season implements Iterable {
+public class Season implements Iterable<Fight> {
     public final List<Player> players; //List of pets in the Season
     public final Map<Playable, Integer> petScore;  //Map to map score values to pets
     public ArrayList<Fight> fights; //Fights for the season
-    public Season(List<Player> players, ArrayList<Fight> fight) {
+    public Season(List<Player> players) {
         this.players = new ArrayList<>();
         this.players.addAll(players);
         this.fights = new ArrayList<>();
-        this.fights.addAll(fight);
         this.petScore = new HashMap<>();
+
         for(Player player : this.players) {
             petScore.put(player.getPet(), 0);
         }
     }
 
     //Method to use iterator to make round robin tournament in the form of a list of fights
-    public static ArrayList<Fight> formRoundRobin(List<Player> players)
-    {
-        ArrayList<Playable> pets = new ArrayList<>();
-
-        for(int i = 0; i < players.size(); i++)
-        {
-            pets.add(players.get(i).getPet());
-        }
-
+    public ArrayList<Fight> formRoundRobin(List<Player> players) {
         ArrayList<Fight> fightOrder = new ArrayList<>();
-        int n = pets.size();
-        int numRounds = n - 1;
-        int numMatchesPerRound = n / 2;
-
-        if(pets.size() % 2 != 0)
-        {
-            //Add a "Bye" pet
-            pets.add(new Pet("BYE", 142218257, 1, "BYE", PetTypes.POWER, PlayerTypes.COMPUTER));
-        }
+        Iterator<Fight> iterator = iterator();
 
         Output.INSTANCE.print("\nRound Robin Schedule:");
-        for(int round = 0; round < numRounds; round++)
-        {
-            Output.INSTANCE.print("\nRound " + (round + 1) + ":");
-            for(int match = 0; match < numMatchesPerRound; match++)
-            {
-                int pet1Index = (round + match) % (n - 1);
-                int pet2Index = (n - 1 - match + round) % (n - 1);
+        int roundCounter = 1;
 
-                if(match == 0)
-                {
-                    pet2Index = n - 1;
+        while (iterator.hasNext()) {
+            Output.INSTANCE.print("\nRound " + roundCounter + ":");
+            for (int i = 0; i < players.size() / 2; i++) {
+                if (!iterator.hasNext()) {
+                    break;
                 }
 
-                Playable pet1 = pets.get(pet1Index);
-                Playable pet2 = pets.get(pet2Index);
+                Fight fight = iterator.next();
 
-                //Makes ArrayList of the 2 pets fighting to make fight object
-                ArrayList<Playable> fighters = new ArrayList<>();
-                fighters.add(pet1);
-                fighters.add(pet2);
+                String name1 = fight.getPlayables().get(0).getPetName();
+                String name2 = fight.getPlayables().get(1).getPetName();
 
-                if(!Objects.equals(pet1.getPetName(), "BYE") && !Objects.equals(pet2.getPetName(), "BYE"))
-                {
-                    fightOrder.add(new Fight(fighters)); //Makes fight object
-                    Output.INSTANCE.print(pet1.getPetName() + " vs " + pet2.getPetName());
+                if (Objects.equals(name1, "BYE")) {
+                    Output.INSTANCE.print(name2 + " has a BYE");
                 }
-                else if (Objects.equals(pet1.getPetName(), "BYE"))
-                {
-                    fightOrder.add(new Fight(fighters));
-                    Output.INSTANCE.print(pet2.getPetName() + " has a BYE");
+                else if (Objects.equals(name2, "BYE")) {
+                    Output.INSTANCE.print(name1 + " has a BYE");
                 }
-                else
-                {
-                    fightOrder.add(new Fight(fighters));
-                    Output.INSTANCE.print(pet1.getPetName() + " has a BYE");
+                else {
+                    Output.INSTANCE.print(name1 + " vs " + name2);
                 }
 
-                //Resets the fighters list so a new list can be made for the next fight
-                fighters.remove(pet1);
-                fighters.remove(pet2);
+                fightOrder.add(fight);
             }
+            roundCounter++;
         }
 
         return fightOrder;
     }
-
     public List<Player> getPlayers() {
         return players;
     }
@@ -109,16 +74,9 @@ public class Season implements Iterable {
             throw new RuntimeException("Winner not found in score HashMap");
         }
     }
-    public int getScore(Playable pet){
-        if(petScore.containsKey(pet)){
-            return petScore.get(pet);
-        }
-        else{
-            throw new RuntimeException("Pet nt found in score HashMap");
-        }
-    }
-    public ArrayList<Fight> getFights() {
-        return fights;
+
+    public void setFights(ArrayList<Fight> newFights) {
+        fights.addAll(newFights);
     }
 
     //Gets a specific fight
@@ -131,17 +89,7 @@ public class Season implements Iterable {
     }
 
     @Override
-    public Iterator iterator() {
-        return null;
-    }
-
-    @Override
-    public void forEach(Consumer action) {
-        Iterable.super.forEach(action);
-    }
-
-    @Override
-    public Spliterator spliterator() {
-        return Iterable.super.spliterator();
+    public Iterator<Fight> iterator() {
+        return new SeasonIterator(players);
     }
 }

@@ -458,9 +458,10 @@ public class GameControl {
             playerScores.put(players.get(i).getPlayerName(), 0);
         }
 
-        fights = Season.formRoundRobin(players);
+        Season mySeason = new Season(players);
+        fights = mySeason.formRoundRobin(players);
+        mySeason.setFights(fights);
 
-        Season mySeason = new Season(players, fights);
         runSeasonMode(mySeason,playerScores);
     }
 
@@ -555,30 +556,28 @@ public class GameControl {
                 Output.INSTANCE.printWinner(String.valueOf(currentFight.getWinner().getPetName()));
             }
             else if (Objects.equals(pet1.getPetName(), "BYE")) {
-                Output.INSTANCE.printByeMessage(pet1.getPetName());
-                winner = pet1;
-            }
-            else{
                 Output.INSTANCE.printByeMessage(pet2.getPetName());
                 winner = pet2;
             }
-
-
-
-
+            else{
+                Output.INSTANCE.printByeMessage(pet1.getPetName());
+                winner = pet1;
+            }
 
             //Method to update score after the fight
             if(winner.equals(currentFight.getTiedBattleFlag())){
                 season.incrementPetScore(pet1);
                 season.incrementPetScore(pet2);
+                playerScores.put(pet1.getPlayerName(), playerScores.get(pet1.getPlayerName()) + 1);
+                playerScores.put(pet2.getPlayerName(), playerScores.get(pet2.getPlayerName()) + 1);
             }
             else {
                 season.incrementPetScore(winner);
+                playerScores.put(winner.getPlayerName(), playerScores.get(winner.getPlayerName()) + 1);
+
             }
 
             //TODO: Method to OUTPUT a sorted HashMap with scores
-            playerScores.put(winner.getPlayerName(), playerScores.get(winner.getPlayerName()) + 1);
-
 
             ArrayList<Integer> values = new ArrayList<>();
             for(Map.Entry<String, Integer> entry : playerScores.entrySet()) {
