@@ -10,6 +10,11 @@ public class Season implements Iterable<Fight> {
     public final List<Player> players; //List of pets in the Season
     public final Map<Playable, Integer> petScore;  //Map to map score values to pets
     public ArrayList<Fight> fights; //Fights for the season
+
+    /**
+     * Constructor for a Season Object
+     * @param players
+     */
     public Season(List<Player> players) {
         this.players = new ArrayList<>();
         this.players.addAll(players);
@@ -21,21 +26,34 @@ public class Season implements Iterable<Fight> {
         }
     }
 
-    //Method to use iterator to make round robin tournament in the form of a list of fights
+    /**
+     * Method to create an ArrayList of Fight objects using the Iterator design pattern that
+     * compose the round robin tournament for season mode
+     * @param players
+     * @return an ArrayList<Fight> that contains a series of fights in which each pet from
+     * each player in the players List fights each other pet from each other player exactly
+     * once, utilizing BYES when needed for an odd amount of players within a tournament
+     */
     public ArrayList<Fight> formRoundRobin(List<Player> players) {
         ArrayList<Fight> fightOrder = new ArrayList<>();
         Iterator<Fight> iterator = iterator();
 
+        int n = players.size();
+        if (n % 2 != 0) {
+            n++; //Adds a round for in case a BYE is needed, which does not exist in the initial players list for the season
+        }
+
+        int matchesPerRound = n / 2; //Players/2 = Total Matches in a round(Each player has a match)
+        int totalRounds = n - 1; //Total rounds needed in a round robin tournament equals the players minus one when accounting for BYE rounds
+
+
         Output.INSTANCE.print("\nRound Robin Schedule:");
         int roundCounter = 1;
 
-        while (iterator.hasNext()) {
+        while (roundCounter <= totalRounds && iterator.hasNext()) {
             Output.INSTANCE.print("\nRound " + roundCounter + ":");
-            for (int i = 0; i < players.size() / 2; i++) {
-                if (!iterator.hasNext()) {
-                    break;
-                }
 
+            for (int i = 0; i < matchesPerRound && iterator.hasNext(); i++) {
                 Fight fight = iterator.next();
 
                 String name1 = fight.getPlayables().get(0).getPetName();
@@ -58,11 +76,19 @@ public class Season implements Iterable<Fight> {
 
         return fightOrder;
     }
+
+    /**
+     * Getter for the players list
+     * @return the list of players in the season
+     */
     public List<Player> getPlayers() {
         return players;
     }
 
-    //Method to increase a players score
+    /**
+     * Method that increases the score of the "winner" pet
+     * @param winner
+     */
     public void incrementPetScore(Playable winner)
     {
         if(petScore.containsKey(winner))
@@ -79,15 +105,28 @@ public class Season implements Iterable<Fight> {
         fights.addAll(newFights);
     }
 
-    //Gets a specific fight
+    /**
+     * Method to get a specific fight in the fights arrayList
+     * @param index
+     * @return the fight in the fight array located at index
+     */
     public Fight getFight(int index) {
         return fights.get(index);
     }
 
+    /**
+     * Method to get the total number of fights in the season
+     * @return the total number of fights in the season
+     */
     public int getNumberOfFights(){
         return fights.size();
     }
 
+    /**
+     * Method to create an iterator object for the iterator pattern
+     * @return creates a SeasonIterator that stores the players from the season for usage
+     * in forming the round robin
+     */
     @Override
     public Iterator<Fight> iterator() {
         return new SeasonIterator(players);
