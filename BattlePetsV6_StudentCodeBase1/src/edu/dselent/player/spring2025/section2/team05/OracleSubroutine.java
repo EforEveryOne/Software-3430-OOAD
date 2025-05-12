@@ -68,20 +68,21 @@ public class OracleSubroutine {
         {
             case POWER:
             {
-                usableSkills.remove(Skills.REVERSAL_OF_FORTUNE);
-                if(lastUsedSkill == Skills.ROCK_THROW)
-                {
-                    usableSkills.remove(Skills.PAPER_CUT);
-                }
-                else if(lastUsedSkill == Skills.PAPER_CUT)
-                {
-                    usableSkills.remove(Skills.SCISSORS_POKE);
-                }
-                else if(lastUsedSkill == Skills.SCISSORS_POKE)
-                {
-                    usableSkills.remove(Skills.ROCK_THROW);
-                }
 
+//                if(lastUsedSkill == Skills.ROCK_THROW)
+//                {
+//                    usableSkills.remove(Skills.PAPER_CUT);
+//                }
+//                else if(lastUsedSkill == Skills.PAPER_CUT)
+//                {
+//                    usableSkills.remove(Skills.SCISSORS_POKE);
+//                }
+//                else if(lastUsedSkill == Skills.SCISSORS_POKE)
+//                {
+//                    usableSkills.remove(Skills.ROCK_THROW);
+//                }
+
+                // rock throw on cooldown so they assume we use paper cut so they use scissors poke
                 if(!usableSkills.contains(Skills.ROCK_THROW))
                 {
                     if(usableSkills.contains(Skills.SCISSORS_POKE))
@@ -129,21 +130,24 @@ public class OracleSubroutine {
                     }
                 }
             }
+
+            // there is a good case that the speed opponent doesnt use shoot the moon vs an int pet
             case SPEED:
             {
+
                 if(ourHP >= 75)
                 {
                     if(usableSkills.contains(Skills.ROCK_THROW))
                     {
                         return Skills.ROCK_THROW;
                     }
-                    else if(ourUsableSkills.contains(Skills.SHOOT_THE_MOON))
+                    else if(usableSkills.contains(Skills.SHOOT_THE_MOON) && ourUsableSkills.contains(Skills.PAPER_CUT))
                     {
                         return Skills.SHOOT_THE_MOON;
                     }
                     else
                     {
-                        int choice = random.nextInt(0,2);
+                        int choice = random.nextInt(0,1);
                         if(choice == 1)
                         {
                             return Skills.SCISSORS_POKE;
@@ -160,9 +164,20 @@ public class OracleSubroutine {
                     {
                         return Skills.SCISSORS_POKE;
                     }
-                    else if()
+                    else if(usableSkills.contains(Skills.SHOOT_THE_MOON) && ourUsableSkills.contains(Skills.ROCK_THROW) )
                     {
-
+                        return Skills.SHOOT_THE_MOON;
+                    }
+                    else{
+                        int choice = random.nextInt(0,1);
+                        if(choice == 1)
+                        {
+                            return Skills.ROCK_THROW;
+                        }
+                        else
+                        {
+                            return Skills.PAPER_CUT;
+                        }
                     }
                 }
                 if(ourHP < 25)
@@ -171,16 +186,28 @@ public class OracleSubroutine {
                     {
                         return Skills.PAPER_CUT;
                     }
-                    else if()
+                    else if(usableSkills.contains(Skills.SHOOT_THE_MOON) && ourUsableSkills.contains(Skills.SCISSORS_POKE))
                     {
-
+                        return Skills.SHOOT_THE_MOON;
+                    }
+                    else{
+                        int choice = random.nextInt(0,1);
+                        if(choice == 1)
+                        {
+                            return Skills.SCISSORS_POKE;
+                        }
+                        else
+                        {
+                            return Skills.ROCK_THROW;
+                        }
                     }
                 }
-                usableSkills.remove(Skills.REVERSAL_OF_FORTUNE);
+
             }
+            // we assume they wont use shoot the moon because bigger risk but punishing vs an INT pet which we are
             case INTELLIGENCE:
             {
-                usableSkills.remove(Skills.REVERSAL_OF_FORTUNE);
+
             }
         }
         return null; //If no skill prediction is made, SHOULD NEVER OCCUR

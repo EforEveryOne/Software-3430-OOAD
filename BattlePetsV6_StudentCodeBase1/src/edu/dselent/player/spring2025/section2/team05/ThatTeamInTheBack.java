@@ -1,9 +1,7 @@
 package edu.dselent.player.spring2025.section2.team05;
 
-import edu.dselent.event.AttackEvent;
-import edu.dselent.event.FightStartEvent;
-import edu.dselent.event.PlayerEventInfo;
-import edu.dselent.event.RoundStartEvent;
+import edu.dselent.event.*;
+import edu.dselent.player.PetInstance;
 import edu.dselent.player.PetTypes;
 import edu.dselent.player.Playable;
 import edu.dselent.player.PlayerTypes;
@@ -15,7 +13,7 @@ import java.util.List;
 
 //Type we are going to use: Intelligence
 
-public class ThatTeamInTheBack implements Playable {
+public class ThatTeamInTheBack extends PetInstance {
 
     //Cooldown ArrayLists
     //0 - ROCK_THROW
@@ -26,116 +24,56 @@ public class ThatTeamInTheBack implements Playable {
     ArrayList<Integer> ourCooldowns;
     ArrayList<Integer> opponentCooldowns;
     public ThatTeamInTheBack(int playableUid, PlayerSettings playerSettings) {
+        super(playableUid, playerSettings);
 
     }
 
+    // construct the AI logic
+
+    // so the idea here that update will be used to build our information list which we will use inside oracle
     @Override
     public void update(Object event) {
+
+
         if(event instanceof FightStartEvent fse){
             List<PlayerEventInfo> myList = fse.getPlayerEventInfoList();
 
-        }
-        else if(event instanceof AttackEvent ase){
 
         }
+
+        else if (event instanceof AttackEvent ase) {
+
+//            ase.getAttackingSkillChoice();
+//            ase.getVictimPlayableUid()
+//            ase.getAttackingSkillChoice();
+
+
+
+        }
+
         else if (event instanceof RoundStartEvent rse) {
 
+
+
+
         }
-    }
 
-    @Override
-    public int getPlayableUid() {
-        return 0;
-    }
 
-    @Override
-    public void setPlayableUid(int playableUid) {
+
 
     }
 
-    @Override
-    public String getPlayerName() {
-        return null;
-    }
 
-    @Override
-    public String getPetName() {
-        return null;
-    }
-
-    @Override
-    public PlayerTypes getPlayerType() {
-        return null;
-    }
-
-    @Override
-    public PetTypes getPetType() {
-        return null;
-    }
-
-    @Override
-    public double getStartingHp() {
-        return 0;
-    }
-
-    @Override
-    public void setCurrentHp(double currentHp) {
-
-    }
-
-    @Override
-    public double getCurrentHp() {
-        return 0;
-    }
-
+    // abstract class method must be implemented/used
     @Override
     public Skills chooseSkill() {
         Skills chosenSkill = null;
+
+        // will use orcle to help determine our skill to use along with other logic
         return chosenSkill;
     }
 
-    @Override
-    public void updateHp(double hp) {
 
-    }
 
-    @Override
-    public void resetHp() {
 
-    }
-
-    @Override
-    public boolean isAwake() {
-        return false;
-    }
-
-    @Override
-    public Skills getSkillPrediction() {
-        return null;
-    }
-
-    @Override
-    public int getSkillRechargeTime(Skills skill) {
-        return 0;
-    }
-
-    @Override
-    public double calculateHpPercent() {
-        return 0;
-    }
-
-    @Override
-    public void reset() {
-        OracleSubroutine.resetSubroutine();
-    }
-
-    @Override
-    public void decrementRechargeTimes() {
-
-    }
-
-    @Override
-    public void setRechargeTime(Skills skill, int rechargeTime) {
-
-    }
 }
