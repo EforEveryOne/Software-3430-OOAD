@@ -74,7 +74,8 @@ public class PlayableInstantiator
 			thePlayable = new DefaultIntelligence(playableUid, playerSettings);
 		} else if (playerType == PlayerTypes.THAT_GROUP_IN_THE_BACK) {
 			thePlayable = new ThatTeamInTheBack(playableUid, playerSettings);
-		} else {
+		}
+		else {
 			// TODO make custom exception
 			throw new RuntimeException("Invalid playerType: " + playerType);
 		}

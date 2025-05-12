@@ -1,83 +1,195 @@
 package edu.dselent.player.spring2025.section2.team05;
-
 import edu.dselent.player.PetTypes;
+import edu.dselent.player.defaultintelligence.PaperCut;
+import edu.dselent.skill.Skill;
 import edu.dselent.skill.Skills;
+
+import java.awt.print.Paper;
+import java.util.ArrayList;
+import java.util.Random;
 
 /*
 Class for calculating what opponent is based on information, uses statics as it just stores information
 without being instantiated
- */
+*/
 
 public class OracleSubroutine {
     static PetTypes opposingPetType = null;
-
-    /*
-    METHOD Idea
-    Utilize an inputting move that is the opponents last used move along with the random and conditional damages
-    of that move and run through the calculations required to verify the type based on the move and damage values
-    returns NULL if no type can be determined from that move. Also, will store an opposing petType in this class.
-    Can use any saved information about the opponent as well.
-     */
-
-    /**
-     *
-     * @param usedSkill skill that the pet controlled by the AI used
-     * @param opponentUsedSkill the skill the opponent used
-     * @param randomDamage the random damage dealt by the opponents skill
-     * @param conditionalDamage the conditional damage dealt by the opponents skill
-     * @return
-     */
-    public static PetTypes predictPowerType(Skills usedSkill, Skills opponentUsedSkill, double randomDamage, double conditionalDamage)
-    {
-        /*
-        Power Pet Predictions
-        Can only predict power pets using the three BASIC skills(Rock Throw, Paper Cut, Scissors Poke)
-
-        Conditional Damage is 5 times the random damage of the skill
-        indicating a power pet used it
-
-        Case Statement with IF conditions checks all possible scenarios of this occuring
-         */
-        switch(opponentUsedSkill)
-        {
-            case ROCK_THROW:
-            {
-                if(usedSkill == Skills.SCISSORS_POKE)
-                {
-                    if(conditionalDamage == randomDamage*5)
-                    {
-                        return PetTypes.POWER;
-                    }
-                }
-            }
-            case SCISSORS_POKE:
-            {
-                if(usedSkill == Skills.PAPER_CUT)
-                {
-                    if(conditionalDamage == randomDamage*5)
-                    {
-                        return PetTypes.POWER;
-                    }
-                }
-            }
-            case PAPER_CUT:
-            {
-                if(usedSkill == Skills.ROCK_THROW)
-                {
-                    if(conditionalDamage == randomDamage*5)
-                    {
-                        return PetTypes.POWER;
-                    }
-                }
-            }
-            return null;
-        }
-
+    static ArrayList<Skills> skillsUsed = new ArrayList<>(); //ArrayList to attempt to think of opponent pattern
+    static Random random = new Random(2005);
     /**
      * Method to predict the opponents skill by using all stored information about the opposing pet
      */
-    public static void predictOpponentSkill()
+    public static Skills predictOpponentSkill(Skills lastUsedSkill, Double ourHP, ArrayList<Integer> ourCooldowns,  ArrayList<Integer> opponentCooldowns)
     {
+        /*
+        ROCK_THROW_Available = 0;
+        PAPER_CUT = 1;
+        SCISSOR_POKE_Available = 2;
+        SHOOT_THE_MOON_Available = 3;
+        REVERSAL_OF_FORTUNE_Available = 4;
+        */
 
+        ArrayList<Skills> usableSkills = new ArrayList<>();
+        usableSkills.add(Skills.ROCK_THROW);
+        usableSkills.add(Skills.PAPER_CUT);
+        usableSkills.add(Skills.SCISSORS_POKE);
+        usableSkills.add(Skills.SHOOT_THE_MOON);
+        usableSkills.add(Skills.REVERSAL_OF_FORTUNE);
+
+        ArrayList<Skills> ourUsableSkills = new ArrayList<>();
+        ourUsableSkills.add(Skills.ROCK_THROW);
+        ourUsableSkills.add(Skills.PAPER_CUT);
+        ourUsableSkills.add(Skills.SCISSORS_POKE);
+        ourUsableSkills.add(Skills.SHOOT_THE_MOON);
+        ourUsableSkills.add(Skills.REVERSAL_OF_FORTUNE);
+
+        //Checks for what opponent moves are on cooldown
+        for(int i = 0; i < usableSkills.size(); i++) {
+            if (opponentCooldowns.get(i) != 0) {
+                usableSkills.remove(i);
+                i--;
+            }
+        }
+
+        for(int i = 0; i < ourUsableSkills.size(); i++) {
+            if (ourCooldowns.get(i) != 0) {
+                ourUsableSkills.remove(i);
+                i--;
+            }
+        }
+
+        if(ourHP < 20 && usableSkills.contains(Skills.SHOOT_THE_MOON))
+        {
+            return Skills.SHOOT_THE_MOON;
+        }
+
+        switch(opposingPetType)
+        {
+            case POWER:
+            {
+                usableSkills.remove(Skills.REVERSAL_OF_FORTUNE);
+                if(lastUsedSkill == Skills.ROCK_THROW)
+                {
+                    usableSkills.remove(Skills.PAPER_CUT);
+                }
+                else if(lastUsedSkill == Skills.PAPER_CUT)
+                {
+                    usableSkills.remove(Skills.SCISSORS_POKE);
+                }
+                else if(lastUsedSkill == Skills.SCISSORS_POKE)
+                {
+                    usableSkills.remove(Skills.ROCK_THROW);
+                }
+
+                if(!usableSkills.contains(Skills.ROCK_THROW))
+                {
+                    if(usableSkills.contains(Skills.SCISSORS_POKE))
+                    {
+                        return Skills.SCISSORS_POKE;
+                    }
+                    else if(usableSkills.contains(Skills.PAPER_CUT))
+                    {
+                        return Skills.PAPER_CUT;
+                    }
+                    else
+                    {
+                        return Skills.SHOOT_THE_MOON;
+                    }
+                }
+
+               if(!usableSkills.contains(Skills.SCISSORS_POKE))
+               {
+                   if(usableSkills.contains(Skills.PAPER_CUT))
+                   {
+                       return Skills.PAPER_CUT;
+                   }
+                   else if(usableSkills.contains(Skills.ROCK_THROW))
+                   {
+                       return Skills.ROCK_THROW;
+                   }
+                   else
+                   {
+                       return Skills.SHOOT_THE_MOON;
+                   }
+               }
+                if(!usableSkills.contains(Skills.PAPER_CUT))
+                {
+                    if(usableSkills.contains(Skills.ROCK_THROW))
+                    {
+                        return Skills.ROCK_THROW;
+                    }
+                    else if(usableSkills.contains(Skills.SCISSORS_POKE))
+                    {
+                        return Skills.SCISSORS_POKE;
+                    }
+                    else
+                    {
+                        return Skills.SHOOT_THE_MOON;
+                    }
+                }
+            }
+            case SPEED:
+            {
+                if(ourHP >= 75)
+                {
+                    if(usableSkills.contains(Skills.ROCK_THROW))
+                    {
+                        return Skills.ROCK_THROW;
+                    }
+                    else if(ourUsableSkills.contains(Skills.SHOOT_THE_MOON))
+                    {
+                        return Skills.SHOOT_THE_MOON;
+                    }
+                    else
+                    {
+                        int choice = random.nextInt(0,2);
+                        if(choice == 1)
+                        {
+                            return Skills.SCISSORS_POKE;
+                        }
+                        else
+                        {
+                            return Skills.PAPER_CUT;
+                        }
+                    }
+                }
+                if(ourHP >= 25 && ourHP < 75)
+                {
+                    if(usableSkills.contains(Skills.SCISSORS_POKE))
+                    {
+                        return Skills.SCISSORS_POKE;
+                    }
+                    else if()
+                    {
+
+                    }
+                }
+                if(ourHP < 25)
+                {
+                    if(usableSkills.contains(Skills.PAPER_CUT))
+                    {
+                        return Skills.PAPER_CUT;
+                    }
+                    else if()
+                    {
+
+                    }
+                }
+                usableSkills.remove(Skills.REVERSAL_OF_FORTUNE);
+            }
+            case INTELLIGENCE:
+            {
+                usableSkills.remove(Skills.REVERSAL_OF_FORTUNE);
+            }
+        }
+        return null; //If no skill prediction is made, SHOULD NEVER OCCUR
+    }
+
+    //Resets this class
+    public static void resetSubroutine()
+    {
+        opposingPetType = null;
+        skillsUsed.clear();
     }
 }
