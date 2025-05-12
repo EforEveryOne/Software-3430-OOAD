@@ -15,7 +15,6 @@ public class ThatTeamInTheBack extends PetInstance {
 
     @Override
     public void update(Object event) {
-
     }
 
     @Override
