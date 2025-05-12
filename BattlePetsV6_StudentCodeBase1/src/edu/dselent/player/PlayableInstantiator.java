@@ -8,6 +8,7 @@ import java.util.List;
 import edu.dselent.player.defaultintelligence.DefaultIntelligence;
 import edu.dselent.player.defaultpower.DefaultPower;
 import edu.dselent.player.defaultspeed.DefaultSpeed;
+import edu.dselent.player.spring2025.section2.team05.ThatTeamInTheBack;
 import edu.dselent.settings.ComputerPlayerSettings;
 import edu.dselent.settings.PlayerSettings;
 
@@ -71,9 +72,9 @@ public class PlayableInstantiator
 		}
 		else if(playerType == PlayerTypes.DEFAULT_INTELLIGENCE) {
 			thePlayable = new DefaultIntelligence(playableUid, playerSettings);
-		}
-		else
-		{
+		} else if (playerType == PlayerTypes.THAT_GROUP_IN_THE_BACK) {
+			thePlayable = new ThatTeamInTheBack(playableUid, playerSettings);
+		} else {
 			// TODO make custom exception
 			throw new RuntimeException("Invalid playerType: " + playerType);
 		}

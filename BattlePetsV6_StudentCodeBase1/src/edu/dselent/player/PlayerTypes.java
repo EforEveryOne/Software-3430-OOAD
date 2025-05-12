@@ -8,7 +8,8 @@ public enum PlayerTypes
 	COMPUTER,
 	DEFAULT_POWER,
 	DEFAULT_SPEED,
-	DEFAULT_INTELLIGENCE;
+	DEFAULT_INTELLIGENCE,
+	THAT_GROUP_IN_THE_BACK;
 	
 	@Override
 	public String toString()
