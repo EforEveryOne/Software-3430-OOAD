@@ -34,18 +34,15 @@ public class ThatTeamInTheBack extends PetInstance {
     @Override
     public void update(Object event) {
 
-
         if(event instanceof FightStartEvent fse){
             List<PlayerEventInfo> myList = fse.getPlayerEventInfoList();
-
-
         }
 
         else if (event instanceof AttackEvent ase) {
 
-//            ase.getAttackingSkillChoice();
-//            ase.getVictimPlayableUid()
-//            ase.getAttackingSkillChoice();
+           ase.getAttackingSkillChoice();
+           ase.getVictimPlayableUid();
+           ase.getAttackingSkillChoice();
 
 
 
@@ -72,8 +69,4 @@ public class ThatTeamInTheBack extends PetInstance {
         // will use orcle to help determine our skill to use along with other logic
         return chosenSkill;
     }
-
-
-
-
 }
