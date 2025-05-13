@@ -177,7 +177,7 @@ public class OracleSubroutine {
                         return Skills.PAPER_CUT;
                     }
                     else {
-                        return Skills.REVERSAL_OF_FORTUNE //SHOULD NEVER OCCUR
+                        return Skills.REVERSAL_OF_FORTUNE; //SHOULD NEVER OCCUR
                     }
                 } else if (!usableSkills.contains(Skills.SCISSORS_POKE)) {
                     if (RockThrowConditionalDamage > PaperCutConditionalDamage && opponentCooldowns.get(0) == 0) {
@@ -187,7 +187,7 @@ public class OracleSubroutine {
                         return Skills.PAPER_CUT;
                     }
                     else {
-                        return Skills.REVERSAL_OF_FORTUNE //SHOULD NEVER OCCUR
+                        return Skills.REVERSAL_OF_FORTUNE; //SHOULD NEVER OCCUR
                     }
                 } else if (!usableSkills.contains(Skills.PAPER_CUT)) {
                     if (RockThrowConditionalDamage > ScissorPokeConditionalDamage && opponentCooldowns.get(0) == 0) {
@@ -197,7 +197,7 @@ public class OracleSubroutine {
                         return Skills.PAPER_CUT;
                     }
                     else {
-                        return Skills.REVERSAL_OF_FORTUNE //SHOULD NEVER OCCUR
+                        return Skills.REVERSAL_OF_FORTUNE; //SHOULD NEVER OCCUR
                     }
                 } else {
                     ArrayList<Double> conditionalDamages = new ArrayList<>();
