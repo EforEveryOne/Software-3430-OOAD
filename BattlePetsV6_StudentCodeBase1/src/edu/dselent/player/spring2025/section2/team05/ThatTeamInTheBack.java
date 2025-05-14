@@ -13,7 +13,7 @@ import java.util.List;
 
 //Type we are going to use: Intelligence
 
-public class ThatTeamInTheBack extends PetInstance {
+public class ThatTeamInTheBack extends PetInstance{
 
     //Cooldown ArrayLists
     //0 - ROCK_THROW
@@ -34,12 +34,15 @@ public class ThatTeamInTheBack extends PetInstance {
     @Override
     public void update(Object event) {
 
-        if(event instanceof FightStartEvent fse){
+        if(event instanceof FightStartEvent){
+            FightStartEvent fse = (FightStartEvent) event;
             List<PlayerEventInfo> myList = fse.getPlayerEventInfoList();
+            myList.addAll(fse.getPlayerEventInfoList());
         }
 
-        else if (event instanceof AttackEvent ase) {
+        else if (event instanceof AttackEvent) {
 
+            AttackEvent ase = (AttackEvent) event;
            ase.getAttackingSkillChoice();
            ase.getVictimPlayableUid();
            ase.getAttackingSkillChoice();
@@ -48,7 +51,8 @@ public class ThatTeamInTheBack extends PetInstance {
 
         }
 
-        else if (event instanceof RoundStartEvent rse) {
+        else if (event instanceof RoundStartEvent) {
+            RoundStartEvent rse = (RoundStartEvent) event;
 
 
 
@@ -68,5 +72,13 @@ public class ThatTeamInTheBack extends PetInstance {
 
         // will use orcle to help determine our skill to use along with other logic
         return chosenSkill;
+    }
+
+
+    //this is where we will use our skill prediction, find a place to store cooldowns with the AI
+    @Override
+    public Skills getSkillPrediction(){
+        Skills prediction = null;
+        return prediction;
     }
 }
