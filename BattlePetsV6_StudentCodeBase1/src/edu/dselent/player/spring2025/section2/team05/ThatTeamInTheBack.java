@@ -3,17 +3,18 @@ package edu.dselent.player.spring2025.section2.team05;
 import edu.dselent.event.*;
 import edu.dselent.player.PetInstance;
 import edu.dselent.player.PetTypes;
-import edu.dselent.player.Playable;
-import edu.dselent.player.PlayerTypes;
 import edu.dselent.settings.PlayerSettings;
 import edu.dselent.skill.Skills;
+import edu.dselent.skill.instances.ShootTheMoonInstance;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-//Type we are going to use: Intelligence
 
-public class ThatTeamInTheBack extends PetInstance{
+//Type we are going to use: Intelligence
+public class ThatTeamInTheBack extends PetInstance {
+
 
     //Cooldown ArrayLists
     //0 - ROCK_THROW
@@ -21,64 +22,118 @@ public class ThatTeamInTheBack extends PetInstance{
     //2 - SCISSOR_POKE
     //3 - SHOOT_THE_MOON
     //4 - REVERSAL_OF_FORTUNE
-    ArrayList<Integer> ourCooldowns;
-    ArrayList<Integer> opponentCooldowns;
+
+    // declare and initialise stuff
+    private final ArrayList<Integer> selfCd = new ArrayList<>(List.of(0,0,0,0,0));
+    private final ArrayList<Integer> opponentCd = new ArrayList<>(List.of(0,0,0,0,0));
+    private int selfUid = -1;
+    private int opponentUid = -1;
+    private PetTypes opponentType = null;
+
+
+
     public ThatTeamInTheBack(int playableUid, PlayerSettings playerSettings) {
         super(playableUid, playerSettings);
 
     }
 
-    // construct the AI logic
-
-    // so the idea here that update will be used to build our information list which we will use inside oracle
+    // so the idea here that update will be used to build our information which we will use inside oraclesubroutine, etc
     @Override
     public void update(Object event) {
 
-        if(event instanceof FightStartEvent){
-            FightStartEvent fse = (FightStartEvent) event;
-            List<PlayerEventInfo> myList = fse.getPlayerEventInfoList();
-            myList.addAll(fse.getPlayerEventInfoList());
-        }
+        if (event instanceof FightStartEvent fightStartEvent) {
 
-        else if (event instanceof AttackEvent) {
+            // figure out our index and the first opponent we’ll face
+            // should be this way so we can fight 1v1 or other game modes
+            for (PlayerEventInfo p : fightStartEvent.getPlayerEventInfoList()) {
+                if (p.getPetName().equals(getPetName())) {
+                    selfUid = p.getPlayableUid();
+                    opponentUid = (selfUid + 1) % fightStartEvent.getPlayerEventInfoList().size();
+                }
 
-            AttackEvent ase = (AttackEvent) event;
-           ase.getAttackingSkillChoice();
-           ase.getVictimPlayableUid();
-           ase.getAttackingSkillChoice();
-
-
-
-        }
-
-        else if (event instanceof RoundStartEvent) {
-            RoundStartEvent rse = (RoundStartEvent) event;
-
-
-
-
+            }
+            opponentType = fightStartEvent.getPlayerEventInfoList().get(opponentUid).getPetType();
+            OracleSubroutine.resetSubroutine();
+            OracleSubroutine.updateOpponentPetType(opponentType);
+            Collections.fill(selfCd, 0);
+            Collections.fill(opponentCd, 0);
         }
 
 
+        else if (event instanceof AttackEvent attackEvent) {
+
+//            attackEvent.getAttackingSkillChoice();
+//            attackEvent.getVictimPlayableUid();
+//            attackEvent.getAttackingSkillChoice();
+
+            // find out who is attacking
+            if (attackEvent.getAttackingPlayableUid() == opponentUid)
+            {
+                stampCooldown(opponentCd, attackEvent.getAttackingSkillChoice());
+            }
+            else if (attackEvent.getAttackingPlayableUid() == selfUid)
+            {
+                stampCooldown(selfCd, attackEvent.getAttackingSkillChoice());
+            }
 
 
+        }
+
+        else if (event instanceof RoundStartEvent roundStartEvent) {
+            tickDown(opponentCd);
+            tickDown(selfCd);
+        }
+    }
+
+    // keep our own track of the cooldowns.
+    private void tickDown(ArrayList<Integer> cd) {
+        for (int i = 0; i < cd.size(); i++) {
+            if (cd.get(i) > 0) cd.set(i, cd.get(i) - 1);
+        }
+    }
+
+    // so ordinal can return the position of an enum constants based on its declaration. 0 based index
+    private void stampCooldown(ArrayList<Integer> cd, Skills skill) {
+        if(skill == Skills.SHOOT_THE_MOON || skill == Skills.REVERSAL_OF_FORTUNE) {
+            //  6 turn CD
+            cd.set(skill.ordinal(), 6);
+        } else {
+            // 1 turn CD
+            cd.set(skill.ordinal(), 1);
+        }
     }
 
 
-    // abstract class method must be implemented/used
+
+
+    // abstract class method must be implemented/used idk why.
     @Override
     public Skills chooseSkill() {
-        Skills chosenSkill = null;
+        // refresh our own cooldowns straight from PetInstance
+        for (Skills s : Skills.values()) {
+            selfCd.set(s.ordinal(), getSkillRechargeTime(s));
+        }
 
-        // will use orcle to help determine our skill to use along with other logic
+        Skills predicted = OracleSubroutine.predictOpponentSkill(getCurrentHp(), selfCd, opponentCd);
+        Skills chosenSkill = OracleSubroutine.getOracleSkillReccomendation(predicted, opponentCd, selfCd);
+
+        // just to be safe but, for testing with implementation -- i think it's fine tho, game ran
+        if (chosenSkill == null || getSkillRechargeTime(chosenSkill) > 0) {
+            for (Skills s : Skills.values())
+                if (getSkillRechargeTime(s) == 0)
+                {
+                    chosenSkill = s;
+                    break;
+                }
+        }
+
+
+        // if we chose shoot the moon, record our prediction
+        // so basically, we also need to tell the game what we predict with shoot the moon.
+        if (chosenSkill == Skills.SHOOT_THE_MOON) {
+            ((ShootTheMoonInstance) getSkillInstanceMap().get(Skills.SHOOT_THE_MOON)).setPredictedSkillEnum(predicted);
+        }
+
         return chosenSkill;
-    }
-
-
-    //this is where we will use our skill prediction, find a place to store cooldowns with the AI
-    @Override
-    public Skills getSkillPrediction(){
-        Skills prediction = null;
-        return prediction;
     }
 }

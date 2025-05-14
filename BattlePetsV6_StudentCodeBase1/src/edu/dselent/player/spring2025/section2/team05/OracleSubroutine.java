@@ -432,82 +432,114 @@ public class OracleSubroutine {
      */
     public static double calculateCoreConditionalMoveDamage(Skills moveOfChoice, ArrayList<Integer> opponentCooldowns)
     {
-        opponentCooldowns.remove(4); //Reversal of Fortune value not used in calculations
+
+        // i am so defeated by these out of bounds but i will try to fix...
+        // so issue was when the method returns to caller, this method reuses the same list instance of paper_cut and scissors_poke
+        // the 2nd time through the method, the list length is 3... and it breaks afaik.
+        // i'm not great with the index stuff, so i just try to avoid removing stuff because of all that.
+        // like you need to do safety checks and consider where things are deleted and what other components of the system expect/require.
+
+        // so basically, the this mutates the list that the caller (our pet) intends to read multiple times.
+        // so i am just refactoring to use ordinal. it plays very nice with enums which the skills are.
 
         double damage = 0;
         switch(moveOfChoice)
         {
-            case ROCK_THROW:
-            {
-                /*
-                Skill Index Key post removal of PAPER_CUT and ROF
-                ROCK_THROW = 0;
-                SCISSOR_POKE = 1;
-                SHOOT_THE_MOON = 2;
-                */
-                opponentCooldowns.remove(1);
-                if(opponentCooldowns.get(0) > 0)
-                {
-                    damage += 2;
-                }
-                if(opponentCooldowns.get(1) > 0)
-                {
-                    damage += 3;
-                }
-                if(opponentCooldowns.get(2) > 0)
-                {
-                    damage += 2;
-                }
+            case ROCK_THROW -> {
+                if (opponentCooldowns.get(Skills.ROCK_THROW.ordinal())       > 0) damage += 2;
+                if (opponentCooldowns.get(Skills.SCISSORS_POKE.ordinal())    > 0) damage += 3;
+                if (opponentCooldowns.get(Skills.SHOOT_THE_MOON.ordinal())   > 0) damage += 2;
             }
-            case PAPER_CUT:
-            {
-                /*
-                Skill Index Key post removal of SCISSOR_POKE and ROF
-                ROCK_THROW = 0;
-                PAPER_CUT = 1;
-                SHOOT_THE_MOON = 2;
-                */
-                opponentCooldowns.remove(2);
-                if(opponentCooldowns.get(0) > 0)
-                {
-                    damage += 3;
-                }
-                if(opponentCooldowns.get(1) > 0)
-                {
-                    damage += 2;
-                }
-                if(opponentCooldowns.get(2) > 0)
-                {
-                    damage += 2;
-                }
+            case PAPER_CUT -> {
+                if (opponentCooldowns.get(Skills.PAPER_CUT.ordinal())        > 0) damage += 2;
+                if (opponentCooldowns.get(Skills.ROCK_THROW.ordinal())       > 0) damage += 3;
+                if (opponentCooldowns.get(Skills.SHOOT_THE_MOON.ordinal())   > 0) damage += 2;
             }
-            case SCISSORS_POKE:
-            {
-                /*
-                Skill Index Key post removal of ROCK_THROW and ROF
-                PAPER_CUT = 0;
-                SCISSOR_POKE = 1;
-                SHOOT_THE_MOON = 2;
-                */
-                opponentCooldowns.remove(0);
-                if(opponentCooldowns.get(0) > 0)
-                {
-                    damage += 3;
-                }
-                if(opponentCooldowns.get(1) > 0)
-                {
-                    damage += 2;
-                }
-                if(opponentCooldowns.get(2) > 0)
-                {
-                    damage += 2;
-                }
+            case SCISSORS_POKE -> {
+                if (opponentCooldowns.get(Skills.SCISSORS_POKE.ordinal())    > 0) damage += 2;
+                if (opponentCooldowns.get(Skills.PAPER_CUT.ordinal())        > 0) damage += 3;
+                if (opponentCooldowns.get(Skills.SHOOT_THE_MOON.ordinal())   > 0) damage += 2;
             }
-            return damage;
         }
-
         return damage;
     }
+
+
+
+//        opponentCooldowns.remove(4); //Reversal of Fortune value not used in calculations
+
+//        {
+//            case ROCK_THROW:
+//            {
+//                /*
+//                Skill Index Key post removal of PAPER_CUT and ROF
+//                ROCK_THROW = 0;
+//                SCISSOR_POKE = 1;
+//                SHOOT_THE_MOON = 2;
+//                */
+//                opponentCooldowns.remove(1);
+//                if(opponentCooldowns.get(0) > 0)
+//                {
+//                    damage += 2;
+//                }
+//                if(opponentCooldowns.get(1) > 0)
+//                {
+//                    damage += 3;
+//                }
+//                if(opponentCooldowns.get(2) > 0)
+//                {
+//                    damage += 2;
+//                }
+//            }
+//            case PAPER_CUT:
+//            {
+//                /*
+//                Skill Index Key post removal of SCISSOR_POKE and ROF
+//                ROCK_THROW = 0;
+//                PAPER_CUT = 1;
+//                SHOOT_THE_MOON = 2;
+//                */
+//                opponentCooldowns.remove(2);
+//                if(opponentCooldowns.get(0) > 0)
+//                {
+//                    damage += 3;
+//                }
+//                if(opponentCooldowns.get(1) > 0)
+//                {
+//                    damage += 2;
+//                }
+//                if(opponentCooldowns.get(2) > 0)
+//                {
+//                    damage += 2;
+//                }
+//            }
+//            case SCISSORS_POKE:
+//            {
+//                /*
+//                Skill Index Key post removal of ROCK_THROW and ROF
+//                PAPER_CUT = 0;
+//                SCISSOR_POKE = 1;
+//                SHOOT_THE_MOON = 2;
+//                */
+//                opponentCooldowns.remove(0);
+//                if(opponentCooldowns.get(0) > 0)
+//                {
+//                    damage += 3;
+//                }
+//                if(opponentCooldowns.get(1) > 0)
+//                {
+//                    damage += 2;
+//                }
+//                if(opponentCooldowns.get(2) > 0)
+//                {
+//                    damage += 2;
+//                }
+//            }
+//            return damage;
+//        }
+
+    //        return damage;
+//    }
     public static void updateOpponentPetType(PetTypes type)
     {
         opposingPetType = type;
