@@ -1,10 +1,7 @@
 package edu.dselent.player.spring2025.section2.team05;
 import edu.dselent.player.PetTypes;
-import edu.dselent.player.defaultintelligence.PaperCut;
-import edu.dselent.skill.Skill;
 import edu.dselent.skill.Skills;
 
-import java.awt.print.Paper;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -276,7 +273,7 @@ public class OracleSubroutine {
      * @param ourCooldowns cooldowns of our moves
      * @return
      */
-    public static Skills getOracleSkillReccomendation(Double ourHP, Skills predictedSkill, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns)
+    public static Skills getOracleSkillRecommendation(Double ourHP, Skills predictedSkill, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns)
     {
         /*
         Skill Index Key
@@ -287,7 +284,7 @@ public class OracleSubroutine {
         REVERSAL_OF_FORTUNE_Available = 4;
         */
 
-        Skills reccomendation = null;
+        Skills recommendation = null;
         double RockThrowConditionalDamage = OracleSubroutine.calculateCoreConditionalMoveDamage(Skills.ROCK_THROW, opponentCooldowns);
         double ScissorPokeConditionalDamage = OracleSubroutine.calculateCoreConditionalMoveDamage(Skills.SCISSORS_POKE, opponentCooldowns);
         double PaperCutConditionalDamage =  OracleSubroutine.calculateCoreConditionalMoveDamage(Skills.PAPER_CUT, opponentCooldowns);
@@ -298,31 +295,31 @@ public class OracleSubroutine {
                 if(predictedSkill == Skills.ROCK_THROW) {
                     if(RockThrowConditionalDamage > PaperCutConditionalDamage && ourCooldowns.get(0) == 0)
                     {
-                        reccomendation = Skills.ROCK_THROW;
+                        recommendation = Skills.ROCK_THROW;
                     }
                     else
                     {
-                        reccomendation = Skills.PAPER_CUT;
+                        recommendation = Skills.PAPER_CUT;
                     }
                 }
-                else if (predictedSkill == Skills.PAPER_CUT && ourCooldowns.get(1) == 0) {
-                    if(ScissorPokeConditionalDamage > PaperCutConditionalDamage)
+                else if (predictedSkill == Skills.PAPER_CUT) {
+                    if(ScissorPokeConditionalDamage > PaperCutConditionalDamage  && ourCooldowns.get(1) == 0)
                     {
-                        reccomendation = Skills.SCISSORS_POKE;
+                        recommendation = Skills.SCISSORS_POKE;
                     }
                     else
                     {
-                        reccomendation = Skills.PAPER_CUT;
+                        recommendation = Skills.PAPER_CUT;
                     }
                 }
                 else if(predictedSkill == Skills.SCISSORS_POKE && ourCooldowns.get(2) == 0) {
                     if(ScissorPokeConditionalDamage > RockThrowConditionalDamage)
                     {
-                        reccomendation = Skills.SCISSORS_POKE;
+                        recommendation = Skills.SCISSORS_POKE;
                     }
                     else
                     {
-                        reccomendation = Skills.ROCK_THROW;
+                        recommendation = Skills.ROCK_THROW;
                     }
                 }
                  /*
@@ -360,17 +357,17 @@ public class OracleSubroutine {
                         {
                             if(ourCooldowns.get(0) == 0)
                             {
-                                reccomendation = Skills.ROCK_THROW;
+                                recommendation = Skills.ROCK_THROW;
                             }
                             else
                             {
                                 if(ScissorPokeConditionalDamage > PaperCutConditionalDamage)
                                 {
-                                    reccomendation = Skills.SCISSORS_POKE;
+                                    recommendation = Skills.SCISSORS_POKE;
                                 }
                                 else
                                 {
-                                    reccomendation = Skills.PAPER_CUT;
+                                    recommendation = Skills.PAPER_CUT;
                                 }
                             }
                         }
@@ -378,17 +375,17 @@ public class OracleSubroutine {
                         {
                             if(ourCooldowns.get(1) == 0)
                             {
-                                reccomendation = Skills.PAPER_CUT;
+                                recommendation = Skills.PAPER_CUT;
                             }
                             else
                             {
                                 if(RockThrowConditionalDamage > PaperCutConditionalDamage)
                                 {
-                                    reccomendation = Skills.ROCK_THROW;
+                                    recommendation = Skills.ROCK_THROW;
                                 }
                                 else
                                 {
-                                    reccomendation = Skills.PAPER_CUT;
+                                    recommendation = Skills.PAPER_CUT;
                                 }
                             }
                         }
@@ -396,17 +393,17 @@ public class OracleSubroutine {
                         {
                             if(ourCooldowns.get(2) == 0)
                             {
-                                reccomendation = Skills.SCISSORS_POKE;
+                                recommendation = Skills.SCISSORS_POKE;
                             }
                             else
                             {
                                 if(RockThrowConditionalDamage > PaperCutConditionalDamage)
                                 {
-                                    reccomendation = Skills.ROCK_THROW;
+                                    recommendation = Skills.ROCK_THROW;
                                 }
                                 else
                                 {
-                                    reccomendation = Skills.PAPER_CUT;
+                                    recommendation = Skills.PAPER_CUT;
                                 }
                             }
                         }
@@ -428,7 +425,7 @@ public class OracleSubroutine {
             }
         }
 
-        return reccomendation;
+        return recommendation;
     }
 
 
@@ -598,19 +595,19 @@ public class OracleSubroutine {
         switch(moveOfChoice)
         {
             case ROCK_THROW -> {
-                if (opponentCooldowns.get(Skills.ROCK_THROW.ordinal())       > 0) damage += 2;
                 if (opponentCooldowns.get(Skills.SCISSORS_POKE.ordinal())    > 0) damage += 3;
-                if (opponentCooldowns.get(Skills.SHOOT_THE_MOON.ordinal())   > 0) damage += 2;
+                else if (opponentCooldowns.get(Skills.ROCK_THROW.ordinal())       > 0) damage += 2;
+                else if (opponentCooldowns.get(Skills.SHOOT_THE_MOON.ordinal())   > 0) damage += 2;
             }
             case PAPER_CUT -> {
-                if (opponentCooldowns.get(Skills.PAPER_CUT.ordinal())        > 0) damage += 2;
                 if (opponentCooldowns.get(Skills.ROCK_THROW.ordinal())       > 0) damage += 3;
-                if (opponentCooldowns.get(Skills.SHOOT_THE_MOON.ordinal())   > 0) damage += 2;
+                else if (opponentCooldowns.get(Skills.PAPER_CUT.ordinal())        > 0) damage += 2;
+                else if (opponentCooldowns.get(Skills.SHOOT_THE_MOON.ordinal())   > 0) damage += 2;
             }
             case SCISSORS_POKE -> {
-                if (opponentCooldowns.get(Skills.SCISSORS_POKE.ordinal())    > 0) damage += 2;
                 if (opponentCooldowns.get(Skills.PAPER_CUT.ordinal())        > 0) damage += 3;
-                if (opponentCooldowns.get(Skills.SHOOT_THE_MOON.ordinal())   > 0) damage += 2;
+                else if (opponentCooldowns.get(Skills.SCISSORS_POKE.ordinal())    > 0) damage += 2;
+                else if (opponentCooldowns.get(Skills.SHOOT_THE_MOON.ordinal())   > 0) damage += 2;
             }
         }
         return damage;
