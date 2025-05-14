@@ -6,6 +6,7 @@ import edu.dselent.skill.Skills;
 
 import java.awt.print.Paper;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /*
@@ -275,7 +276,7 @@ public class OracleSubroutine {
      * @param ourCooldowns cooldowns of our moves
      * @return
      */
-    public static Skills getOracleSkillReccomendation(Skills predictedSkill, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns)
+    public static Skills getOracleSkillReccomendation(Double ourHP, Skills predictedSkill, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns)
     {
         /*
         Skill Index Key
@@ -418,12 +419,163 @@ public class OracleSubroutine {
             }
             case SPEED:
             {
+                // logic for VS default speed pet.
+                // idk about you guys but much easier for me to follow the logic being outside the cases.
+                // also allows for easier bug fixing with methods instead of hardcoded logic built into cases.
+                return chooseVsSpeed(ourHP, opponentCooldowns, ourCooldowns);
+
 
             }
         }
 
         return reccomendation;
     }
+
+
+
+
+
+
+
+    // currently like 68% WR. More than enough.
+    //===============VS SPEED========== stuff
+    // ideally core skill beats the other
+    private static Skills counterCore(Skills skill) {
+        if (skill == Skills.ROCK_THROW)
+            // paper beats rock
+            return Skills.PAPER_CUT;
+
+        if (skill == Skills.PAPER_CUT)
+            // scissors beat paper
+            return Skills.SCISSORS_POKE;
+
+        if (skill == Skills.SCISSORS_POKE)
+            // rock beats scissors
+            return Skills.ROCK_THROW;
+
+        // fallback
+        return Skills.ROCK_THROW;
+    }
+
+    // what defaultspeed is probably doing next -- idk about what player speed pets will do
+    private static Skills predictSpeed(double ourHp, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns)
+    {
+        // stm = shoot the moon
+        boolean theirStmReady = opponentCooldowns.get(Skills.SHOOT_THE_MOON.ordinal()) == 0;
+
+        int ourSkillsOnCd = 0;
+        for (int cd : ourCooldowns) {
+            if (cd > 0) { ourSkillsOnCd++; }
+        }
+
+        // defaultspeed condition, stm ready and we have skills on cd or round 1
+        // so they have 50/50 chance to hit it, very reasonable for them i think
+        if (theirStmReady && (ourSkillsOnCd >= 3 || ourHp == 100.0)) {
+            return Skills.SHOOT_THE_MOON;
+        }
+
+        // otherwise base off our hp for their bonuses
+        if (ourHp >= 75.0) {
+            // their hp high  ---> ROCK_THROW bias
+            return Skills.ROCK_THROW;
+        }
+        if (ourHp > 25.0) {
+            // their mid hp ---> SCISSORS_POKE bias
+            return Skills.SCISSORS_POKE;
+        }
+        // their low hp ---> PAPER_CUT bias
+        return Skills.PAPER_CUT;
+    }
+
+
+    // our move choices vs default speed
+    private static Skills chooseVsSpeed(double ourHp, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns)
+    {
+        Skills opponentLikelyMove = predictSpeed(ourHp, opponentCooldowns, ourCooldowns);
+
+        // opp trys to shoot the moon
+        if (opponentLikelyMove == Skills.SHOOT_THE_MOON) {
+
+            // metagame what they will think sort of thing... but's the default speed so not very meta
+            Skills theyWillPredict;
+
+            int cdRock = ourCooldowns.get(Skills.ROCK_THROW.ordinal());
+            int cdScissors = ourCooldowns.get(Skills.SCISSORS_POKE.ordinal());
+            int cdPaper = ourCooldowns.get(Skills.PAPER_CUT.ordinal());
+
+            if (cdRock == 0 && cdScissors == 0 && cdPaper == 0) {
+                // they guess ROCK_THROW when our cores are not on cd
+                theyWillPredict = Skills.ROCK_THROW;
+            } else if (cdRock > 0) {
+
+                // they guess the first core that IS on cd
+                theyWillPredict = Skills.PAPER_CUT;
+
+            } else if (cdScissors > 0) {
+                theyWillPredict = Skills.ROCK_THROW;
+            } else {
+                // last choice
+                theyWillPredict = Skills.SCISSORS_POKE;
+            }
+
+            // now we pick a core skill that doesnt match that
+            if (theyWillPredict == Skills.ROCK_THROW && cdScissors == 0) {
+                return Skills.SCISSORS_POKE;
+            }
+            if (theyWillPredict == Skills.PAPER_CUT  && cdRock == 0) {
+                return Skills.ROCK_THROW;
+            }
+            //default
+            return Skills.PAPER_CUT;
+        }
+
+        // other case, core skills
+        Skills counterMove = counterCore(opponentLikelyMove);
+
+        // if a counter is off cooldown use it
+        if (ourCooldowns.get(counterMove.ordinal()) == 0) {
+            return counterMove;
+        }
+
+        //shoot the moon attempt from OUR pet
+        boolean ourStmReady = ourCooldowns.get(Skills.SHOOT_THE_MOON.ordinal()) == 0;
+        if (ourStmReady) {
+            /* favour STM 70 % of the time if our chosen counter is on cd */
+            double roll = Math.random();
+            if (roll < 0.70) {
+                // chooseSkill() will record the prediction inside ThatTeamInTheBack.java
+                return Skills.SHOOT_THE_MOON;
+            }
+        }
+
+        // find the first core skill that is not on cd
+        for (Skills core : List.of(Skills.ROCK_THROW,
+                Skills.SCISSORS_POKE,
+                Skills.PAPER_CUT)) {
+            if (ourCooldowns.get(core.ordinal()) == 0) {
+                return core;
+            }
+        }
+        // ROF
+        return Skills.REVERSAL_OF_FORTUNE;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /**
      * Returns the ConditionalDamage of a move for an INT pet(Our pet type) based on opponents cooldowns pulled from main class

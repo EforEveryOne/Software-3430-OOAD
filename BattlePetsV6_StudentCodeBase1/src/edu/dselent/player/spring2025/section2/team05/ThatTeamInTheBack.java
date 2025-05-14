@@ -23,6 +23,7 @@ public class ThatTeamInTheBack extends PetInstance {
     //3 - SHOOT_THE_MOON
     //4 - REVERSAL_OF_FORTUNE
 
+
     // declare and initialise stuff
     private final ArrayList<Integer> selfCd = new ArrayList<>(List.of(0,0,0,0,0));
     private final ArrayList<Integer> opponentCd = new ArrayList<>(List.of(0,0,0,0,0));
@@ -115,7 +116,7 @@ public class ThatTeamInTheBack extends PetInstance {
         }
 
         Skills predicted = OracleSubroutine.predictOpponentSkill(getCurrentHp(), selfCd, opponentCd);
-        Skills chosenSkill = OracleSubroutine.getOracleSkillReccomendation(predicted, opponentCd, selfCd);
+        Skills chosenSkill = OracleSubroutine.getOracleSkillReccomendation(getCurrentHp(), predicted, opponentCd, selfCd);
 
         // just to be safe but, for testing with implementation -- i think it's fine tho, game ran
         if (chosenSkill == null || getSkillRechargeTime(chosenSkill) > 0) {
