@@ -413,6 +413,8 @@ public class OracleSubroutine {
             case INTELLIGENCE:
             {
 
+                return chooseVsIntelligence(ourHP, opponentCooldowns, ourCooldowns);
+
             }
             case SPEED:
             {
@@ -482,6 +484,38 @@ public class OracleSubroutine {
         }
         // their low hp ---> PAPER_CUT bias
         return Skills.PAPER_CUT;
+    }
+
+    private static Skills predictIntelligence(double ourHp, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns){
+
+        Skills chosenSkill = null;
+        if(ourCooldowns.get(Skills.SCISSORS_POKE.ordinal()) != 0 && opponentCooldowns.get(Skills.ROCK_THROW.ordinal()) == 0){
+            chosenSkill = Skills.ROCK_THROW;
+
+        } else if (ourCooldowns.get(Skills.PAPER_CUT.ordinal()) != 0 && opponentCooldowns.get(Skills.SCISSORS_POKE.ordinal()) == 0) {
+            chosenSkill = Skills.SCISSORS_POKE;
+
+        }
+        else if (ourCooldowns.get(Skills.ROCK_THROW.ordinal()) != 0 && opponentCooldowns.get(Skills.PAPER_CUT.ordinal()) == 0) {
+            chosenSkill = Skills.PAPER_CUT;
+
+        }
+        else if(ourCooldowns.get(Skills.SHOOT_THE_MOON.ordinal()) != 0){
+            if(ourCooldowns.get(Skills.SCISSORS_POKE.ordinal()) !=0 && opponentCooldowns.get(Skills.SCISSORS_POKE.ordinal()) == 0){
+                chosenSkill = Skills.SCISSORS_POKE;
+            }
+            else if(ourCooldowns.get(Skills.PAPER_CUT.ordinal()) != 0 && opponentCooldowns.get(Skills.PAPER_CUT.ordinal()) == 0){
+                chosenSkill = Skills.PAPER_CUT;
+            }
+            else if(ourCooldowns.get(Skills.ROCK_THROW.ordinal()) != 0 && opponentCooldowns.get(Skills.ROCK_THROW.ordinal()) == 0){
+                chosenSkill = Skills.ROCK_THROW;
+            }
+        }
+        else if(opponentCooldowns.get(Skills.REVERSAL_OF_FORTUNE.ordinal()) == 0){
+            chosenSkill = Skills.REVERSAL_OF_FORTUNE;
+        }
+        return chosenSkill;
+
     }
 
 
@@ -554,6 +588,29 @@ public class OracleSubroutine {
             }
         }
         // ROF
+        return Skills.REVERSAL_OF_FORTUNE;
+    }
+
+    private static Skills chooseVsIntelligence(double ourHp, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns){
+        Skills opponentLikelyMove = predictIntelligence(ourHp, opponentCooldowns, ourCooldowns);
+
+        // other case, core skills
+        Skills counterMove = counterCore(opponentLikelyMove);
+
+        // if a counter is off cooldown use it
+        if (ourCooldowns.get(counterMove.ordinal()) == 0) {
+            return counterMove;
+        }
+
+        // find the first core skill that is not on cd
+        for (Skills core : List.of(Skills.ROCK_THROW,
+                Skills.SCISSORS_POKE,
+                Skills.PAPER_CUT)) {
+            if (ourCooldowns.get(core.ordinal()) == 0) {
+                return core;
+            }
+        }
+
         return Skills.REVERSAL_OF_FORTUNE;
     }
 
