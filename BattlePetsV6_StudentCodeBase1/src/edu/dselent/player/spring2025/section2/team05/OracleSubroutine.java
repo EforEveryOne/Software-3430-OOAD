@@ -318,7 +318,7 @@ public class OracleSubroutine {
         {
             case POWER:
             {
-//                return chooseVsPower(ourHP, opponentCooldowns, ourCooldowns);
+               return chooseVsPower(ourHP, opponentCooldowns, ourCooldowns);
 //                if(predictedSkill == Skills.ROCK_THROW) {
 //                    if(RockThrowConditionalDamage > PaperCutConditionalDamage && ourCooldowns.get(0) == 0)
 //                    {
@@ -436,7 +436,7 @@ public class OracleSubroutine {
 //                        }
 //                    }
 //                }
-
+//
             }
             case INTELLIGENCE:
             {
