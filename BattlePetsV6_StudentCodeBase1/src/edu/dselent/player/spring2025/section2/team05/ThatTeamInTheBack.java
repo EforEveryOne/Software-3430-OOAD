@@ -30,6 +30,8 @@ public class ThatTeamInTheBack extends PetInstance {
     private int selfUid = -1;
     private int opponentUid = -1;
     private PetTypes opponentType = null;
+    private int ourHp = 100;
+    private int opponentHp = 100;
 
 
 
@@ -117,6 +119,7 @@ public class ThatTeamInTheBack extends PetInstance {
 
         Skills predicted = OracleSubroutine.predictOpponentSkill(getCurrentHp(), selfCd, opponentCd);
         Skills chosenSkill = OracleSubroutine.getOracleSkillRecommendation(getCurrentHp(), predicted, opponentCd, selfCd);
+
 
         // just to be safe but, for testing with implementation -- i think it's fine tho, game ran
         if (chosenSkill == null || getSkillRechargeTime(chosenSkill) > 0) {

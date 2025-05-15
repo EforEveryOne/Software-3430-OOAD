@@ -292,123 +292,125 @@ public class OracleSubroutine {
         {
             case POWER:
             {
-                if(predictedSkill == Skills.ROCK_THROW) {
-                    if(RockThrowConditionalDamage > PaperCutConditionalDamage && ourCooldowns.get(0) == 0)
-                    {
-                        recommendation = Skills.ROCK_THROW;
-                    }
-                    else
-                    {
-                        recommendation = Skills.PAPER_CUT;
-                    }
-                }
-                else if (predictedSkill == Skills.PAPER_CUT) {
-                    if(ScissorPokeConditionalDamage > PaperCutConditionalDamage  && ourCooldowns.get(1) == 0)
-                    {
-                        recommendation = Skills.SCISSORS_POKE;
-                    }
-                    else
-                    {
-                        recommendation = Skills.PAPER_CUT;
-                    }
-                }
-                else if(predictedSkill == Skills.SCISSORS_POKE && ourCooldowns.get(2) == 0) {
-                    if(ScissorPokeConditionalDamage > RockThrowConditionalDamage)
-                    {
-                        recommendation = Skills.SCISSORS_POKE;
-                    }
-                    else
-                    {
-                        recommendation = Skills.ROCK_THROW;
-                    }
-                }
+//                return chooseVsPower(ourHP, opponentCooldowns, ourCooldowns);
+//                if(predictedSkill == Skills.ROCK_THROW) {
+//                    if(RockThrowConditionalDamage > PaperCutConditionalDamage && ourCooldowns.get(0) == 0)
+//                    {
+//                        return Skills.ROCK_THROW;
+//                    }
+//                    else
+//                    {
+//                        return Skills.PAPER_CUT;
+//                    }
+//                }
+//                else if (predictedSkill == Skills.PAPER_CUT) {
+//                    if(ScissorPokeConditionalDamage > PaperCutConditionalDamage  && ourCooldowns.get(1) == 0)
+//                    {
+//                        return Skills.SCISSORS_POKE;
+//                    }
+//                    else
+//                    {
+//                        return Skills.PAPER_CUT;
+//                    }
+//                }
+//                else if(predictedSkill == Skills.SCISSORS_POKE && ourCooldowns.get(2) == 0) {
+//                    if(ScissorPokeConditionalDamage > RockThrowConditionalDamage)
+//                    {
+//                        return Skills.SCISSORS_POKE;
+//                    }
+//                    else
+//                    {
+//                        return Skills.ROCK_THROW;
+//                    }
+//                }
                  /*
                     Shoot the Moon and Reversal of Fortune do not impact predicting against a POWER
                     type opponent
                  */
-                else {
-                    ArrayList<Double> conditionalDamages = new ArrayList<>();
+//                else {
+//                    ArrayList<Double> conditionalDamages = new ArrayList<>();
+//
+//                    conditionalDamages.add(RockThrowConditionalDamage);
+//                    conditionalDamages.add(ScissorPokeConditionalDamage);
+//                    conditionalDamages.add(PaperCutConditionalDamage);
+//
+//                    int maxIndex = -1;
+//                    double maxValue = 0;
+//
+//                    //Searches for highest damage move
+//                    for(int i = 0; i < 2; i++)
+//                    {
+//                        if(conditionalDamages.get(i) > maxValue)
+//                        {
+//                            maxIndex = i;
+//                            maxValue = conditionalDamages.get(i);
+//                        }
+//                    }
+//
+//                    if(maxIndex == -1)
+//                    {
+//                        maxIndex = 0;
+//                    }
+//
+//                    switch(maxIndex)
+//                    {
+//                        case(0):
+//                        {
+//                            if(ourCooldowns.get(0) == 0)
+//                            {
+//                                return Skills.ROCK_THROW;
+//                            }
+//                            else
+//                            {
+//                                if(ScissorPokeConditionalDamage > PaperCutConditionalDamage)
+//                                {
+//                                    return Skills.SCISSORS_POKE;
+//                                }
+//                                else
+//                                {
+//                                    return Skills.PAPER_CUT;
+//                                }
+//                            }
+//                        }
+//                        case(1):
+//                        {
+//                            if(ourCooldowns.get(1) == 0)
+//                            {
+//                                return Skills.PAPER_CUT;
+//                            }
+//                            else
+//                            {
+//                                if(RockThrowConditionalDamage > PaperCutConditionalDamage)
+//                                {
+//                                    return Skills.ROCK_THROW;
+//                                }
+//                                else
+//                                {
+//                                    return Skills.PAPER_CUT;
+//                                }
+//                            }
+//                        }
+//                        case(2):
+//                        {
+//                            if(ourCooldowns.get(2) == 0)
+//                            {
+//                                return Skills.SCISSORS_POKE;
+//                            }
+//                            else
+//                            {
+//                                if(RockThrowConditionalDamage > PaperCutConditionalDamage)
+//                                {
+//                                    return Skills.ROCK_THROW;
+//                                }
+//                                else
+//                                {
+//                                    return Skills.PAPER_CUT;
+//                                }
+//                            }
+//                        }
+//                    }
+//                }
 
-                    conditionalDamages.add(RockThrowConditionalDamage);
-                    conditionalDamages.add(ScissorPokeConditionalDamage);
-                    conditionalDamages.add(PaperCutConditionalDamage);
-
-                    int maxIndex = -1;
-                    double maxValue = 0;
-
-                    //Searches for highest damage move
-                    for(int i = 0; i < 2; i++)
-                    {
-                        if(conditionalDamages.get(i) > maxValue)
-                        {
-                            maxIndex = i;
-                            maxValue = conditionalDamages.get(i);
-                        }
-                    }
-
-                    if(maxIndex == -1)
-                    {
-                        maxIndex = 0;
-                    }
-
-                    switch(maxIndex)
-                    {
-                        case(0):
-                        {
-                            if(ourCooldowns.get(0) == 0)
-                            {
-                                recommendation = Skills.ROCK_THROW;
-                            }
-                            else
-                            {
-                                if(ScissorPokeConditionalDamage > PaperCutConditionalDamage)
-                                {
-                                    recommendation = Skills.SCISSORS_POKE;
-                                }
-                                else
-                                {
-                                    recommendation = Skills.PAPER_CUT;
-                                }
-                            }
-                        }
-                        case(1):
-                        {
-                            if(ourCooldowns.get(1) == 0)
-                            {
-                                recommendation = Skills.PAPER_CUT;
-                            }
-                            else
-                            {
-                                if(RockThrowConditionalDamage > PaperCutConditionalDamage)
-                                {
-                                    recommendation = Skills.ROCK_THROW;
-                                }
-                                else
-                                {
-                                    recommendation = Skills.PAPER_CUT;
-                                }
-                            }
-                        }
-                        case(2):
-                        {
-                            if(ourCooldowns.get(2) == 0)
-                            {
-                                recommendation = Skills.SCISSORS_POKE;
-                            }
-                            else
-                            {
-                                if(RockThrowConditionalDamage > PaperCutConditionalDamage)
-                                {
-                                    recommendation = Skills.ROCK_THROW;
-                                }
-                                else
-                                {
-                                    recommendation = Skills.PAPER_CUT;
-                                }
-                            }
-                        }
-                    }
-                }
             }
             case INTELLIGENCE:
             {
@@ -427,9 +429,8 @@ public class OracleSubroutine {
             }
         }
 
-        return recommendation;
+        return null;
     }
-
 
 
 
@@ -455,6 +456,7 @@ public class OracleSubroutine {
         // fallback
         return Skills.ROCK_THROW;
     }
+
 
     // what defaultspeed is probably doing next -- idk about what player speed pets will do
     private static Skills predictSpeed(double ourHp, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns)
@@ -516,6 +518,35 @@ public class OracleSubroutine {
         }
         return chosenSkill;
 
+    }
+
+    private static Skills chooseVsPower(double ourhp, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns){
+        Skills chosenSkill = null;
+        if(opponentCooldowns.get(Skills.ROCK_THROW.ordinal()) != 0){
+            if(ourCooldowns.get(Skills.PAPER_CUT.ordinal())==0){
+               chosenSkill = Skills.PAPER_CUT;
+            }
+            else if(ourCooldowns.get(Skills.ROCK_THROW.ordinal()) == 0){
+                chosenSkill = Skills.ROCK_THROW;
+            }
+        }
+        else if(opponentCooldowns.get(Skills.PAPER_CUT.ordinal()) != 0){
+            if(ourCooldowns.get(Skills.SCISSORS_POKE.ordinal()) == 0){
+                chosenSkill = Skills.SCISSORS_POKE;
+            }
+            else if(ourCooldowns.get(Skills.PAPER_CUT.ordinal()) == 0){
+                chosenSkill = Skills.PAPER_CUT;
+            }
+        }
+        else if(opponentCooldowns.get(Skills.SCISSORS_POKE.ordinal()) != 0){
+            if(ourCooldowns.get(Skills.ROCK_THROW.ordinal()) == 0){
+                chosenSkill = Skills.ROCK_THROW;
+            }
+            else if(ourCooldowns.get(Skills.SCISSORS_POKE.ordinal())==0){
+                chosenSkill = Skills.SCISSORS_POKE;
+            }
+        }
+        return chosenSkill;
     }
 
 
@@ -601,6 +632,10 @@ public class OracleSubroutine {
         if (ourCooldowns.get(counterMove.ordinal()) == 0) {
             return counterMove;
         }
+        else if (ourCooldowns.get(opponentLikelyMove.ordinal()) == 0) {
+            return opponentLikelyMove;
+        }
+
 
         // find the first core skill that is not on cd
         for (Skills core : List.of(Skills.ROCK_THROW,
