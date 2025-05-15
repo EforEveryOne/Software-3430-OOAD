@@ -27,17 +27,6 @@ public class OracleSubroutine {
         cachedOppHp = opp;
     }
 
-    private static double ourTotalHp()
-    {
-        return cachedOurHp;
-    }
-
-    private static double opponentTotalHp()
-    {
-        return cachedOppHp;
-    }
-
-
 
 
     /**
@@ -95,11 +84,14 @@ public class OracleSubroutine {
             case POWER: {
                 // rock throw on cooldown so they assume we use paper cut so they use scissors poke
                 if (!usableSkills.contains(Skills.ROCK_THROW)) {
-                    if (usableSkills.contains(Skills.SCISSORS_POKE)) {
+                    if (usableSkills.contains(Skills.SCISSORS_POKE) && !ourUsableSkills.contains(Skills.PAPER_CUT)) {
                         return Skills.SCISSORS_POKE;
                     }
-                    else if (usableSkills.contains(Skills.PAPER_CUT)) {
+                    else if (usableSkills.contains(Skills.PAPER_CUT) && !ourUsableSkills.contains(Skills.ROCK_THROW)) {
                         return Skills.PAPER_CUT;
+                    }
+                    else if(usableSkills.contains(Skills.REVERSAL_OF_FORTUNE)){
+                        return Skills.REVERSAL_OF_FORTUNE;
                     }
                     else {
                         return Skills.SHOOT_THE_MOON;
@@ -107,22 +99,28 @@ public class OracleSubroutine {
                 }
 
                 if (!usableSkills.contains(Skills.SCISSORS_POKE)) {
-                    if (usableSkills.contains(Skills.PAPER_CUT)) {
+                    if (usableSkills.contains(Skills.PAPER_CUT) && !ourUsableSkills.contains(Skills.ROCK_THROW)) {
                         return Skills.PAPER_CUT;
                     }
-                    else if (usableSkills.contains(Skills.ROCK_THROW)) {
+                    else if (usableSkills.contains(Skills.ROCK_THROW) && !ourUsableSkills.contains(Skills.SCISSORS_POKE)) {
                         return Skills.ROCK_THROW;
+                    }
+                    else if(usableSkills.contains(Skills.REVERSAL_OF_FORTUNE)){
+                        return Skills.REVERSAL_OF_FORTUNE;
                     }
                     else {
                         return Skills.SHOOT_THE_MOON;
                     }
                 }
                 if (!usableSkills.contains(Skills.PAPER_CUT)) {
-                    if (usableSkills.contains(Skills.ROCK_THROW)) {
+                    if (usableSkills.contains(Skills.ROCK_THROW) && !ourUsableSkills.contains(Skills.SCISSORS_POKE)) {
                         return Skills.ROCK_THROW;
                     }
-                    else if (usableSkills.contains(Skills.SCISSORS_POKE)) {
+                    else if (usableSkills.contains(Skills.SCISSORS_POKE) && !ourUsableSkills.contains(Skills.PAPER_CUT)) {
                         return Skills.SCISSORS_POKE;
+                    }
+                    else if(usableSkills.contains(Skills.REVERSAL_OF_FORTUNE)){
+                        return Skills.REVERSAL_OF_FORTUNE;
                     }
                     else {
                         return Skills.SHOOT_THE_MOON;
@@ -301,147 +299,14 @@ public class OracleSubroutine {
 
     public static Skills getOracleSkillRecommendation(Double ourHP, Skills predictedSkill, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns)
     {
-        /*
-        Skill Index Key
-        ROCK_THROW_Available = 0;
-        PAPER_CUT = 1;
-        SCISSOR_POKE_Available = 2;
-        SHOOT_THE_MOON_Available = 3;
-        REVERSAL_OF_FORTUNE_Available = 4;
-        */
-
-        Skills recommendation = null;
-        double RockThrowConditionalDamage = OracleSubroutine.calculateCoreConditionalMoveDamage(Skills.ROCK_THROW, opponentCooldowns);
-        double ScissorPokeConditionalDamage = OracleSubroutine.calculateCoreConditionalMoveDamage(Skills.SCISSORS_POKE, opponentCooldowns);
-        double PaperCutConditionalDamage =  OracleSubroutine.calculateCoreConditionalMoveDamage(Skills.PAPER_CUT, opponentCooldowns);
         switch(opposingPetType)
         {
             case POWER:
             {
                return chooseVsPower(ourHP, opponentCooldowns, ourCooldowns);
-//                if(predictedSkill == Skills.ROCK_THROW) {
-//                    if(RockThrowConditionalDamage > PaperCutConditionalDamage && ourCooldowns.get(0) == 0)
-//                    {
-//                        return Skills.ROCK_THROW;
-//                    }
-//                    else
-//                    {
-//                        return Skills.PAPER_CUT;
-//                    }
-//                }
-//                else if (predictedSkill == Skills.PAPER_CUT) {
-//                    if(ScissorPokeConditionalDamage > PaperCutConditionalDamage  && ourCooldowns.get(1) == 0)
-//                    {
-//                        return Skills.SCISSORS_POKE;
-//                    }
-//                    else
-//                    {
-//                        return Skills.PAPER_CUT;
-//                    }
-//                }
-//                else if(predictedSkill == Skills.SCISSORS_POKE && ourCooldowns.get(2) == 0) {
-//                    if(ScissorPokeConditionalDamage > RockThrowConditionalDamage)
-//                    {
-//                        return Skills.SCISSORS_POKE;
-//                    }
-//                    else
-//                    {
-//                        return Skills.ROCK_THROW;
-//                    }
-//                }
-                 /*
-                    Shoot the Moon and Reversal of Fortune do not impact predicting against a POWER
-                    type opponent
-                 */
-//                else {
-//                    ArrayList<Double> conditionalDamages = new ArrayList<>();
-//
-//                    conditionalDamages.add(RockThrowConditionalDamage);
-//                    conditionalDamages.add(ScissorPokeConditionalDamage);
-//                    conditionalDamages.add(PaperCutConditionalDamage);
-//
-//                    int maxIndex = -1;
-//                    double maxValue = 0;
-//
-//                    //Searches for highest damage move
-//                    for(int i = 0; i < 2; i++)
-//                    {
-//                        if(conditionalDamages.get(i) > maxValue)
-//                        {
-//                            maxIndex = i;
-//                            maxValue = conditionalDamages.get(i);
-//                        }
-//                    }
-//
-//                    if(maxIndex == -1)
-//                    {
-//                        maxIndex = 0;
-//                    }
-//
-//                    switch(maxIndex)
-//                    {
-//                        case(0):
-//                        {
-//                            if(ourCooldowns.get(0) == 0)
-//                            {
-//                                return Skills.ROCK_THROW;
-//                            }
-//                            else
-//                            {
-//                                if(ScissorPokeConditionalDamage > PaperCutConditionalDamage)
-//                                {
-//                                    return Skills.SCISSORS_POKE;
-//                                }
-//                                else
-//                                {
-//                                    return Skills.PAPER_CUT;
-//                                }
-//                            }
-//                        }
-//                        case(1):
-//                        {
-//                            if(ourCooldowns.get(1) == 0)
-//                            {
-//                                return Skills.PAPER_CUT;
-//                            }
-//                            else
-//                            {
-//                                if(RockThrowConditionalDamage > PaperCutConditionalDamage)
-//                                {
-//                                    return Skills.ROCK_THROW;
-//                                }
-//                                else
-//                                {
-//                                    return Skills.PAPER_CUT;
-//                                }
-//                            }
-//                        }
-//                        case(2):
-//                        {
-//                            if(ourCooldowns.get(2) == 0)
-//                            {
-//                                return Skills.SCISSORS_POKE;
-//                            }
-//                            else
-//                            {
-//                                if(RockThrowConditionalDamage > PaperCutConditionalDamage)
-//                                {
-//                                    return Skills.ROCK_THROW;
-//                                }
-//                                else
-//                                {
-//                                    return Skills.PAPER_CUT;
-//                                }
-//                            }
-//                        }
-//                    }
-//                }
-//
             }
             case INTELLIGENCE:
             {
-
-//                return chooseVsIntelligence(ourHP, opponentCooldowns, ourCooldowns);
                 return chooseVsIntelligence(predictedSkill, opponentCooldowns, ourCooldowns);
 
 
@@ -575,38 +440,6 @@ public class OracleSubroutine {
         return Skills.PAPER_CUT;
     }
 
-    private static Skills predictIntelligence(double ourHp, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns){
-
-        Skills chosenSkill = null;
-        if(ourCooldowns.get(Skills.SCISSORS_POKE.ordinal()) != 0 && opponentCooldowns.get(Skills.ROCK_THROW.ordinal()) == 0){
-            chosenSkill = Skills.ROCK_THROW;
-
-        } else if (ourCooldowns.get(Skills.PAPER_CUT.ordinal()) != 0 && opponentCooldowns.get(Skills.SCISSORS_POKE.ordinal()) == 0) {
-            chosenSkill = Skills.SCISSORS_POKE;
-
-        }
-        else if (ourCooldowns.get(Skills.ROCK_THROW.ordinal()) != 0 && opponentCooldowns.get(Skills.PAPER_CUT.ordinal()) == 0) {
-            chosenSkill = Skills.PAPER_CUT;
-
-        }
-        else if(ourCooldowns.get(Skills.SHOOT_THE_MOON.ordinal()) != 0){
-            if(ourCooldowns.get(Skills.SCISSORS_POKE.ordinal()) !=0 && opponentCooldowns.get(Skills.SCISSORS_POKE.ordinal()) == 0){
-                chosenSkill = Skills.SCISSORS_POKE;
-            }
-            else if(ourCooldowns.get(Skills.PAPER_CUT.ordinal()) != 0 && opponentCooldowns.get(Skills.PAPER_CUT.ordinal()) == 0){
-                chosenSkill = Skills.PAPER_CUT;
-            }
-            else if(ourCooldowns.get(Skills.ROCK_THROW.ordinal()) != 0 && opponentCooldowns.get(Skills.ROCK_THROW.ordinal()) == 0){
-                chosenSkill = Skills.ROCK_THROW;
-            }
-        }
-        else if(opponentCooldowns.get(Skills.REVERSAL_OF_FORTUNE.ordinal()) == 0){
-            chosenSkill = Skills.REVERSAL_OF_FORTUNE;
-        }
-        return chosenSkill;
-
-    }
-
     private static Skills chooseVsPower(double ourhp, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns){
         Skills chosenSkill = null;
         if(opponentCooldowns.get(Skills.ROCK_THROW.ordinal()) != 0){
@@ -709,33 +542,6 @@ public class OracleSubroutine {
         return Skills.REVERSAL_OF_FORTUNE;
     }
 
-    private static Skills chooseVsIntelligence(double ourHp, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns){
-        Skills opponentLikelyMove = predictIntelligence(ourHp, opponentCooldowns, ourCooldowns);
-
-        // other case, core skills
-        Skills counterMove = counterCore(opponentLikelyMove);
-
-        // if a counter is off cooldown use it
-        if (ourCooldowns.get(counterMove.ordinal()) == 0) {
-            return counterMove;
-        }
-        else if (ourCooldowns.get(opponentLikelyMove.ordinal()) == 0) {
-            return opponentLikelyMove;
-        }
-
-
-        // find the first core skill that is not on cd
-        for (Skills core : List.of(Skills.ROCK_THROW,
-                Skills.SCISSORS_POKE,
-                Skills.PAPER_CUT)) {
-            if (ourCooldowns.get(core.ordinal()) == 0) {
-                return core;
-            }
-        }
-
-        return Skills.REVERSAL_OF_FORTUNE;
-    }
-
 
 
 
@@ -791,83 +597,6 @@ public class OracleSubroutine {
         }
         return damage;
     }
-
-
-
-//        opponentCooldowns.remove(4); //Reversal of Fortune value not used in calculations
-
-//        {
-//            case ROCK_THROW:
-//            {
-//                /*
-//                Skill Index Key post removal of PAPER_CUT and ROF
-//                ROCK_THROW = 0;
-//                SCISSOR_POKE = 1;
-//                SHOOT_THE_MOON = 2;
-//                */
-//                opponentCooldowns.remove(1);
-//                if(opponentCooldowns.get(0) > 0)
-//                {
-//                    damage += 2;
-//                }
-//                if(opponentCooldowns.get(1) > 0)
-//                {
-//                    damage += 3;
-//                }
-//                if(opponentCooldowns.get(2) > 0)
-//                {
-//                    damage += 2;
-//                }
-//            }
-//            case PAPER_CUT:
-//            {
-//                /*
-//                Skill Index Key post removal of SCISSOR_POKE and ROF
-//                ROCK_THROW = 0;
-//                PAPER_CUT = 1;
-//                SHOOT_THE_MOON = 2;
-//                */
-//                opponentCooldowns.remove(2);
-//                if(opponentCooldowns.get(0) > 0)
-//                {
-//                    damage += 3;
-//                }
-//                if(opponentCooldowns.get(1) > 0)
-//                {
-//                    damage += 2;
-//                }
-//                if(opponentCooldowns.get(2) > 0)
-//                {
-//                    damage += 2;
-//                }
-//            }
-//            case SCISSORS_POKE:
-//            {
-//                /*
-//                Skill Index Key post removal of ROCK_THROW and ROF
-//                PAPER_CUT = 0;
-//                SCISSOR_POKE = 1;
-//                SHOOT_THE_MOON = 2;
-//                */
-//                opponentCooldowns.remove(0);
-//                if(opponentCooldowns.get(0) > 0)
-//                {
-//                    damage += 3;
-//                }
-//                if(opponentCooldowns.get(1) > 0)
-//                {
-//                    damage += 2;
-//                }
-//                if(opponentCooldowns.get(2) > 0)
-//                {
-//                    damage += 2;
-//                }
-//            }
-//            return damage;
-//        }
-
-    //        return damage;
-//    }
     public static void updateOpponentPetType(PetTypes type)
     {
         opposingPetType = type;

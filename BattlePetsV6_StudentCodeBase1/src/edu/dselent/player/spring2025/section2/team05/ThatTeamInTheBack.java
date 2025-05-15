@@ -31,13 +31,6 @@ public class ThatTeamInTheBack extends PetInstance {
     private int opponentUid = -1;
     private PetTypes opponentType = null;
 
-
-    // for us when fighting against another INT pet
-    // we want to remember after each round.
-    private Skills lastCoreSkillUsed = null; // ACTUALLY idk about this anymore...
-
-    private Skills oppLastCore = null;
-
     private double opponentHp;
 
 
@@ -76,10 +69,6 @@ public class ThatTeamInTheBack extends PetInstance {
 
         else if (event instanceof AttackEvent attackEvent) {
 
-//            attackEvent.getAttackingSkillChoice();
-//            attackEvent.getVictimPlayableUid();
-//            attackEvent.getAttackingSkillChoice();
-
             // trying to get our hp and enemy hp to work correctly, my otherway was NOT working.
             double dmg = attackEvent.getDamage().getRandomDamage() + attackEvent.getDamage().getConditionalDamage();
             if (attackEvent.getVictimPlayableUid() == opponentUid) {
@@ -92,14 +81,6 @@ public class ThatTeamInTheBack extends PetInstance {
             if (attackEvent.getAttackingPlayableUid() == opponentUid) {
                 stampCooldown(opponentCd, attackEvent.getAttackingSkillChoice());
             }
-//            if (attackEvent.getAttackingPlayableUid() == opponentUid)
-//            {
-//                stampCooldown(opponentCd, attackEvent.getAttackingSkillChoice());
-//            }
-//            else if (attackEvent.getAttackingPlayableUid() == selfUid)
-//            {
-//                stampCooldown(selfCd, attackEvent.getAttackingSkillChoice());
-//            }
 
             // our HP
             OracleSubroutine.cacheHp(getCurrentHp(), opponentHp);
@@ -175,6 +156,8 @@ public class ThatTeamInTheBack extends PetInstance {
                     break;
                 }
         }
+
+        if(opponentHp <= 20 && selfCd.get(Skills.SHOOT_THE_MOON.ordinal()) == 0) chosenSkill = Skills.SHOOT_THE_MOON;
 
 
         // if we chose shoot the moon, record our prediction
