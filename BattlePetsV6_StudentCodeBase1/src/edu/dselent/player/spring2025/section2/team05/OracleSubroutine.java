@@ -16,6 +16,30 @@ public class OracleSubroutine {
     static ArrayList<Skills> skillsUsed = new ArrayList<>(); //ArrayList to attempt to think of opponent pattern
     static Random random = new Random(2005);
 
+
+
+    // for ROF logic
+    private static double cachedOurHp  = 100.0;
+    private static double cachedOppHp = 100.0;
+    // for ROF logic
+    public static void cacheHp(double our, double opp) {
+        cachedOurHp  = our;
+        cachedOppHp = opp;
+    }
+
+    private static double ourTotalHp()
+    {
+        return cachedOurHp;
+    }
+
+    private static double opponentTotalHp()
+    {
+        return cachedOppHp;
+    }
+
+
+
+
     /**
      * A method to predict an opponents skill based upon there cooldowns, our cooldowns, our HP, and any other information we have on the opposing pet
      * @param ourHP our currnet HP
@@ -273,6 +297,8 @@ public class OracleSubroutine {
      * @param ourCooldowns cooldowns of our moves
      * @return
      */
+
+
     public static Skills getOracleSkillRecommendation(Double ourHP, Skills predictedSkill, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns)
     {
         /*
@@ -415,7 +441,9 @@ public class OracleSubroutine {
             case INTELLIGENCE:
             {
 
-                return chooseVsIntelligence(ourHP, opponentCooldowns, ourCooldowns);
+//                return chooseVsIntelligence(ourHP, opponentCooldowns, ourCooldowns);
+                return chooseVsIntelligence(predictedSkill, opponentCooldowns, ourCooldowns);
+
 
             }
             case SPEED:
@@ -431,6 +459,65 @@ public class OracleSubroutine {
 
         return null;
     }
+
+
+
+
+
+
+
+
+
+    public static Skills chooseVsIntelligence(Skills predictedSkill, ArrayList<Integer> opponentCooldowns, ArrayList<Integer> ourCooldowns) {
+
+        // STM ready
+        if (ourCooldowns.get(Skills.SHOOT_THE_MOON.ordinal()) == 0 && predictedSkill != null) {
+            return Skills.SHOOT_THE_MOON;
+        }
+
+        // DefaultIntelligence plays the counter to whichever core of ours is on cooldown.
+        // So we throw their counter.
+        // we're recharging rock
+        if (ourCooldowns.get(Skills.ROCK_THROW.ordinal()) > 0) {
+            // beats their PAPER
+            return Skills.SCISSORS_POKE;
+        }
+        if (ourCooldowns.get(Skills.PAPER_CUT.ordinal()) > 0) {
+            // beats their SCISSORS
+            return Skills.ROCK_THROW;
+        }
+        if (ourCooldowns.get(Skills.SCISSORS_POKE.ordinal()) > 0) {
+            // beats their ROCK
+            return Skills.PAPER_CUT;
+        }
+        // same as vs speed, use w/e is ready
+        for (Skills core : List.of(Skills.ROCK_THROW,
+                Skills.PAPER_CUT,
+                Skills.SCISSORS_POKE)) {
+            if (ourCooldowns.get(core.ordinal()) == 0) {
+                return core;
+            }
+        }
+
+        // default
+        return Skills.REVERSAL_OF_FORTUNE;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
